@@ -12,8 +12,8 @@ Similar trees are produced by [RAxML-EPA](http://sco.h-its.org/exelixis/web/soft
 
 | Option  | Description |
 | ------------- | ------------- |
-| --fully-resolve  | Control in which way multiple placements at one edge are turned into new edges. |
-| --name-prefix  | Specify a prefix to be added to all new leaf nodes. |
+| `--fully-resolve`  | Control in which way multiple placements at one edge are turned into new edges. |
+| `--name-prefix`  | Specify a prefix to be added to all new leaf nodes. |
 
 ## Details
 
