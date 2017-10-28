@@ -33,7 +33,7 @@ Using this method, the new nodes of the resulting tree are easier to distinguish
 
 ### `--fully-resolve true`
 
-If `--fully-resolve is set to `true`, the placements are turned into single leaf nodes:
+If `--fully-resolve` is set to `true`, the placements are turned into single leaf nodes:
 
 ![Fully resolved labelled tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_fully_resolved.png?raw=true)
 
