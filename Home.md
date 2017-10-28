@@ -6,13 +6,13 @@ Why use gappa then? Because the functions that are implemented are much faster a
 
 ## Command Line Interface
 
-gappa is used via a command line interface, where you have to specify a command and its options:
+gappa is used via a command line interface, where you have to specify the function that you want to run via a subcommand and its options:
 
-    gappa [command] [options]
+    gappa [subcommand] [options]
 
-## List of gappa commands
+## List of gappa subcommand
 
-| Command  | Description |
+| Subcommand  | Description |
 | ------------- | ------------- |
 | [tog](...)  | makes a tree with each of the reads represented as a pendant edge. |
 
