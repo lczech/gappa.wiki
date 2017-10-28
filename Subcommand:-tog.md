@@ -12,7 +12,7 @@ Similar trees are produced by [RAxML-EPA](http://sco.h-its.org/exelixis/web/soft
 
 | Option  | Description |
 | ------------- | ------------- |
-| <nobr>`--fully-resolve`</nobr> | Control in which way placements at one edge are turned into new edges. |
+| <nobr>`--fully-resolve`</nobr> | Control in which way multiple placements at one edge are turned into new edges. |
 | <nobr>`--name-prefix`</nobr> | Specify a prefix to be added to all new leaf nodes. |
 | <nobr>`--out-dir`</nobr> | Specify the directory to write files to. |
 
