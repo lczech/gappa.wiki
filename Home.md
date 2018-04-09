@@ -7,7 +7,6 @@ Such data is typically produced by tools like [EPA-ng](https://github.com/Pbdas/
 <!-- It however also offers some commands for working with data such as sequences or trees. -->
 
 Many commands in gappa are implementations of our novel methods.
-<!-- described here ... and here ... -->
 At the same time, it offers some commands that are also implemented in the excellent
 [guppy](http://matsen.github.io/pplacer/generated_rst/guppy.html) tool.
 However, being written in C++, our gappa is much faster and needs less memory for most of the tasks.
