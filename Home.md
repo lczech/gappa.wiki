@@ -14,7 +14,7 @@ gappa is used via a command line interface, where you have to specify the functi
 
 | Subcommand  | Description |
 | ------------- | ------------- |
-| [tog](../wiki/Subcommand:-tog)  | makes a tree with each of the reads represented as a pendant edge. |
+| [[tog|Subcommand:-tog]]  | makes a tree with each of the reads represented as a pendant edge. |
 
 ## Behind the scenes
 
