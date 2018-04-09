@@ -26,9 +26,3 @@ with no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 | Subcommand  | Description |
 | ------------- | ------------- |
 | [tog](../wiki/Subcommand:-tog)  | makes a tree with each of the reads represented as a pendant edge. |
-
-## Behind the scenes
-
-gappa is short for Genesis Applications for Phylogenetic Placement Analysis.
-This is because most of the work of gappa is actually performed by our [genesis](https://github.com/lczech/genesis) library. 
-See there if you are interested in the implementation details.
