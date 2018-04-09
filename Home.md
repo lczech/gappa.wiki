@@ -29,8 +29,6 @@ with no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
 ## Behind the scenes
 
-
-<!-- Genesis Applications for Phylogenetic Placement Analysis -->
-
-
-gappa is not much more than an interface for its functions. The actual work is done by our [genesis](https://github.com/lczech/genesis) library. See there if you are interested in the implementation details.
+gappa is short for Genesis Applications for Phylogenetic Placement Analysis.
+This is because most of the work of gappa is actually performed by our [genesis](https://github.com/lczech/genesis) library. 
+See there if you are interested in the implementation details.
