@@ -16,10 +16,10 @@ However, being written in C++, our gappa is much faster and needs less memory fo
 gappa is used via its command line interface, with subcommands for each task.
 The subcommands have the general structure:
 
-    gappa <module> <subcommand> [options]
+    gappa <module> <subcommand> <options>
 
 The modules are simply a way of organizing the subcommands,
-with no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
+and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
 ## List of gappa subcommands
 
