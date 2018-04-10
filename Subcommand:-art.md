@@ -10,8 +10,8 @@ Usage: `gappa prepare art [options]`
 
 **Options:**
 
-| Option  | Type | Description |
-| ------- | ---- | ----------- |
+| Option  | Description |
+| ------- | ----------- |
 | <nobr>`--taxonomy-file`</nobr> | Required. TEXT<br> Required. File that lists the taxa of the database. |
 | <nobr>`--sequence-file`</nobr> | Required. TEXT<br> Required. Fasta file containing the sequences of the database. |
 | <nobr>`--sub-taxonomy`</nobr> | TEXT<br> If a taxopath from the taxonomy is provided, only the respective sub-taxonomy is used. |
