@@ -20,6 +20,7 @@ Similar trees are produced by [RAxML-EPA](http://sco.h-its.org/exelixis/web/soft
 ## Details
 
 The provided `jplace` files are processed individually, producing a `newick` tree for each of them.
+They are named like the input files, but replace the file extension by `.newick`.
 
 ### Without `--fully-resolve`
 
