@@ -24,7 +24,7 @@ Usage: `gappa prepare art [options]`
 | <nobr>`--min-subclade-size`</nobr> | `UINT`<br> Minimal size of sub-clades. Everything below is expanded. |
 | <nobr>`--max-subclade-size`</nobr> | `UINT`<br> Maximal size of a non-expanded sub-clades. Everything bigger is first expanded. |
 | <nobr>`--min-tax-level`</nobr> | `UINT`<br> Minimal taxonomic level. Taxa below this level are always expanded. |
-| <nobr>`--allow-approximation`</nobr> | Allow to expand taxa that help getting closer to the --target-size, even if they are not the ones with the highest entropy. |
+| <nobr>`--allow-approximation`</nobr> | Allow to expand taxa that help getting closer to the `--target-size`, even if they are not the ones with the highest entropy. |
 | <nobr>`--no-taxa-selection`</nobr> | If set, no taxa selection using entropy is performed. Instead, all taxa on all levels/ranks are used and consensus sequences for all of them are calculated. This is useful for testing and to try out new ideas. |
 
 **Consensus Method:**
