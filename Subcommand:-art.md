@@ -26,6 +26,6 @@ Usage: `gappa prepare art [options]`
 
 ## Details
 
-
+<font color="red">Status: **Not yet implemented**</font>
 
 ### Further Details
