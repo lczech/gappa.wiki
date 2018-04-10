@@ -18,33 +18,11 @@ The subcommands have the general structure:
 
     gappa <module> <subcommand> <options>
 
+See the [List of Subcommands](../wiki/List-of-Subcommands) for the modules and their subcommands.
 The modules are simply a way of organizing the subcommands,
 and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
-## List of Subcommands
-
-This list contains the modules and their subcommands.
-
-### Module `analyze`
-
-Commands for analyzing and visualizing placement data.
-
-| Subcommand  | Description |
-| ------------- | ------------- |
-| [labelled-tree](../wiki/Subcommand:-labelled-tree)  | Make a tree with each of the query sequences represented as a pendant edge. |
-
-### Module `prepare`
-
-Commands for preparing and preprocessing of placement data.
-
-| Subcommand  | Description |
-| ------------- | ------------- |
-| [art](../wiki/Subcommand:-art)  | Generate consensus sequences from a sequence database according to our ART method. |
-| [chunkify](../wiki/Subcommand:-chunkify)  | Chunkify a set of fasta files and create abundance maps. |
-| [unchunkify](../wiki/Subcommand:-unchunkify)  | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
-| [extract](../wiki/Subcommand:-extract)  | Extract placements from clades of the tree and write per-clade jplace files. |
-
-## General Options
+### General Options
 
 All gappa subcommands accept the following options:
 
