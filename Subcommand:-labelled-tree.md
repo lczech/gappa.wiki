@@ -16,6 +16,19 @@ Usage: `gappa analyze labelled-tree [options]`
 | **Output** | **Description** |
 | <nobr>`--out-dir`</nobr> | `TEXT=.`<br> Directory to write files to |
 
+<table>
+<thead>
+<tr>
+<th>foo</th>
+<th>bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baz</td>
+<td>bim</td>
+</tr></tbody></table>
+
 ## Description
 
 The command takes the reference tree of the provided placefile(s), and for each pquery, it attaches a new leaf node to the tree, positioned according to its proximal length and pendant length. The resulting tree is useful to get an overview of the distribution of placements. It is mainly intended to view a few placements. For large samples, it might be a bit cluttered.
