@@ -9,13 +9,13 @@ Usage: `gappa analyze labelled-tree [options]`
 <tbody>
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
-<tr height=20px></tr>
+<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Options</th></tr></thead>
 <tbody>
 <tr><td><code>--name-prefix</code></td><td> <code>TEXT</code><br> Specify a prefix to be added to all new leaf nodes, i.e., to the query sequence names.</td></tr>
 <tr><td><code>--fully-resolve</code></td><td> If set, branches that contain multiple pqueries are resolved by creating a new branch for each of the pqueries individually, placed according to their distal/proximal lengths. If not set (default), all pqueries at one branch are collected in a subtree that branches off from the branch.</td></tr>
 </tbody>
-<tr height=20px></tr>
+<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
