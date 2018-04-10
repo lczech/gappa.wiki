@@ -25,4 +25,4 @@ and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
 | Subcommand  | Description |
 | ------------- | ------------- |
-| [tog](../wiki/Subcommand:-tog)  | makes a tree with each of the reads represented as a pendant edge. |
+| [labelled-tree](../wiki/Subcommand:labelled-tree)  | Make a tree with each of the query sequences represented as a pendant edge. |
