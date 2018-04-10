@@ -11,8 +11,6 @@ At the same time, it offers some commands that are also implemented in the excel
 [guppy](http://matsen.github.io/pplacer/generated_rst/guppy.html) tool.
 However, being written in C++, our gappa is much faster and needs less memory for most of the tasks.
 
-<br>
-
 ## Command Line Interface
 
 gappa is used via its command line interface, with subcommands for each task.
@@ -22,8 +20,6 @@ The subcommands have the general structure:
 
 The modules are simply a way of organizing the subcommands,
 and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
-
-<br>
 
 ## List of Subcommands
 
@@ -36,8 +32,6 @@ Commands for analyzing and visualizing placement data.
 | Subcommand  | Description |
 | ------------- | ------------- |
 | [labelled-tree](../wiki/Subcommand:-labelled-tree)  | Make a tree with each of the query sequences represented as a pendant edge. |
-
-<br>
 
 ## General Options
 
