@@ -12,7 +12,7 @@ Similar trees are produced by [RAxML-EPA](http://sco.h-its.org/exelixis/web/soft
 
 | Option  | Description |
 | ------------- | ------------- |
-| <nobr>--jplace-path</nobr> | List of jplace files or directories to process. For directories, only files with the extension .jplace are processed. |
+| <nobr>`--jplace-path`</nobr> | List of jplace files or directories to process. For directories, only files with the extension .jplace are processed. |
 | <nobr>`--fully-resolve`</nobr> | If set, multiple placements at an edge are turned into single branches along the original branch, instead of collecting all of them in a subtree branching off from the original branch. |
 | <nobr>`--name-prefix`</nobr> | Specify a prefix to be added to all new leaf nodes, i.e., to the query sequence names. |
 | <nobr>`--out-dir`</nobr> | Directory to write files to |
