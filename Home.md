@@ -28,6 +28,7 @@ This list contains the modules and their subcommands.
 ### Module `analyze`
 
 Commands for analyzing and visualizing placement data.
+
 | Subcommand  | Description |
 | ------------- | ------------- |
 | [labelled-tree](../wiki/Subcommand:-labelled-tree)  | Make a tree with each of the query sequences represented as a pendant edge. |
