@@ -27,7 +27,29 @@ Usage: `gappa analyze labelled-tree [options]`
 <tr>
 <td>baz</td>
 <td>bim</td>
-</tr></tbody></table>
+</tr>
+<tr>
+<td>boom</td>
+<td>peng</td>
+</tr>
+</tbody>
+<thead>
+<tr>
+<th>again</th>
+<th>head</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baz</td>
+<td>bim</td>
+</tr>
+<tr>
+<td>boom</td>
+<td>peng</td>
+</tr>
+</tbody>
+</table>
 
 ## Description
 
