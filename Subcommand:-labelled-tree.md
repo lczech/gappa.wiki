@@ -25,7 +25,7 @@ Usage: `gappa analyze labelled-tree [options]`
 </thead>
 <tbody>
 <tr>
-<td>baz</td>
+<td>`baz`</td>
 <td>bim</td>
 </tr>
 <tr>
