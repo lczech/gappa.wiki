@@ -5,6 +5,7 @@ Usage: `gappa analyze labelled-tree [options]`
 ## Options
 
 | **Jplace Input:** | |
+| ------- | ----------- |
 | Option  | Description |
 | ------- | ----------- |
 | <nobr>`--jplace-path`</nobr> | **Required.** `TEXT ...`<br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed. |
