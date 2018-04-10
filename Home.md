@@ -23,6 +23,8 @@ and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
 ## List of gappa subcommands
 
+### Module `analyze`
+
 | Subcommand  | Description |
 | ------------- | ------------- |
 | [labelled-tree](../wiki/Subcommand:-labelled-tree)  | Make a tree with each of the query sequences represented as a pendant edge. |
