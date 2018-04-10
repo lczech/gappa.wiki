@@ -15,7 +15,7 @@ Usage: `gappa prepare art [options]`
 | <nobr>`--taxonomy-file`</nobr> | **Required.** `TEXT`<br> File that lists the taxa of the database. |
 | <nobr>`--sequence-file`</nobr> | **Required.** `TEXT`<br> Fasta file containing the sequences of the database. |
 
-**Options:**
+**Taxonomy Expansion:**
 
 | Option  | Description |
 | ------- | ----------- |
@@ -40,7 +40,6 @@ Usage: `gappa prepare art [options]`
 | ------- | ----------- |
 | <nobr>`--out-dir`</nobr> | `TEXT=.`<br> Directory to write files to |
 | <nobr>`--write-info-files`</nobr> | If set, two additional info files are written, containing the new pruned taxonomy, as well as the entropy of all clades of the original taxonomy. |
-
 
 ## Details
 
