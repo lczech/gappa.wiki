@@ -32,7 +32,7 @@ Usage: `gappa prepare art [options]`
 | Option  | Description |
 | ------- | ----------- |
 | <nobr>`--consensus-method`</nobr> | `TEXT in {cavener,majorities,threshold}=majorities`<br> Consensus method to use for combining sequences. |
-| <nobr>`--consensus-threshold`</nobr> | `FLOAT=0.5 Requires: --consensus-method`<br> Threshold value to use with --consensus-method threshold. Has to be in [ 0.0, 1.0 ]. |
+| <nobr>`--consensus-threshold`</nobr> | `FLOAT=0.5 Requires: --consensus-method`<br> Threshold value to use with `--consensus-method threshold`. Has to be in `[ 0.0, 1.0 ]`. |
 
 **Output:**
 
