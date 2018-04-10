@@ -33,7 +33,7 @@ Usage: `gappa analyze labelled-tree [options]`
 <td>peng</td>
 </tr>
 </tbody>
-<tr><td></td></tr>
+<tr height=20px></tr>
 <thead>
 <tr>
 <th>again</th>
