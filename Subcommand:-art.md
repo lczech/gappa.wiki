@@ -12,10 +12,10 @@ Usage: `gappa prepare art [options]`
 
 | Option  | Description |
 | ------- | ----------- |
-| <nobr>`--taxonomy-file`</nobr> | *Required.* `TEXT`<br> File that lists the taxa of the database. |
-| <nobr>`--sequence-file`</nobr> | *Required.* `TEXT`<br> Fasta file containing the sequences of the database. |
+| <nobr>`--taxonomy-file`</nobr> | **Required.** `TEXT`<br> File that lists the taxa of the database. |
+| <nobr>`--sequence-file`</nobr> | **Required.** `TEXT`<br> Fasta file containing the sequences of the database. |
+| <nobr>`--target-size`</nobr> | **Required.** `UINT`<br> Target size of how many taxa to select for building consensus sequences. |
 | <nobr>`--sub-taxonomy`</nobr> | `TEXT`<br> If a taxopath from the taxonomy is provided, only the respective sub-taxonomy is used. |
-| <nobr>`--target-size`</nobr> | *Required.* `UINT`<br> Target size of how many taxa to select for building consensus sequences. |
 | <nobr>`--min-subclade-size`</nobr> | `UINT`<br> Minimal size of sub-clades. Everything below is expanded. |
 | <nobr>`--max-subclade-size`</nobr> | `UINT`<br> Maximal size of a non-expanded sub-clades. Everything bigger is first expanded. |
 | <nobr>`--min-tax-level`</nobr> | `UINT`<br> Minimal taxonomic level. Taxa below this level are always expanded. |
