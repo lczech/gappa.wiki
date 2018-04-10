@@ -5,7 +5,6 @@ Usage: `gappa prepare art [options]`
 ## Options
 
 <table>
-<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
 <tr><td><code>--taxonomy-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File that lists the taxa of the database.</td></tr>
