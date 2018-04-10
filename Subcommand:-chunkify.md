@@ -1,1 +1,31 @@
- 
+Chunkify a set of fasta files and create abundance maps.
+
+Usage: `gappa prepare chunkify [options]`
+
+## Options
+
+<table>
+<thead><tr><th colspan="2" align="left">Sequence Input</th></tr></thead>
+<tbody>
+<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Options</th></tr></thead>
+<tbody>
+<tr><td><code>--chunk-size</code></td><td> <code>UINT=50000</code><br> Number of sequences per chunk file.</td></tr>
+<tr><td><code>--min-abundance</code></td><td> <code>UINT=1</code><br> Minimum abundance of a single sequence. Sequences below are filtered out.</td></tr>
+<tr><td><code>--hash-function</code></td><td> <code>TEXT in {MD5,SHA1,SHA256}=SHA1</code><br> Hash function for re-naming and identifying sequences.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--chunks-out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write chunks files to</td></tr>
+<tr><td><code>--chunk-file-prefix</code></td><td> <code>TEXT=chunk_</code><br> File prefix for chunk files</td></tr>
+<tr><td><code>--abundances-out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write abundances files to</td></tr>
+<tr><td><code>--abundance-file-prefix</code></td><td> <code>TEXT=abundances_</code><br> File prefix for abundance files</td></tr>
+</tbody>
+</table>
+
+## Description
+
+
