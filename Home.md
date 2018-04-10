@@ -21,7 +21,7 @@ The subcommands have the general structure:
 The modules are simply a way of organizing the subcommands,
 and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
-## List of gappa subcommands
+## List of Subcommands
 
 This list contains the modules and their subcommands.
 
@@ -30,3 +30,12 @@ This list contains the modules and their subcommands.
 | Subcommand  | Description |
 | ------------- | ------------- |
 | [labelled-tree](../wiki/Subcommand:-labelled-tree)  | Make a tree with each of the query sequences represented as a pendant edge. |
+
+## General Options
+
+All gappa subcommands accept the following options:
+
+| Option  | Description |
+| ------------- | ------------- |
+| `--verbosity` | Specify the verbosity level, where 0 is quiet, 1 (default) is some standard output, and higher levels (2, 3) are for printing some additional information that might be helpful for troubleshooting. |
+| `--threads` | Number of hardware threads to use for calculations. By default, gappa uses the number of available cores. If your processor uses hyperthreads, it might be reasonable to limit the number of threads to the number of physical cores instead. |
