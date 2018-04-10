@@ -32,6 +32,10 @@ Usage: `gappa analyze labelled-tree [options]`
 <td>boom</td>
 <td>peng</td>
 </tr>
+<tr>
+<td>boom</td>
+<td>peng</td>
+</tr>
 </tbody>
 <tr height=20px></tr>
 <thead>
