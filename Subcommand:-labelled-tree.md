@@ -27,7 +27,7 @@ If `--fully-resolve` is not provided (default), all placements at one edge are c
 
 ![Multifurcating labelled tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_multifurcating.png?raw=true)
 
-This method is similar to the way RAxML produces a labelled tree.
+This method is similar to the way [RAxML-EPA](http://sco.h-its.org/exelixis/web/software/epa/index.html) produces a labelled tree.
 
 The base edge is positioned on the original edge at the average `proximal_length` of the placements. The base edge has a multifurcation if there are more than two placements on the edge.
 
@@ -41,7 +41,7 @@ If `--fully-resolve` is provided, all placements per branch are turned into sing
 
 ![Fully resolved labelled tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_fully_resolved.png?raw=true)
 
-This method is similar to the way `guppy tog` produces a labelled tree.
+This method is similar to the way [`guppy tog`]((http://matsen.github.io/pplacer/generated_rst/guppy_tog.html#guppy-tog)) produces a labelled tree.
 
 The original edge is splitted into separate parts where each placement edge is attached. The branch lengths between those parts are calculated using the proximal length of the placements, while the branch lengths of the placement edges use their pendant length.
 
