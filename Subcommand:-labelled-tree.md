@@ -4,16 +4,16 @@ Usage: `gappa analyze labelled-tree [options]`
 
 ## Options
 
-| **Jplace Input:** |
+| **Jplace Input:** ||
 | Option  | Description |
 | ------- | ----------- |
 | <nobr>`--jplace-path`</nobr> | **Required.** `TEXT ...`<br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed. |
-| **Options:** |
+| **Options:** ||
 | Option  | Description |
 | ------- | ----------- |
 | <nobr>`--name-prefix`</nobr> | `TEXT`<br> Specify a prefix to be added to all new leaf nodes, i.e., to the query sequence names. |
 | <nobr>`--fully-resolve`</nobr> | If set, branches that contain multiple pqueries are resolved by creating a new branch for each of the pqueries individually, placed according to their distal/proximal lengths. If not set (default), all pqueries at one branch are collected in a subtree that branches off from the branch. |
-| **Output:** |
+| **Output:** ||
 | Option  | Description |
 | ------- | ----------- |
 | <nobr>`--out-dir`</nobr> | `TEXT=.`<br> Directory to write files to |
