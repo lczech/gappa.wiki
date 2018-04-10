@@ -34,7 +34,7 @@ Usage: `gappa analyze labelled-tree [options]`
 </tr>
 </tbody>
 <tr height=20px>
-<td colspan="2">Jplace Options:</td>
+Jplace Options:
 </tr>
 <thead>
 <tr>
