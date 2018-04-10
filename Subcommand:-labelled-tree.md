@@ -2,20 +2,32 @@ Make a tree with each of the query sequences represented as a pendant edge.
 
 Usage: `gappa analyze labelled-tree [options]`
 
+## Options
+
+**Jplace Input:**
+
+| Option  | Description |
+| ------- | ----------- |
+| <nobr>`--jplace-path`</nobr> | **Required.** `TEXT ...`<br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed. |
+
+**Options:**
+
+| Option  | Description |
+| ------- | ----------- |
+| <nobr>`--name-prefix`</nobr> | `TEXT`<br> Specify a prefix to be added to all new leaf nodes, i.e., to the query sequence names. |
+| <nobr>`--fully-resolve`</nobr> | If set, branches that contain multiple pqueries are resolved by creating a new branch for each of the pqueries individually, placed according to their distal/proximal lengths. If not set (default), all pqueries at one branch are collected in a subtree that branches off from the branch. |
+
+**Output:**
+
+| Option  | Description |
+| ------- | ----------- |
+| <nobr>`--out-dir`</nobr> | `TEXT=.`<br> Directory to write files to |
+
 ## Description
 
 The command takes the reference tree of the provided placefile(s), and for each pquery, it attaches a new leaf node to the tree, positioned according to its proximal length and pendant length. The resulting tree is useful to get an overview of the distribution of placements. It is mainly intended to view a few placements. For large samples, it might be a bit cluttered.
 
 Similar trees are produced by [RAxML-EPA](http://sco.h-its.org/exelixis/web/software/epa/index.html), where the file is called `RAxML_labelledTree`, and by the [`guppy tog` command](http://matsen.github.io/pplacer/generated_rst/guppy_tog.html#guppy-tog). Both programs differ in the exact way the the placements are added as edges. To control this behaviour, use the `--fully-resolve` parameter.
-
-## Options
-
-| Option  | Description |
-| ------------- | ------------- |
-| <nobr>`--jplace-path`</nobr> | List of jplace files or directories to process. For directories, only files with the extension .jplace are processed. |
-| <nobr>`--fully-resolve`</nobr> | If set, multiple placements at an edge are turned into single branches along the original branch, instead of collecting all of them in a subtree branching off from the original branch. |
-| <nobr>`--name-prefix`</nobr> | Specify a prefix to be added to all new leaf nodes, i.e., to the query sequence names. |
-| <nobr>`--out-dir`</nobr> | Directory to write files to |
 
 ## Details
 
