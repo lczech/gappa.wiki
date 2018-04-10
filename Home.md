@@ -25,7 +25,7 @@ and have no [deeper meaning](https://en.wikipedia.org/wiki/42_%28answer%29).
 
 This list contains the modules and their subcommands.
 
-### Module analyze
+### Module `analyze`
 
 | Subcommand  | Description |
 | ------------- | ------------- |
