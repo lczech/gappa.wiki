@@ -33,7 +33,9 @@ Usage: `gappa analyze labelled-tree [options]`
 <td>peng</td>
 </tr>
 </tbody>
-<tr height=20px></tr>
+<tr height=20px>
+<td colspan="2">Jplace Options:</td>
+</tr>
 <thead>
 <tr>
 <th>again</th>
