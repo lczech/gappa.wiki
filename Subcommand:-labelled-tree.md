@@ -17,47 +17,23 @@ Usage: `gappa analyze labelled-tree [options]`
 | <nobr>`--out-dir`</nobr> | `TEXT=.`<br> Directory to write files to |
 
 <table>
-<thead>
-<tr>
-<th>foo</th>
-<th>bar</th>
-</tr>
-</thead>
+<thead><tr><th colspan="2">Jplace Input</th></tr></thead>
 <tbody>
-<tr>
-<td>`baz`</td>
-<td>bim</td>
-</tr>
-<tr>
-<td>boom</td>
-<td>peng</td>
-</tr>
-<tr>
-<td>boom</td>
-<td>peng</td>
-</tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=20px></tr>
-<thead>
-<tr>
-<th colspan="2">**Jplace Options**</td>
-</tr>
-<tr>
-<th>again</th>
-<th>head</th>
-</tr>
-</thead>
+<thead><tr><th colspan="2">Options</th></tr></thead>
 <tbody>
-<tr>
-<td>baz</td>
-<td>bim</td>
-</tr>
-<tr>
-<td>boom</td>
-<td>peng</td>
-</tr>
+<tr><td><code>--name-prefix</code></td><td> <code>TEXT</code><br> Specify a prefix to be added to all new leaf nodes, i.e., to the query sequence names.</td></tr>
+<tr><td><code>--fully-resolve</code></td><td> If set, branches that contain multiple pqueries are resolved by creating a new branch for each of the pqueries individually, placed according to their distal/proximal lengths. If not set (default), all pqueries at one branch are collected in a subtree that branches off from the branch.</td></tr>
+</tbody>
+<tr height=20px></tr>
+<thead><tr><th colspan="2">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 </tbody>
 </table>
+
 
 ## Description
 
