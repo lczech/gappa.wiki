@@ -1,6 +1,6 @@
 Make a tree with each of the query sequences represented as a pendant edge.
 
-usage: `gappa analyze labelled-tree [options]`
+Usage: `gappa analyze labelled-tree [options]`
 
 ## Description
 
