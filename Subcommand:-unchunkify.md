@@ -55,7 +55,7 @@ The option takes a file, which needs to contain one jplace file path per line, i
 /path/to/chunk_12/result_12.jplace
 ```
 
-That is, each line contains a path, in the original order of the chunks. Then, in order to create the placement entry for a sequence, the number `n` of the chunk in which the sequence was "chunkified" is used to find the correct jplace file by using the `n`-th file of the list.
+That is, each line contains a path, in the original order of the chunks. Then, in order to create the placement entry for a sequence, the number `n` of the chunk in which the sequence was "chunkified" is used to find the correct jplace file by using the file in the `n`-th line of the list.
 
 <!-- Theoretically, the same effect could be achieved by providing the files in the correct order to the `--jplace-path` option, but this is error-prone and less easy to trace later. Thus, we did not implement this way. -->
 
