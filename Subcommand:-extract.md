@@ -54,3 +54,14 @@ Each line of the file needs to contain a taxon name of the tree, and the name of
     U97111_Prorodon_viridis	Alveolata
 
 Not all taxa of the reference tree have to be part of the file; all missing ones are simply considered to be part of the special basal clade.
+
+### `--color-tree-file`
+
+If provided with an output file name, an svg file is written that shows which branches of the tree were assigned to which clade:
+
+![Tree with clades marked in color.](https://github.com/lczech/gappa/blob/master/doc/img/prepare_extract_tree.png?raw=true)
+
+This is useful to verify the process and to make sure that the correct branches were selected.
+In the figure, the basal branches are gray, while three exemplary clades are marked in color.
+
+The behavior of selecting branches so that their subtrees are monophyletic with respect to a clade is visible here as well: For example, the green clade is split into two subtrees and a few single branches.
