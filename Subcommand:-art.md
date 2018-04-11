@@ -68,7 +68,7 @@ For example, sequences in the [Silva](https://www.arb-silva.de/) database are la
     >AY842031.1.1855 Eukaryota;Amoebozoa;Myxogastria;Amaurochaete;Amaurochaete comata
     >JQ031957.1.4380 Eukaryota;Amoebozoa;Myxogastria;Brefeldia;Brefeldia maxima
 
-In the example, the sequences contain an additional taxonomic level which is not present in the database. If this occurs, the last level is assumed to be species level, and removed from the path. The then resulting taxonommic path is part of the taxonomic, and hence the sequence can be used.
+In the example, the sequences contain an additional taxonomic level which is not present in the database. If this occurs, the last level is assumed to be species level, and removed from the path. The resulting taxonommic path is part of the taxonomy, and hence the sequence can be used.
 
 ### `--sub-taxonomy`
 
