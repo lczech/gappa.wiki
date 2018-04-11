@@ -37,7 +37,7 @@ For large datasets, using the `--jplace-path` option might need too much memory,
 
 ### `--chunk-list-file`
 
-The option takes a file, which needs to contain one jplace file path per line, in the order of the original chunks. For example, let's say the original sequence files were split into 13 chunks `chunk_0.fasta` to `chunk_13.fasta` by the `chunkify` command. Each of them was then placed on the reference tree, producing 13 jplace files. Then, the list file could look like this:
+The option takes a file, which needs to contain one jplace file path per line, in the order of the original chunks. For example, let's say the original sequence files were split into 13 chunks `chunk_0.fasta` to `chunk_12.fasta` by the `chunkify` command. Each of them was then placed on the reference tree, producing 13 jplace files. Then, the list file could look like this:
 
 ```
 /path/to/chunk_0/result_0.jplace
