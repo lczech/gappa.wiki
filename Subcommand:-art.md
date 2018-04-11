@@ -59,6 +59,17 @@ Eukaryota;Amoebozoa;Myxogastria;Comatricha;	4098	genus		119
 ...
 ```
 
+### `--sequence-file`
+
+The sequence file needs to be in fasta format, and contain sequences that are labelled with the taxonomic path that they belong to. This taxonomic path can either be the whole label, or everything after the first whitespace (space or tab). This allows to have sequences with unique identifiers and the first part of the label.
+
+For example, sequences in the [Silva](https://www.arb-silva.de/) database are labelled like this:
+
+    >AY842031.1.1855 Eukaryota;Amoebozoa;Myxogastria;Amaurochaete;Amaurochaete comata
+    >JQ031957.1.4380 Eukaryota;Amoebozoa;Myxogastria;Brefeldia;Brefeldia maxima
+
+In the example, the sequences contain an additional taxonomic level which is not present in the database. If this occurs, the last level is assumed to be species level, and removed from the path. The then resulting taxonommic path is part of the taxonomic, and hence the sequence can be used.
+
 ### `--sub-taxonomy`
 
 If provided with a semicolon-separated taxonomic path (e.g., `Eukaryota;Amoebozoa;`), only this subclade is used for the algorithm. That is, the algorithm behaves as if the `--taxonomy-file` only contained the taxa of the provided clade.
