@@ -40,8 +40,8 @@ This of course necessitates that the sequences are named the same as the placeme
 The algorithm assigns a clade to each of the branches of the reference tree (either one of the specified ones, or the basal clade).
 For terminal branches (leaves), the assigned clade is simply as specified in the `--clade-list-file`.
 Inner branches are assigned to a clade if all leaves on one side of the split that is induced by the branch belong to the same clade.
-That is, if a clade is monophyletic in the tree, all its branches are assigned to the same clade.
-In all other cases, the smallest monophyletic subtrees are selected, so that each subtree only contains taxa from the same clade. See the figure below for an example.
+In other words, all branches of a subtree that contains only taxa from one clade are assigned to that clade.
+See the figure below for an example.
 
 ### `--clade-list-file`
 
