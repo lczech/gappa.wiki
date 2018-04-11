@@ -37,6 +37,28 @@ Usage: `gappa prepare art [options]`
 
 ## Description
 
+Given a set of sequences and a fitting taxonomy, the command produces consensus sequences representing taxonomic clades, according to our ART method.
+The main inputs are `--taxonomy-file` and `--sequence-file`, which provide the input data, as well as the `--target-size` of how many consensus sequences to build.
+
 ## Details
 
-### Further Details
+### `--taxonomy-file`
+
+The taxonomy file needs to contain a list of the taxa used for the taxonomic expansion algorithm. Each line of the file lists a semicolon-separated taxonomic clade. Everything after the first tab is ignored.
+
+Example:
+
+```
+Eukaryota;	4	domain		
+Eukaryota;Amoebozoa;	4052	kingdom		119
+Eukaryota;Amoebozoa;Myxogastria;	4094	phylum		119
+Eukaryota;Amoebozoa;Myxogastria;Amaurochaete;	4095	genus		119
+Eukaryota;Amoebozoa;Myxogastria;Badhamia;	4096	genus		119
+Eukaryota;Amoebozoa;Myxogastria;Brefeldia;	4097	genus		119
+Eukaryota;Amoebozoa;Myxogastria;Comatricha;	4098	genus		119
+...
+```
+
+### `--sub-taxonomy`
+
+If provided with a semicolon-separated taxonomic path (e.g., `Eukaryota;Amoebozoa;`), only this subclade is used for the algorithm. That is, the algorithm behaves as if the `--taxonomy-file` only contained the taxa of the provided clade.
