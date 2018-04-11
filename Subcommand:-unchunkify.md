@@ -61,4 +61,8 @@ That is, each line contains a path, in the original order of the chunks. Then, i
 
 ### `--chunk-file-expression`
 
- in cases where the placement files follow the same naming scheme as the sequence chunk files produced by `chunkify`, 
+Alternatively, if the naming of the per-chunk jplace files is as straight forward as above, that is, the file names are just numbered, it is also possible to use an expression instead of the list file, where the `@` character is used as a placeholder for the number:
+
+    --chunk-file-expression /path/to/chunk_@/result_@.jplace
+
+This has the same effect as using the list file.
