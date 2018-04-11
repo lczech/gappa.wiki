@@ -61,7 +61,7 @@ Eukaryota;Amoebozoa;Myxogastria;Comatricha;	4098	genus		119
 
 ### `--sequence-file`
 
-The sequence file needs to be in fasta format, and contain sequences that are labelled with the taxonomic path that they belong to. This taxonomic path can either be the whole label, or everything after the first whitespace (space or tab). This allows to have sequences with unique identifiers and the first part of the label.
+The sequence file needs to be in fasta format, and contain sequences that are labelled with the taxonomic path that they belong to. This taxonomic path can either be the whole label, or everything after the first whitespace (space or tab). This allows to have sequences with unique identifiers as the first part of the label.
 
 For example, sequences in the [Silva](https://www.arb-silva.de/) database are labelled like this:
 
