@@ -7,8 +7,8 @@ Usage: `gappa prepare extract [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--clade-list-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of taxon to clade mapping.</td></tr>
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--clade-list-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of taxon to clade mapping.</td></tr>
 <tr><td><code>--fasta-path</code></td><td> <code>TEXT ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -27,3 +27,30 @@ Usage: `gappa prepare extract [options]`
 </table>
 
 ## Description
+
+The command takes one or more jplace files as input, as well as a file describing clades of the reference tree used in the jplace files.
+It then finds all placements in those clades and writes per-clade placement files, each of them containing only those placements that had more of their mass (likelihood weights) in that clade than specified by `--threshold`.
+Furthermore, two special clades are produced: `basal_branches`, which collects all placements that have their mass on branches that do not belong to any clade, as well as `uncertain`, which collects placements where no clade (including the basal clade) have more than the threshold amount of the mass in them.
+
+Furthermore, if a set of fasta sequence files is provided, the command also creates per-clade fasta files, containing the sequences corresponding to the placements of the jplace files.
+This of course necessitates that the sequences are named the same as the placements - which is given if the placement files are simply the result of placing the sequences on a reference tree.
+
+## Details
+
+The algorithm then assigns a clade to each of the branches of the reference tree (either one of the specified ones, or the basal clade).
+For terminal branches (leaves), the assigned clade is simply as specified in the `--clade-list-file`.
+Inner branches are assigned to a clade if all leaves on one side of the split that is induced by the branch belong to the same clade.
+That is, if a clade is monophyletic in the tree, all its branches are assigned to the same clade.
+In all other cases, the smallest monophyletic subtrees are selected, so that each subtree only contains taxa from the same clade. See the figure below for an example.
+
+### `--clade-list-file`
+
+This file describes which taxa of the reference tree are considered to belong to which clade.
+Each line of the file needs to contain a taxon name of the tree, and the name of the clade it belongs to, separated by a tab:
+
+    AF401522_Carchesium_polypinum	Alveolata
+    X56165_Tetrahymena_thermophila	Alveolata
+    X03772_Paramecium_tetraurelia	Alveolata
+    U97111_Prorodon_viridis	Alveolata
+
+Not all taxa of the reference tree have to be part of the file; all missing ones are simply considered to be part of the special basal clade.
