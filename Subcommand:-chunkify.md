@@ -52,10 +52,10 @@ resulting in a run time of 12 min and 440 MB memory usage with a single thread.
 
 The `--min-abundance` option is meant for fasta files which were already deduplicated, that is, which do not contain duplicate sequences, but have unique sequences with their abundances annotated in the sequence label itself.
 Such files are for example produced by the [vsearch](https://github.com/torognes/vsearch) command `--derep_fulllength`.
-If the `--min-abundance` option is used with a value greater than 1 for files that do not contain abundance information in the sequence labels, all sequences will be filtered out, because their abundance is then considered to be `1`.
+If the `--min-abundance` option is used with a value greater than 1 for files that do not contain abundance information in the sequence labels, all sequences will be filtered out, because their abundance is then considered to be 1.
 
 The abundance information in sequence labels can be specified in two ways:
 
+  * Using the format `[;]size=123[;]`, appearing anywhere in the label. The semicoli are optional.
   * Appended via underscore: `name_123`. In this case, the number has to be the last in
     the label, that is, no other text may follow.
-  * Using the format `[;]size=123[;]`. The semicoli are optional.
