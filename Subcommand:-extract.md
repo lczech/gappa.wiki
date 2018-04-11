@@ -51,7 +51,7 @@ Each line of the file needs to contain a taxon name of the tree, and the name of
     AF401522_Carchesium_polypinum	Alveolata
     X56165_Tetrahymena_thermophila	Alveolata
     X03772_Paramecium_tetraurelia	Alveolata
-    U97111_Prorodon_viridis	Alveolata
+    ...
 
 Not all taxa of the reference tree have to be part of the file; all missing ones are simply considered to be part of the special basal clade.
 
