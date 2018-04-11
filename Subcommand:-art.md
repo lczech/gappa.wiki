@@ -72,4 +72,4 @@ In the example, the sequences contain an additional taxonomic level which is not
 
 ### `--sub-taxonomy`
 
-If provided with a semicolon-separated taxonomic path (e.g., `Eukaryota;Amoebozoa;`), only this subclade is used for the algorithm. That is, the algorithm behaves as if the `--taxonomy-file` only contained the taxa of the provided clade.
+If provided with a semicolon-separated taxonomic path (e.g., `Eukaryota;Amoebozoa;`), only this subclade is used for the algorithm. That is, the algorithm behaves as if the `--taxonomy-file` and `--sequence-file` only contained the taxa and sequences of the provided clade.
