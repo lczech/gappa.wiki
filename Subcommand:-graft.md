@@ -1,6 +1,6 @@
 Make a tree with each of the query sequences represented as a pendant edge.
 
-Usage: `gappa analyze labelled-tree [options]`
+Usage: `gappa analyze graft [options]`
 
 ## Options
 
@@ -37,9 +37,9 @@ They are named like the input files, but replace the file extension by `.newick`
 
 If `--fully-resolve` is not provided (default), all placements at one edge are collected as children of one central base edge:
 
-![Multifurcating labelled tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_multifurcating.png?raw=true)
+![Multifurcating grafted tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_multifurcating.png?raw=true)
 
-This method is similar to the way [RAxML-EPA](http://sco.h-its.org/exelixis/web/software/epa/index.html) produces a labelled tree.
+This method is similar to the way [RAxML-EPA](http://sco.h-its.org/exelixis/web/software/epa/index.html) produces a grafted tree, which is there called "labelled tree".
 
 The base edge is positioned on the original edge at the average `proximal_length` of the placements. The base edge has a multifurcation if there are more than two placements on the edge.
 
@@ -51,9 +51,9 @@ Using this method, the new nodes of the resulting tree are easier to distinguish
 
 If `--fully-resolve` is provided, all placements per branch are turned into single leaf nodes:
 
-![Fully resolved labelled tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_fully_resolved.png?raw=true)
+![Fully resolved grafted tree.](https://github.com/lczech/genesis/blob/master/doc/img/placement/labelled_tree_fully_resolved.png?raw=true)
 
-This method is similar to the way [`guppy tog`]((http://matsen.github.io/pplacer/generated_rst/guppy_tog.html#guppy-tog)) produces a labelled tree.
+This method is similar to the way [`guppy tog`]((http://matsen.github.io/pplacer/generated_rst/guppy_tog.html#guppy-tog)) produces a grafted tree.
 
 The original edge is splitted into separate parts where each placement edge is attached. The branch lengths between those parts are calculated using the proximal length of the placements, while the branch lengths of the placement edges use their pendant length.
 
@@ -67,4 +67,4 @@ Pqueries with multiple names are treated as if each name is a separate placement
 
 ### `--name-prefix`
 
-Specify a prefix to be added to all new leaf nodes (the ones that represent placements). This is useful if a pquery name also occurs as a name in the original tree. By default, empty. In order to get the same naming as labelled trees as produced by RAxML, use `QUERY___`.
+Specify a prefix to be added to all new leaf nodes (the ones that represent placements). This is useful if a pquery name also occurs as a name in the original tree. By default, empty. In order to get the same naming as grafted trees as produced by RAxML, use `QUERY___`.
