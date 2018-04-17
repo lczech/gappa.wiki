@@ -1,4 +1,4 @@
-Chunkify a set of fasta files and create abundance maps.
+Taxonomically assign placed query sequences and output tabulated summarization.
 
 Usage: `gappa analyze assign [options]`
 
@@ -27,14 +27,16 @@ Usage: `gappa analyze assign [options]`
 
 The command takes one or more `jplace` files as input and assigns the likelihood weights of each placement to a taxonomic rank, then prints a high level profile of how the total likelihood weight is distributed on the taxonomy, specified by the `taxon-file`. To achieve this, the command operates in three phases.
 
-First, the tree found in the `jplace` input is labelled according to the information found in the [`taxon-file`](#--taxon-file), beginning at the tip nodes.
+First, the tree found in the `jplace` input is labelled according to the information found in the [`taxon-file`](#taxonomic-label-file--taxon-file), beginning at the tip nodes.
 Inner nodes of the tree are labelled according to the most specific taxonomic rank shared by both its child nodes (i.e. if one child is labelled A;B;C, and the other is labelled A;B;D, the parent node will be labelled A;B). The resulting labelled tree will be printed to file as the first intermediate result.
 
-Then, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](--distribution-ratio).
+Then, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](#distribution-ratio---distribution-ratio). This triggers the second intermediate result, which is a file containing the per-qery results of this assignment.
+
+Finally, the command summarizes these assignments by collapsing them into one tabulation, showing information about the sum total distibution of likelihood weight across the taxonomy ([example](#final-output)).
 
 ## Details
 
-### `--taxon-file`
+### Taxonomic Label File (`--taxon-file`)
 This file is used to assign machine-readable taxonomic paths to taxa in the reference tree (as specified in the `jplace` input).
 The format is as follows. Each line represents one assignment and contains two columns: the taxon label as it appears in the tree, followed by the semicolon-separated taxonomic path. The two colums should be separated by a tab character.
 
@@ -65,4 +67,54 @@ p---------------d
            <--->
               |
          distal length
+```
+#### Fixed Ratio Example:
+When `--distribution-ratio` is used with a fixed specified value (between 0.0 and 1.0), that value defines how the likelihood weight is split between the two labels.
+It defines the fraction of the likelihood weight that will contribute to the label at node `p` in the example below, where `p` is the _proximal node_, meaning the node that is closer to the (virtual) root of the tree.
+```
+--distribution-ratio 0.25
+
+      q
+      |
+      |
+p-----------d
+▲ 0.25      ▲ 0.75
+ \         /
+  \       /
+   \     /
+LWR: 1.0
+```
+
+### Final Output
+The final output of the command is a tabulation of the distribution of the total likelihood weight across the taxonomy. The meaning of the column headers are:
+- `LWR`: likelihood weight that was assigned to this exact taxonomic path
+- `fract`: `LWR` divided by the global total likelihood weight
+- `aLWR`: sum of the likelihood weight that was assigned either to this taxonomic path or any taxonomic path below this
+- `afract`: `aLWR` divided by the global total likelihood weight
+- `taxopath`: the taxonomic path
+
+#### Example (`--distribution-ratio 0.49`):
+
+```
+LWR     fract   aLWR    afract  taxopath
+0       0       2       1       Eukaryota
+0       0       2       1       Eukaryota;Animalia
+0.49    0.245   2       1       Eukaryota;Animalia;Chordata
+0       0       1       0.5     Eukaryota;Animalia;Chordata;Amphibia
+0.49    0.245   1       0.5     Eukaryota;Animalia;Chordata;Amphibia;Anura
+0.51    0.255   0.51    0.255   Eukaryota;Animalia;Chordata;Amphibia;Anura;Rhacophoridae
+0       0       0.51    0.255   Eukaryota;Animalia;Chordata;Mammalia
+0       0       0.51    0.255   Eukaryota;Animalia;Chordata;Mammalia;Rodentia
+0.51    0.255   0.51    0.255   Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
+
+```
+
+### Filtering (`--sub-taxopath`)
+Additionally, the tabulated output may be filtered (constrained) to include only a part of the taxonomy.
+This behavior is regulated via the `--sub-taxopath` option.
+#### Example `--sub-taxopath "Eukaryota;Animalia;Chordata;Amphibia"`:
+```
+LWR     fract   aLWR    afract  taxopath
+0.49    0.49    1       1       Anura
+0.51    0.51    0.51    0.51    Anura;Rhacophoridae
 ```
