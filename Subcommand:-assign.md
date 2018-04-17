@@ -28,13 +28,18 @@ Usage: `gappa analyze assign [options]`
 The command takes one or more `jplace` files as input and assigns the likelihood weights of each placement to a taxonomic rank, then prints a high level profile of how the total likelihood weight is distributed on the taxonomy, specified by the `taxon-file`. To achieve this, the command operates in three phases.
 
 First, the tree found in the `jplace` input is labelled according to the information found in the [`taxon-file`](#taxonomic-label-file--taxon-file), beginning at the tip nodes.
-Inner nodes of the tree are labelled according to the most specific taxonomic rank shared by both its child nodes (i.e. if one child is labelled A;B;C, and the other is labelled A;B;D, the parent node will be labelled A;B). The resulting labelled tree will be printed to file as the first intermediate result.
+Inner nodes of the tree are labelled according to the most specific taxonomic rank shared by both its child nodes (i.e. if one child is labelled A;B;C, and the other is labelled A;B;D, the parent node will be labelled A;B). The resulting labelled tree will be printed to file as the first intermediate result (filename `labelled_tree`).
 
-Then, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](#distribution-ratio---distribution-ratio). This triggers the second intermediate result, which is a file containing the per-qery results of this assignment.
+Then, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](#distribution-ratio---distribution-ratio). This triggers the second intermediate result, which is a file containing the per-qery results of this assignment (filename `per_query_assign`).
 
-Finally, the command summarizes these assignments by collapsing them into one tabulation, showing information about the sum total distibution of likelihood weight across the taxonomy ([example](#final-output)).
+Finally, the command summarizes these assignments by collapsing them into one tabulation, showing information about the sum total distibution of likelihood weight across the taxonomy ([example](#final-output), filename `profile.csv`).
 
 ## Details
+
+### jplace File(s) (`--jplace-path`)
+List of jplace files or directories to process. For directories, only files with the extension `.jplace` are processed. When multiple files are specified, the command will treat them all as one collective input (as opposed to processing each independently).
+Please note that all files must have compatible trees, i.e. same topology and tip labels that are congruent with the assignment in the `taxon-file`.
+We further strongly reccommend that all trees are exactly identical to facilitate beter comparability, however differences in branch lengths will not cause the command to fail.
 
 ### Taxonomic Label File (`--taxon-file`)
 This file is used to assign machine-readable taxonomic paths to taxa in the reference tree (as specified in the `jplace` input).
@@ -43,14 +48,14 @@ The format is as follows. Each line represents one assignment and contains two c
 #### Example:
 
 ```
-Seal	Eukaryota;Animalia;Chordata;Mammalia;Carnivora;Phocoiae
-Whale	Eukaryota;Animalia;Chordata;Mammalia;Cetartiodactyla;
-Mouse	Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
-Human	Eukaryota;Animalia;Chordata;Mammalia;Primates;Homonidae
-Chicken	Eukaryota;Animalia;Chordata;Amphibia;Galliformes;Phasianidae
-Frog	Eukaryota;Animalia;Chordata;Amphibia;Anura;Dendrobatidae
-Loach	Eukaryota;Animalia;Chordata;Amphibia;Anura;Rhacophoridae
-Cow	Eukaryota;Animalia;Chordata;Mammalia;Artiodactyla;Bovidae
+Seal    Eukaryota;Animalia;Chordata;Mammalia;Carnivora;Phocoiae
+Whale   Eukaryota;Animalia;Chordata;Mammalia;Cetartiodactyla;
+Mouse   Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
+Human   Eukaryota;Animalia;Chordata;Mammalia;Primates;Homonidae
+Chicken Eukaryota;Animalia;Chordata;Amphibia;Galliformes;Phasianidae
+Frog    Eukaryota;Animalia;Chordata;Amphibia;Anura;Dendrobatidae
+Loach   Eukaryota;Animalia;Chordata;Amphibia;Anura;Rhacophoridae
+Cow     Eukaryota;Animalia;Chordata;Mammalia;Artiodactyla;Bovidae
 ```
 
 ### Distribution Ratio (`--distribution-ratio`)
@@ -111,7 +116,7 @@ LWR     fract   aLWR    afract  taxopath
 
 ### Filtering (`--sub-taxopath`)
 Additionally, the tabulated output may be filtered (constrained) to include only a part of the taxonomy.
-This behavior is regulated via the `--sub-taxopath` option.
+This behavior is regulated via the `--sub-taxopath` option, and the result is printed to a file called `profile_filtered.csv` in the specified output directory.
 #### Example `--sub-taxopath "Eukaryota;Animalia;Chordata;Amphibia"`:
 ```
 LWR     fract   aLWR    afract  taxopath
