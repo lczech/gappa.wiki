@@ -43,14 +43,14 @@ The format is as follows. Each line represents one assignment and contains two c
 #### Example:
 
 ```
-Seal  Eukaryota;Animalia;Chordata;Mammalia;Carnivora;Phocoiae
-Whale Eukaryota;Animalia;Chordata;Mammalia;Cetartiodactyla;
-Mouse Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
-Human Eukaryota;Animalia;Chordata;Mammalia;Primates;Homonidae
-Chicken Eukaryota;Animalia;Chordata;Amphibia;Galliformes;Phasianidae
-Frog  Eukaryota;Animalia;Chordata;Amphibia;Anura;Dendrobatidae
-Loach Eukaryota;Animalia;Chordata;Amphibia;Anura;Rhacophoridae
-Cow Eukaryota;Animalia;Chordata;Mammalia;Artiodactyla;Bovidae
+Seal	Eukaryota;Animalia;Chordata;Mammalia;Carnivora;Phocoiae
+Whale	Eukaryota;Animalia;Chordata;Mammalia;Cetartiodactyla;
+Mouse	Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
+Human	Eukaryota;Animalia;Chordata;Mammalia;Primates;Homonidae
+Chicken	Eukaryota;Animalia;Chordata;Amphibia;Galliformes;Phasianidae
+Frog	Eukaryota;Animalia;Chordata;Amphibia;Anura;Dendrobatidae
+Loach	Eukaryota;Animalia;Chordata;Amphibia;Anura;Rhacophoridae
+Cow	Eukaryota;Animalia;Chordata;Mammalia;Artiodactyla;Bovidae
 ```
 
 ### Distribution Ratio (`--distribution-ratio`)
