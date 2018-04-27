@@ -1,7 +1,7 @@
 Subcommand dispersion
 ================================
 
-Calcualte the Edge Dispersion between samples.
+Calculate the Edge Dispersion between samples.
 
 Usage: `./gappa analyze dispersion [options]`
 
