@@ -37,7 +37,7 @@ Usage: `gappa prepare art [options]`
 
 ## Description
 
-Given a set of sequences and a fitting taxonomy, the command produces consensus sequences representing taxonomic clades, according to our ART method.
+Given a set of sequences and a fitting taxonomy, the command produces consensus sequences representing taxonomic clades, according to our ART method as described [here](https://www.biorxiv.org/content/early/2018/04/11/299792).
 The main inputs are `--sequence-file` and `--taxonomy-file`, which provide the input data, as well as the `--target-size` of how many consensus sequences to build.
 
 ![ART workflow.](https://github.com/lczech/gappa/blob/master/doc/img/png/workflow_art.png?raw=true)
