@@ -65,7 +65,7 @@ By default, the command creates dispersion trees using all valid combinations of
 
 ### `--edge-values`
 
-Controls whether to use masses or imbalances (or both). The former highlights the dispersion on single edges, while the latter considers whole clades. <!-- See the paper for details on the differences between these two variants. -->
+Controls whether to use masses or imbalances. By default, trees using both of them are crated. Using masses highlights the dispersion on single edges, while using imbalances considers whole clades. <!-- See the paper for details on the differences between these two variants. -->
 
 ### `--method`
 
