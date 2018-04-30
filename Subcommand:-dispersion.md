@@ -7,14 +7,14 @@ Usage: `./gappa analyze dispersion [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ... (REQUIRED)</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
 <tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the dispersion.</td></tr>
-<tr><td><code>--method</code></td><td> <code>TEXT in {all,cv,cv-logvmr,var,var-log,vmr-log}=all</code><br> Method of dispersion. Variance (var), variance log-scaled (var-log), coefficient of variation (cv, standard deviation divided by mean), coefficient of variation log-scaled (cv-log), variance to mean ratio (vmr, Index of Dispersion), variance to mean ratio log-scaled (vmr-log) or all of them (as far as they are applicable).</td></tr>
+<tr><td><code>--method</code></td><td> <code>TEXT in {all,cv,cv-log,var,var-log,vmr,vmr-log}=all</code><br> Method of dispersion. Either all (as far as they are applicable), or any of: coefficient of variation (cv, standard deviation divided by mean), coefficient of variation log-scaled (cv-log), variance (var), variance log-scaled (var-log), variance to mean ratio (vmr, Index of Dispersion), variance to mean ratio log-scaled (vmr-log).</td></tr>
 <tr><td><code>--normalize</code></td><td> If set, the masses of the input files are normalized first, so that each sample contributes a total mass of 1 to the result.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -56,3 +56,20 @@ The command takes a set of `jplace` files, and calculates and visualizes the Edg
 
 The command is useful as a first exploratory tool to detect placement heterogeneity across samples. Subfigure (a) shows the variance of the edge masses, without any further processing. One outlier (marked with an arrow) dominates the variances, which hides the values on most other edges. Thus, in subfigure (b), we used logarithmic scaling, which reveals more details on the edges with lower placement mass variance. 
 Subfigure (c) shows the Index of Dispersion of the edge masses, that is, the variance normalized by the mean. That means, edges with a higher number of placements can also have a higher variance. The subfigure again uses a logarithmic scale because of the outlier. The subfigure reveals more details on edges that exhibit a lower variance, which are shown in medium green colors. Lastly, subfigure (d) shows the variance of edge imbalances (instead of edge masses).
+
+## Details
+
+By default, the command creates dispersion trees using all valid combinations of variants of the method. The following two options change this behavior.
+
+### `--edge-values`
+
+Controls whether to use masses or imbalances (or both). The former highlights the dispersion on single edges, while the latter considers whole clades. <!-- See the paper for details on the differences between these two variants. -->
+
+### `--method`
+
+Controls which method of dispersion is used for the visualization. By default, all valid ones are used, that is, trees for each of them are created.
+
+When using edge masses (see `--edge-values`), the per-branch values can be scaled and normalized in different ways: Simple variance (`var`), coefficient of variation (`cv`, that is, standard deviation divided by mean), or
+variance to mean ratio (`vmr`, also called the Index of Dispersion), and the logarithmically scaled versions of these.
+
+When using edge imbalances however, only the variance is a valid method. This is because imbalances are not zero-based values, so dividing by mean is not a reasonable operation.
