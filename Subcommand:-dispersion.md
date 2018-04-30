@@ -52,6 +52,8 @@ Usage: `./gappa analyze dispersion [options]`
 
 The command takes a set of `jplace` files, and calculates and visualizes the Edge Dispersion per edge of the reference tree. The files need to have the same reference tree.
 
+Edge Dispersion is explained and evaluated in detail in our article (in preparation). The following figure and its caption is an example from this article:
+
 ![Dispersion Trees.](https://github.com/lczech/gappa/blob/master/doc/img/png/all_dispersions.png?raw=true)
 
 The command is useful as a first exploratory tool to detect placement heterogeneity across samples. Subfigure (a) shows the variance of the edge masses, without any further processing. One outlier (marked with an arrow) dominates the variances, which hides the values on most other edges. Thus, in subfigure (b), we used logarithmic scaling, which reveals more details on the edges with lower placement mass variance. 
