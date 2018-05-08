@@ -72,7 +72,7 @@ Controls whether to use masses or imbalances. By default, trees using both of th
 Controls which method of dispersion is used for the visualization. By default, all valid ones are used, that is, trees for each of them are created.
 
 When using edge masses (see `--edge-values`), the per-branch values can be scaled and normalized in different ways: Simple variance (`var`), coefficient of variation (`cv`, that is, standard deviation divided by mean), or
-variance to mean ratio (`vmr`, also called the Index of Dispersion), and the logarithmically scaled versions of these.
+variance to mean ratio (`vmr`, also called the Index of Dispersion), and the logarithmically scaled versions of these (`var-log`, `cv-log`, and `vmr-log`).
 
 When using edge imbalances however, only the variance is a valid method. This is because imbalances are not zero-based values, so dividing by mean is not a reasonable operation.
 
