@@ -15,7 +15,7 @@ Usage: `./gappa analyze dispersion [options]`
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
 <tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the dispersion.</td></tr>
 <tr><td><code>--method</code></td><td> <code>TEXT in {all,cv,cv-log,var,var-log,vmr,vmr-log}=all</code><br> Method of dispersion. Either all (as far as they are applicable), or any of: coefficient of variation (cv, standard deviation divided by mean), coefficient of variation log-scaled (cv-log), variance (var), variance log-scaled (var-log), variance to mean ratio (vmr, Index of Dispersion), variance to mean ratio log-scaled (vmr-log).</td></tr>
-<tr><td><code>--normalize</code></td><td> If set, the masses of the input files are normalized first, so that each sample contributes a total mass of 1 to the result.</td></tr>
+<tr><td><code>--no-normalize</code></td><td>If set, the masses of the input files are not normalized. Then, each sample contributes as much as to the result as it has pqueries.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
