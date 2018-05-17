@@ -30,7 +30,7 @@ Usage: `gappa prepare chunkify [options]`
 
 The command is one of the steps of our data preprocessing pipeline for phylogenetic placements as described [here](https://www.biorxiv.org/content/early/2018/04/11/299792). It takes one or more fasta files as input, e.g., each representing an environmental sample. It then writes out numbered chunks files of equal size, containing the unique sequences of the input. For each input file, it also writes an abundance map file, which stores the per-sequence abundances in the input. In order to identify unique sequences, it uses a hash value of the sequence data, which is also assigned as a new name to the sequences in the chunks.
 
-![Chunkify and Unchunkify Workflow.](https://github.com/lczech/gappa/blob/master/doc/img/png/workflow_chunkify.png?raw=true)
+![Chunkify and Unchunkify Workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_chunkify.png?raw=true)
 
 The produced chunk files are intended to be used with [phylogenetic placement](../wiki/Phylogenetic-Placement) next (after potentially aligning them first to the reference). Using chunks of equal size ensures relatively stable run times for each chunk, so that large datasets can be processed efficiently on a computer cluster. Furthermore, as the chunks only contain unique sequences, compute time is further reduced.
 
