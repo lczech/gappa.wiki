@@ -7,15 +7,16 @@ Usage: `./gappa analyze dispersion [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ... (REQUIRED)</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the dispersion.</td></tr>
-<tr><td><code>--method</code></td><td> <code>TEXT in {all,cv,cv-log,var,var-log,vmr,vmr-log}=all</code><br> Method of dispersion. Either all (as far as they are applicable), or any of: coefficient of variation (cv, standard deviation divided by mean), coefficient of variation log-scaled (cv-log), variance (var), variance log-scaled (var-log), variance to mean ratio (vmr, Index of Dispersion), variance to mean ratio log-scaled (vmr-log).</td></tr>
-<tr><td><code>--no-normalize</code></td><td> If set, the masses of the input files are not normalized. Then, each sample contributes as much as to the result as it has pqueries.</td></tr>
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT in {absolute,relative}=absolute</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
+<tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the dispersion.</td></tr>
+<tr><td><code>--method</code></td><td> <code>TEXT in {all,cv,cv-log,sd,sd-log,var,var-log,vmr,vmr-log}=all</code><br> Method of dispersion. Either all (as far as they are applicable), or any of: coefficient of variation (cv, standard deviation divided by mean), coefficient of variation log-scaled (cv-log), standard deviation (sd), standard deviation log-scaled (sd-log)variance (var), variance log-scaled (var-log), variance to mean ratio (vmr, also called Index of Dispersion), variance to mean ratio log-scaled (vmr-log).</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
@@ -61,7 +62,7 @@ Subfigure (c) shows the Index of Dispersion of the edge masses, that is, the var
 
 ## Details
 
-By default, the command creates dispersion trees using all valid combinations of variants of the method. The following two options change this behavior.
+By default, the command creates dispersion trees using all specified valid combinations of variants of the method. The following two options change this behavior.
 
 ### Edge Masses and Imbalances (`--edge-values`)
 
@@ -71,13 +72,16 @@ Controls whether to use masses or imbalances. By default, trees using both of th
 
 Controls which method of dispersion is used for the visualization. By default, all valid ones are used, that is, trees for each of them are created.
 
-When using edge masses (see `--edge-values`), the per-branch values can be scaled and normalized in different ways: Simple variance (`var`), coefficient of variation (`cv`, that is, standard deviation divided by mean), or
-variance to mean ratio (`vmr`, also called the Index of Dispersion), and the logarithmically scaled versions of these (`var-log`, `cv-log`, and `vmr-log`).
+When using edge masses (see `--edge-values`), the per-branch values can be scaled and normalized in different ways: Simple variance (`var`) or standard deviation (`sd`), coefficient of variation (`cv`, that is, standard deviation divided by mean), or variance to mean ratio (`vmr`, also called the Index of Dispersion), and the logarithmically scaled versions of these (`var-log`, `sd-log`, `cv-log`, and `vmr-log`).
 
-When using edge imbalances however, only the variance is a valid method. This is because imbalances are not zero-based values, so dividing by mean is not a reasonable operation.
+When using edge imbalances however, only the variance and standard deviation are valid methods. This is because imbalances are not zero-based values, so dividing by mean is not a reasonable operation.
 
-### Normalization (`--no-normalize`)
+### Normalization (`--mass-norm`)
 
-By default, each sample (that is, each input `jplace` file) is normalized so that they all contribute equally to the result. Hence, the dispersion is measured relatively. That is, a branch exhibits a high dispersion if samples differ in the relative amount of placements on that branch (or in the clade, for imbalances) compared to the other placements in that sample.
+As the command is meant to show differences in a set of `jplace` samples files, it is important how those are normalized. Thus, the option is required.
 
-On the other hand, if `--no-normalize` is specified, the normalization step is skipped. Thus, dispersion is measured absolutely. Branches then exhibit a high dispersion, if samples differ in the absolute number of placements on that branch (or clade). This can vastly differ from the normalized result, as the dispersion then depends on the total number of pqueries in each sample - which in turn depend on things like amplification bias, rarefaction, and other factors that can change the total number of sequences per sample.
+If using `--mass-norm relative`, each sample (that is, each input `jplace` file) is normalized to unit mass 1.0, so that they all contribute equally to the result. Hence, the dispersion is measured relatively. That is, a branch exhibits a high dispersion if samples differ in the relative amount of placements on that branch (or in the clade, for imbalances) compared to the other placements in that sample.
+
+On the other hand, if `--mass-norm absolute` is specified, the samples are not normalized. Thus, dispersion is measured absolutely. Branches then exhibit a high dispersion, if samples differ in the absolute number of placements on that branch (or clade). This can vastly differ from the normalized result, as the dispersion then depends on the total number of pqueries in each sample - which in turn depend on things like amplification bias, rarefaction, and other factors that can change the total number of sequences per sample.
+
+The decision whether to use relative or absolute abundances depends on the use case and what each sample represents. See our article for details.
