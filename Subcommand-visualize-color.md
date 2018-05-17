@@ -23,11 +23,11 @@ Usage: `./gappa analyze visualize-color [options]`
 <tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
 <tr><td><code>--log-scaling</code></td><td> If set, the sequential color list is logarithmically scaled instead of linearily.</td></tr>
 <tr><td><code>--max-value</code></td><td> <code>FLOAT</code><br> Maximum value that is represented by the color scale. If not set, the maximum value in the data is used.</td></tr>
-<tr><td><code>--over-color</code></td><td> <code>TEXT=#00ffff</code><br> Color used to indicate values above max.</td></tr>
 <tr><td><code>--clip-over</code></td><td> Clip (clamp) values greater than max to be inside [ min, max ]. If set, --over-color is not used to indicate values out of range.</td></tr>
+<tr><td><code>--over-color</code></td><td> <code>TEXT=#00ffff</code><br> Color used to indicate values above max.</td></tr>
 <tr><td><code>--min-value</code></td><td> <code>FLOAT</code><br> Minimum value that is represented by the color scale. If not set, the minimum value in the data is used.</td></tr>
-<tr><td><code>--under-color</code></td><td> <code>TEXT=#ff00ff</code><br> Color used to indicate values below min.</td></tr>
 <tr><td><code>--clip-under</code></td><td> Clip (clamp) values less than min to be inside [ min, max ]. If set, --under-color is not used to indicate values out of range.</td></tr>
+<tr><td><code>--under-color</code></td><td> <code>TEXT=#ff00ff</code><br> Color used to indicate values below min.</td></tr>
 <tr><td><code>--clip</code></td><td> Clip (clamp) values to be inside [ min, max ]. This option is a shortcut to set --clip-under and --clip-over at once.</td></tr>
 <tr><td><code>--mask-value</code></td><td> <code>FLOAT</code><br> Mask value that identifies invalid values. Value in the data that compare equal to the mask value are colored using --mask-color. This is meant as a simple means of filtering and visualizing invalid values. If not set, no masking value is applied.</td></tr>
 <tr><td><code>--mask-color</code></td><td> <code>TEXT=#ffff00</code><br> Color used to indicate masked values.</td></tr>
@@ -57,4 +57,3 @@ Usage: `./gappa analyze visualize-color [options]`
 </table>
 
 ## Description
-
