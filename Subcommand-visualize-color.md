@@ -1,0 +1,60 @@
+Make a tree with edges colored according to the placement mass of the samples.
+
+Usage: `./gappa analyze visualize-color [options]`
+
+## Options
+
+<table>
+<thead><tr><th colspan="2" align="left">Input</th></tr></thead>
+<tbody>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ... (REQUIRED)</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
+<tbody>
+<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+<tr><td><code>--mass-norm</code></td><td> <code>TEXT in {absolute,relative}=absolute</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Color</th></tr></thead>
+<tbody>
+<tr><td><code>--color-list</code></td><td> <code>TEXT=BuPuBk</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
+<tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
+<tr><td><code>--log-scaling</code></td><td> If set, the sequential color list is logarithmically scaled instead of linearily.</td></tr>
+<tr><td><code>--max-value</code></td><td> <code>FLOAT</code><br> Maximum value that is represented by the color scale. If not set, the maximum value in the data is used.</td></tr>
+<tr><td><code>--over-color</code></td><td> <code>TEXT=#00ffff</code><br> Color used to indicate values above max.</td></tr>
+<tr><td><code>--clip-over</code></td><td> Clip (clamp) values greater than max to be inside [ min, max ]. If set, --over-color is not used to indicate values out of range.</td></tr>
+<tr><td><code>--min-value</code></td><td> <code>FLOAT</code><br> Minimum value that is represented by the color scale. If not set, the minimum value in the data is used.</td></tr>
+<tr><td><code>--under-color</code></td><td> <code>TEXT=#ff00ff</code><br> Color used to indicate values below min.</td></tr>
+<tr><td><code>--clip-under</code></td><td> Clip (clamp) values less than min to be inside [ min, max ]. If set, --under-color is not used to indicate values out of range.</td></tr>
+<tr><td><code>--clip</code></td><td> Clip (clamp) values to be inside [ min, max ]. This option is a shortcut to set --clip-under and --clip-over at once.</td></tr>
+<tr><td><code>--mask-value</code></td><td> <code>FLOAT</code><br> Mask value that identifies invalid values. Value in the data that compare equal to the mask value are colored using --mask-color. This is meant as a simple means of filtering and visualizing invalid values. If not set, no masking value is applied.</td></tr>
+<tr><td><code>--mask-color</code></td><td> <code>TEXT=#ffff00</code><br> Color used to indicate masked values.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--write-newick-tree</code></td><td> If set, the tree is written to a Newick file.</td></tr>
+<tr><td><code>--write-nexus-tree</code></td><td> If set, the tree is written to a Nexus file.</td></tr>
+<tr><td><code>--write-phyloxml-tree</code></td><td> If set, the tree is written to a Phyloxml file.</td></tr>
+<tr><td><code>--write-svg-tree</code></td><td> If set, the tree is written to a Svg file.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT in {circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
+<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT in {cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
+<tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
+<tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=tree</code><br> File prefix for tree files</td></tr>
+</tbody>
+</table>
+
+## Description
+
