@@ -57,3 +57,6 @@ Usage: `./gappa analyze visualize-color [options]`
 </table>
 
 ## Description
+
+
+![Placements visualized by per-branch colors.](https://github.com/lczech/gappa/blob/master/doc/png/analyze_visualize_color.png?raw=true)
