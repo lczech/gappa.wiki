@@ -85,3 +85,11 @@ If using `--mass-norm relative`, each sample (that is, each input `jplace` file)
 On the other hand, if `--mass-norm absolute` is specified, the samples are not normalized. Thus, dispersion is measured absolutely. Branches then exhibit a high dispersion, if samples differ in the absolute number of placements on that branch (or clade). This can vastly differ from the normalized result, as the dispersion then depends on the total number of pqueries in each sample - which in turn depend on things like amplification bias, rarefaction, and other factors that can change the total number of sequences per sample.
 
 The decision whether to use relative or absolute abundances depends on the use case and what each sample represents. See our article for details.
+
+<!-- 
+Example to run both:
+${GAPPA} analyze dispersion --jplace-path ${SAMPLES} --write-svg-tree --svg-tree-ladderize --out-dir ${BASEDIR}/dispersion/ --tree-file-prefix disp_rel_ --mass-norm relative
+${GAPPA} analyze dispersion --jplace-path ${SAMPLES} --write-svg-tree --svg-tree-ladderize --out-dir ${BASEDIR}/dispersion/ --tree-file-prefix disp_abs_ --mass-norm absolute
+
+Caveat: imbalances basically only makes sense with relative masses... should mention that!
+-->
