@@ -30,7 +30,7 @@ Usage: `gappa prepare extract [options]`
 
 The command extracts the queries that are placed in specified clades of the reference tree and writes per-clade `jplace` files. It is mainly intended for the multilevel placement approach as explained [here](https://www.biorxiv.org/content/early/2018/04/11/299792). It can of course also be used for other purposes where one is interested in just working with placements in a specific clade.
 
-![Multilevel placement extraction workflow.](https://github.com/lczech/gappa/blob/master/doc/img/png/workflow_multilevel.png?raw=true)
+![Multilevel placement extraction workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_multilevel.png?raw=true)
 
 The command takes one or more jplace files as input, as well as a file describing clades of the reference tree used in the jplace files.
 It then finds all placements in those clades and writes per-clade placement files, each of them containing only those placements that had more of their mass (likelihood weights) in that clade than specified by `--threshold`.
@@ -63,7 +63,7 @@ Not all taxa of the reference tree have to be part of the file; all missing ones
 
 If provided with an output file name, an svg file is written that shows which branches of the tree were assigned to which clade:
 
-![Tree with clades marked in color.](https://github.com/lczech/gappa/blob/master/doc/img/png/prepare_extract_tree.png?raw=true)
+![Tree with clades marked in color.](https://github.com/lczech/gappa/blob/master/doc/png/prepare_extract.png?raw=true)
 
 This is useful to verify the process and to make sure that the correct branches were selected.
 In the figure, the basal branches are gray, while three exemplary clades are marked in color.
