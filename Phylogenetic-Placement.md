@@ -1,6 +1,6 @@
 The typical phylogenetic placement pipeline looks like this:
 
-![Phylogenetic Placement Pipeline.](https://github.com/lczech/gappa/blob/master/doc/img/png/pipeline.png?raw=true)
+![Phylogenetic Placement Pipeline.](https://github.com/lczech/gappa/blob/master/doc/png/pipeline.png?raw=true)
 
 The most common programs for conducting this analysis are [EPA-ng](https://github.com/Pbdas/epa-ng),
 [RAxML-EPA](http://sco.h-its.org/exelixis/web/software/epa/index.html) and
