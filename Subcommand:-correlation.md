@@ -87,6 +87,8 @@ This table specifies three types of metadata for five files `ERR562588.jplace`, 
 
 When specifying a comma-separated list of column headers of the meatadata table, only these features are used. Otherwise, all numerical columns are used, and trees for all for all of them are created.
 
+Example: In order to only use the first two features of the above table, specify `--metadata-fields "Temperature,Salinity Sensor"` with the command. Note the double quotes, which are necessary here, as one of the feature names contains a space.
+
 ### Edge Masses and Imbalances (`--edge-values`)
 
 Controls whether to use masses or imbalances. By default, trees using both of them are crated. Using masses highlights the correlation of single edges, while using imbalances considers whole clades. See the article for details on the differences between these two variants.
