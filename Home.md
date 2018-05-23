@@ -39,12 +39,3 @@ Commands for preparing and preprocessing of placement data.
 | [chunkify](../wiki/Subcommand:-chunkify)  | Chunkify a set of fasta files and create abundance maps. |
 | [extract](../wiki/Subcommand:-extract)  | Extract placements from clades of the tree and write per-clade jplace files. |
 | [unchunkify](../wiki/Subcommand:-unchunkify)  | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
-
-## General Options
-
-All gappa subcommands accept the following options:
-
-| Option  | Description |
-| ------------- | ------------- |
-| `--verbosity` | Specify the verbosity level, where 0 is quiet, 1 (default) is some standard output, and higher levels (2, 3) are for printing some additional information that might be helpful for troubleshooting. |
-| `--threads` | Number of hardware threads to use for calculations. By default, gappa uses the number of available cores. If your processor uses hyperthreads, it might be reasonable to limit the number of threads to the number of physical cores instead. |
