@@ -63,7 +63,7 @@ Using this method gives maximum information, but results in a more crowded tree.
 
 For edges that contain only a single placement (or none at all), both versions of fully resolve behave the same. In this case, the placement is simply attached using its proximal length and pendant length.
 
-Pqueries with multiple names are treated as if each name is a separate placement, i.e., for each of them, a new (identical) edge is added to the Tree. If using `--fully-resolve true`, this results in a branch length of 0.0 between the nodes of those placements.
+Pqueries with multiple names are treated as if each name is a separate placement, i.e., for each of them, a new (identical) edge is added to the Tree. If using `--fully-resolve`, this results in a branch length of 0.0 between the nodes of those placements.
 
 ### `--name-prefix`
 
