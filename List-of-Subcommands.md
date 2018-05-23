@@ -7,6 +7,7 @@ Commands for analyzing and visualizing placement data.
 | Subcommand  | Description |
 | ------------- | ------------- |
 | [assign](../wiki/Subcommand:-assign)  | Perform taxonomic assignment of placements based on their likelihood weight scores. |
+| [correlation](../wiki/Subcommand:-correlation)  | Calculate the Edge Correlation of samples and metadata features. |
 | [dispersion](../wiki/Subcommand:-dispersion)  | Calculate the Edge Dispersion between samples. |
 | [graft](../wiki/Subcommand:-graft)  | Make a tree with each of the query sequences represented as a pendant edge. |
 | [visualize color](../wiki/Subcommand:-visualize-color)  | Make a tree with edges colored according to the placement mass of the samples. |
