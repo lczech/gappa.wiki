@@ -7,14 +7,14 @@ Usage: `./bin/gappa analyze correlation [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ... (REQUIRED)</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--metadata-file</code></td><td><strong>Required.</strong> <code>TEXT (REQUIRED)</code><br> Csv file with the metadata columns to use.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--metadata-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Csv file with the metadata columns to use.</td></tr>
 <tr><td><code>--metadata-fields</code></td><td> <code>TEXT</code><br> Metadata fields to use, separated by commata. If not provided, all are used.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT in {absolute,relative}=absolute (REQUIRED)</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
+<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT in {absolute,relative}=absolute</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
 <tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
 <tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the correlation.</td></tr>
@@ -58,3 +58,36 @@ The command takes a set of `jplace` files (called samples), as well as a table c
 Edge Correlation is explained and evaluated in detail in our article (in preparation). The following figure and its caption are an example adapted from this article:
 
 ![Correlation Trees.](https://github.com/lczech/gappa/blob/master/doc/png/analyze_correlation.png?raw=true)
+
+All subfigures show red edges or red paths at the clade on the left hand side of the tree. This indicates that presence of placements in this clade is anti-correlated with the used metadata feature. On the other hand, blue and green edges, which indicate positive correlation, are spread throughout the tree the same way in all subfigures. The extent of correlation is larger for Spearman’s Coefficient, indicating that the correlation is
+monotonic, but not strictly linear.
+
+## Details
+
+By default, the command creates correlation trees for all valid metadata features, using all variants of the method. In the following, we first explain how to specify the metadata, and then how to change the default behavior.
+
+### Metadata Features (`--metadata-file`)
+
+
+
+### Edge Masses and Imbalances (`--edge-values`)
+
+Controls whether to use masses or imbalances. By default, trees using both of them are crated. Using masses highlights the correlation of single edges, while using imbalances considers whole clades. See the article for details on the differences between these two variants.
+
+### Dispersion Method (`--method`)
+
+Controls which method of correlation is used for the visualization. By default, Pearsons and Spearmans are used, that is, trees for each of them are created.
+
+### Metadata Features (`--metadata-fields`)
+
+When specifying a comma-separated list of column headers of the meatadata table, only these features are used. Otherwise, all numerical columns are used, and trees for all for all of them are created.
+
+### Normalization (`--mass-norm`)
+
+As the command is meant to show differences in a set of `jplace` samples files, it is important how those are normalized. Thus, the option is required.
+
+If using `--mass-norm relative`, each sample (that is, each input `jplace` file) is normalized to unit mass 1.0, so that they all contribute equally to the result. Hence, the correlation is measured relatively. That is, a branch exhibits a high correlation with a metadata feature depending on the relative amount of placements on that branch (or in the clade, for imbalances) compared to the other placements in that sample.
+
+On the other hand, if `--mass-norm absolute` is specified, the samples are not normalized. Thus, correlation is measured absolutely. Branches then exhibit a high correlation (or anti-correlation) with a metadata feature depending on the absolute number of placements on that branch (or clade). This can vastly differ from the normalized result, as the values then depends on the total number of pqueries in each sample - which in turn depend on things like amplification bias, rarefaction, and other factors that can change the total number of sequences per sample.
+
+The decision whether to use relative or absolute abundances depends on the use case and what each sample represents. See our article for details.
