@@ -7,7 +7,7 @@ Usage: `gappa prepare chunkify [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of fasta files or directories to process. For directories, only files with the extension </code>.(fasta|fas|fsa|fna|ffn|faa|frn)</code> are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>

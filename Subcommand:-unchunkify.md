@@ -8,7 +8,7 @@ Usage: `gappa prepare unchunkify [options]`
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
 <tr><td><code>--abundances-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of abundances files or directories to process. For directories, only files with the extension .json are processed.</td></tr>
-<tr><td><code>--jplace-path</code></td><td> <code>TEXT ... Excludes: --chunk-list-file --chunk-file-expression</code><br> List of jplace files or directories to process. For directories, only files with the extension <code>.jplace</code> are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td> <code>TEXT ... Excludes: --chunk-list-file --chunk-file-expression</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 <tr><td><code>--chunk-list-file</code></td><td> <code>TEXT Excludes: --jplace-path --chunk-file-expression</code><br> If provided, needs to contain a list of chunk file paths in the numerical order that was produced by the chunkify command.</td></tr>
 <tr><td><code>--chunk-file-expression</code></td><td> <code>TEXT Excludes: --jplace-path --chunk-list-file</code><br> If provided, the expression is used to load jplace files by replacing any '@' character with the chunk number.</td></tr>
 </tbody>

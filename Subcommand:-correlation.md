@@ -1,6 +1,6 @@
 Calculate the Edge Correlation of samples and metadata features.
 
-Usage: `./bin/gappa analyze correlation [options]`
+Usage: `gappa analyze correlation [options]`
 
 ## Options
 

@@ -7,7 +7,7 @@ Usage: `gappa analyze assign [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension </code>.jplace</code> are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 <tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of taxon to taxonomic string assignments.</td></tr>
 </tbody>
 <tr height=30px></tr>
