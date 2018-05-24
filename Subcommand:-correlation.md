@@ -97,7 +97,7 @@ Example: In order to only use the first two features of the above table, specify
 
 Controls whether to use masses or imbalances. By default, trees using both of them are crated. Using masses highlights the correlation of single edges, while using imbalances considers whole clades. See the article for details on the differences between these two variants.
 
-### Dispersion Method (`--method`)
+### Correlation Method (`--method`)
 
 Controls which method of correlation is used for the visualization. By default, Pearsons and Spearmans are used, that is, trees for each of them are created.
 
