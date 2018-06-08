@@ -27,6 +27,8 @@ Commands for analyzing and visualizing placement data.
 | [correlation](../wiki/Subcommand:-correlation) | Calculate the Edge Correlation of samples and metadata features. |
 | [dispersion](../wiki/Subcommand:-dispersion) | Calculate the Edge Dispersion between samples. |
 | [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
+| [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
+| [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |
 | [visualize-color](../wiki/Subcommand:-visualize-color) | Make a tree with edges colored according to the placement mass of the samples. |
 
 ### Module `prepare`

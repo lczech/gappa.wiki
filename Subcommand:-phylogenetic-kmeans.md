@@ -1,0 +1,76 @@
+Run Phylogenetic k-means clustering on a set of samples.
+
+Usage: `gappa analyze phylogenetic-kmeans [options]`
+
+## Options
+
+<table>
+<thead><tr><th colspan="2" align="left">Input</th></tr></thead>
+<tbody>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
+<tbody>
+<tr><td><code>--k</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Number of clusters to find. Can be a comma-separated list of multiple values or ranges for k: 1-5,8,10,12</td></tr>
+<tr><td><code>--write-overview-file</code></td><td> If provided, a table file is written that summarizes the average distance and variance of the clusters for each k. Useful for elbow plots.</td></tr>
+<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+<tr><td><code>--bins</code></td><td> <code>UINT=0</code><br> Bin the masses per-branch in order to save time and memory. Default is 0, that is, no binning. If set, we recommend to use 50 bins or more.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Color</th></tr></thead>
+<tbody>
+<tr><td><code>--color-list</code></td><td> <code>TEXT=BuPuBk</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
+<tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
+<tr><td><code>--log-scaling</code></td><td> If set, the sequential color list is logarithmically scaled instead of linearily.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--write-newick-tree</code></td><td> If set, the tree is written to a Newick file.</td></tr>
+<tr><td><code>--write-nexus-tree</code></td><td> If set, the tree is written to a Nexus file.</td></tr>
+<tr><td><code>--write-phyloxml-tree</code></td><td> If set, the tree is written to a Phyloxml file.</td></tr>
+<tr><td><code>--write-svg-tree</code></td><td> If set, the tree is written to a Svg file.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT in {circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
+<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT in {cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
+<tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
+<tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT=pkmeans_</code><br> File prefix for output files</td></tr>
+</tbody>
+</table>
+
+## Description
+
+The command runs a Phylogenetic k-means clustering on a set of `jplace` files (called samples). The aim is to group samples that are similar to each other regarding the Phylogenetic KR distance. This is for example useful to find structure in a set of samples from different locations or points in time.
+
+## Details
+
+### Values for `k`
+
+It is often not obvious what the "natural" number of clusters of a set of samples is. To this end, it makes sense to try different values for `k` and explore how the clustering changes. Then, techniques like the Elbow Method can be used to estimate a reasonable number of clusters. See below for more on that.
+
+To this end, the option `--k` accepts multiple values, separated by comma, as well as ranges of numbers, specified via a dash. This is similar to how pages can be selected in common software before printing.
+
+Example: `--k 1-6,10,15`
+
+### Output Format
+
+For each specified `k`, the result of the clustering is written to an assignment table, which lists for each sample the cluster number it was grouped into, as we as the distance (Phylogenetic KR distance) from the sample to the centroid of the cluster. The cluster numbers are zero based, and thus span the range `[0, k-1]`.
+
+### Centroid Trees
+
+If furthermore an output tree format is specified (via one of the `---write-...-tree` options), the centroids of each cluster are visualized as mass trees. That is, the average mass distribution of all samples that were assigned to a cluster is calculated and visualized on the tree. This is useful to explore what each cluster represents - that is, how the samples were clustered.
+
+### Multiple `k` and Overview File
+
+If multiple values for `k` are specified (see above), the option `--write-overview-file` can be used to write an overview table that lists for each value of `k` the average distance and variance from each sample to its assigned cluster centroid. This table can directly be visualized to create plots such as the Elbow Method.
