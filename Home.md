@@ -29,6 +29,7 @@ Commands for analyzing and visualizing placement data.
 | [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
 | [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
 | [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |
+| [squash](../wiki/Subcommand:-squash) | Perform Squash Clustering for a set of samples. |
 | [visualize-color](../wiki/Subcommand:-visualize-color) | Make a tree with edges colored according to the placement mass of the samples. |
 
 ### Module `prepare`

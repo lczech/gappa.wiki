@@ -59,7 +59,7 @@ The command runs a Phylogenetic k-means clustering on a set of `jplace` files (c
 
 It is often not obvious what the "natural" number of clusters of a set of samples is. To this end, it makes sense to try different values for `k` and explore how the clustering changes. Then, techniques like the Elbow Method can be used to estimate a reasonable number of clusters. See below for more on that.
 
-To this end, the option `--k` accepts multiple values, separated by comma, as well as ranges of numbers, specified via a dash. This is similar to how pages can be selected in common software before printing.
+To this end, the option `--k` accepts multiple values, separated by commas, as well as ranges of numbers, specified via a dash. This is similar to how specific pages can be selected in common software before printing.
 
 Example: `--k 1-6,10,15`
 
