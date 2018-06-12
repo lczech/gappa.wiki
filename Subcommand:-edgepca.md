@@ -1,0 +1,78 @@
+Perform Edge PCA for a set of samples.
+
+Usage: `gappa analyze edgepca [options]`
+
+## Options
+
+<table>
+<thead><tr><th colspan="2" align="left">Input</th></tr></thead>
+<tbody>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
+<tbody>
+<tr><td><code>--kappa</code></td><td> <code>FLOAT=1</code><br> Exponent for scaling between weighted and unweighted splitification.</td></tr>
+<tr><td><code>--epsilon</code></td><td> <code>FLOAT=1e-05</code><br> Epsilon to use to determine if a split matrix’s column is constant for filtering. Set to a negative value to deavtivate constant columnn filtering.</td></tr>
+<tr><td><code>--components</code></td><td> <code>UINT=5</code><br> Number of principal coordinates to calculate.</td></tr>
+<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Color</th></tr></thead>
+<tbody>
+<tr><td><code>--color-list</code></td><td> <code>TEXT=spectral</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
+<tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
+<tr><td><code>--mask-color</code></td><td> <code>TEXT=#dfdfdf</code><br> Color used to indicate masked values.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT=edgepca_</code><br> File prefix for output files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--write-newick-tree</code></td><td> If set, the tree is written to a Newick file.</td></tr>
+<tr><td><code>--write-nexus-tree</code></td><td> If set, the tree is written to a Nexus file.</td></tr>
+<tr><td><code>--write-phyloxml-tree</code></td><td> If set, the tree is written to a Phyloxml file.</td></tr>
+<tr><td><code>--write-svg-tree</code></td><td> If set, the tree is written to a Svg file.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT in {circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
+<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT in {cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
+<tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
+<tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
+</tbody>
+</table>
+
+## Description
+
+Performs [Edge PCA](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056859). The command is a re-implementation of [`guppy epca`](http://matsen.github.io/pplacer/generated_rst/guppy_epca.html), see there for more details.
+
+## Details
+
+Edge PCA is an analysis method for phylogenetic placement data that reveals consistent differences between samples (`jplace` files). It uses the imbalance of placements across the edges of tree, which allows to find differences in placements that may be close in the tree.
+
+The command produces two tables that contain the result of the analysis. The `projection` contains the `jplace` samples projected into principal coordinate space, and the `transformation` lists the top eigenvalues (first column) and their corresponding eigenvectors (remaining columns).
+
+The principal components projection of the samples can be plotted and for example colored according so some per-sample metadata feature, in order to reveal dependencies between the placements of a samples and its metadata:
+
+![First two Edge PCA components projected.](https://github.com/lczech/gappa/blob/master/doc/png/analyze_edgepca_plot.png?raw=true)
+
+Furthermore, if the `--write-...-tree` options are used, the principal components are visualized on the tree:
+
+![First two Edge PCA component trees.](https://github.com/lczech/gappa/blob/master/doc/png/analyze_edgepca_trees.png?raw=true)
+
+These trees allow to interpret how the plot above separates samples; that is, they show which edges contribute most to distinguish samples from each other.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Matsen FA, Evans SN (2013),
+> **"Edge Principal Components and Squash Clustering: Using the Special Structure of Phylogenetic Placement Data for Sample Comparison."**,
+> *PLOS ONE 8(3): e56859*, doi:[10.1371/journal.pone.0056859](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056859)

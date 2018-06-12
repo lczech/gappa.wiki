@@ -26,6 +26,7 @@ Commands for analyzing and visualizing placement data.
 | [assign](../wiki/Subcommand:-assign) | Taxonomically assign placed query sequences and output tabulated summarization. |
 | [correlation](../wiki/Subcommand:-correlation) | Calculate the Edge Correlation of samples and metadata features. |
 | [dispersion](../wiki/Subcommand:-dispersion) | Calculate the Edge Dispersion between samples. |
+| [edgepca](../wiki/Subcommand:-edgepca) | Perform Edge PCA for a set of samples. |
 | [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
 | [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
 | [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |

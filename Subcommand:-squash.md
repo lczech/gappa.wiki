@@ -17,17 +17,17 @@ Usage: `gappa analyze squash [options]`
 <tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
 </tbody>
 <tr height=30px></tr>
-<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
-<tbody>
-<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
-<tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=tree_</code><br> File prefix for tree files</td></tr>
-</tbody>
-<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
 <tbody>
 <tr><td><code>--color-list</code></td><td> <code>TEXT=BuPuBk</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
 <tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
 <tr><td><code>--log-scaling</code></td><td> If set, the sequential color list is logarithmically scaled instead of linearily.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=tree_</code><br> File prefix for tree files</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
@@ -49,10 +49,18 @@ Usage: `gappa analyze squash [options]`
 
 ## Description
 
-Performs [Squash Clustering](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056859). The command is a re-implementation of [`guppy squash`](http://matsen.github.io/pplacer/generated_rst/guppy_squash.html), see there for some details.
+Performs [Squash Clustering](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056859). The command is a re-implementation of [`guppy squash`](http://matsen.github.io/pplacer/generated_rst/guppy_squash.html), see there for more details.
 
 ## Details
 
 The main output of the command is a cluster hierarchy tree that shows which input `jplace` samples are clustered close to each other. Although the tree is written to Newick format, it is not a phylogeny, as its tips represent samples (`jplace` files). The inner node labels are numbered consecutively starting at `n`, with `n ` being the number of samples used as input.
 
-When one of the `--write-...-tree` options is used, the mass trees representing the samples (tips of the cluster tree) and the mass trees of the inner nodes (average masses of the corresponding tips) are written for visualization. Their numbering is `0` to `n-1` for the tips (samples), and `n` to `2n-2` for the inner nodes (cluster averages). These trees can help to explore how and why the samples were clustered during the algorithm.
+If the `--write-...-tree` options are used, the mass trees representing the samples (tips of the cluster tree) and the mass trees of the inner nodes (average masses of the corresponding tips) are written for visualization. Their numbering is `0` to `n-1` for the tips (samples), and `n` to `2n-2` for the inner nodes (cluster averages). These trees can help to explore how and why the samples were clustered during the algorithm.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Matsen FA, Evans SN (2013),
+> **"Edge Principal Components and Squash Clustering: Using the Special Structure of Phylogenetic Placement Data for Sample Comparison."**",
+> *PLOS ONE 8(3): e56859*, doi:[10.1371/journal.pone.0056859](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056859)
