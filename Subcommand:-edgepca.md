@@ -14,7 +14,7 @@ Usage: `gappa analyze edgepca [options]`
 <tbody>
 <tr><td><code>--kappa</code></td><td> <code>FLOAT=1</code><br> Exponent for scaling between weighted and unweighted splitification.</td></tr>
 <tr><td><code>--epsilon</code></td><td> <code>FLOAT=1e-05</code><br> Epsilon to use to determine if a split matrix’s column is constant for filtering. Set to a negative value to deavtivate constant columnn filtering.</td></tr>
-<tr><td><code>--components</code></td><td> <code>UINT=5</code><br> Number of principal coordinates to calculate.</td></tr>
+<tr><td><code>--components</code></td><td> <code>UINT=5</code><br> Number of principal coordinates to calculate. Use 0 to calculate all possible coordinates.</td></tr>
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
 <tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
 </tbody>
@@ -59,7 +59,7 @@ Edge PCA is an analysis method for phylogenetic placement data that reveals cons
 
 The command produces two tables that contain the result of the analysis. The `projection` contains the `jplace` samples projected into principal coordinate space, and the `transformation` lists the top eigenvalues (first column) and their corresponding eigenvectors (remaining columns).
 
-The principal components projection of the samples can be plotted and for example colored according so some per-sample metadata feature, in order to reveal dependencies between the placements of a samples and its metadata:
+The principal components projection of the samples can be plotted and for example colored according to some per-sample metadata feature, in order to reveal dependencies between the placements of a samples and its metadata:
 
 ![First two Edge PCA components projected.](https://github.com/lczech/gappa/blob/master/doc/png/analyze_edgepca_plot.png?raw=true)
 

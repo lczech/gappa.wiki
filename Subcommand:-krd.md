@@ -1,0 +1,44 @@
+Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples.
+
+Usage: `gappa analyze krd [options]`
+
+## Options
+
+<table>
+<thead><tr><th colspan="2" align="left">Input</th></tr></thead>
+<tbody>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
+<tbody>
+<tr><td><code>--exponent</code></td><td> <code>FLOAT=1</code><br> Exponent for KR integration.</td></tr>
+<tr><td><code>--normalize</code></td><td> Divide the KR distance by the tree length to get normalized values.</td></tr>
+<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Matrix Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+<tr><td><code>--matrix-format</code></td><td> <code>TEXT in {list,matrix,triangular}=matrix</code><br> Format of the output matrix file.</td></tr>
+<tr><td><code>--omit-matrix-labels</code></td><td> If set, the output matrix is written without column and row labels.</td></tr>
+</tbody>
+</table>
+
+## Description
+
+Calculates the Kantorovich-Rubinstein distance between a collection of `jplace` samples. The command is a re-implementation of [`guppy kr`](http://matsen.github.io/pplacer/generated_rst/guppy_kr.html), see there for more details.
+
+## Details
+
+The command reads in the `jplace` samples and calculates their pairwise KR distances. The result is printed to a symmetrical matrix by default, but can also be printed as a list or an upper triangular matrix.
+
+## Citation
+
+More information on the method can be found in
+
+> Evans SN, Matsen FA (2012),
+> **"The phylogenetic Kantorovich-Rubinstein metric for environmental sequence samples."**,
+> *J. R. Stat. Soc. Ser. B Stat. Methodol., vol. 74, pp. 569–592,*, doi:[10.1111/j.1467-9868.2011.01018.x](https://doi.org/10.1111/j.1467-9868.2011.01018.x)
