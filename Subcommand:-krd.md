@@ -41,4 +41,4 @@ More information on the method can be found in
 
 > Evans SN, Matsen FA (2012),
 > **"The phylogenetic Kantorovich-Rubinstein metric for environmental sequence samples."**,
-> *J. R. Stat. Soc. Ser. B Stat. Methodol., vol. 74, pp. 569–592,*, doi:[10.1111/j.1467-9868.2011.01018.x](https://doi.org/10.1111/j.1467-9868.2011.01018.x)
+> *J. R. Stat. Soc. Ser. B Stat. Methodol., vol. 74, pp. 569–592*, doi:[10.1111/j.1467-9868.2011.01018.x](https://doi.org/10.1111/j.1467-9868.2011.01018.x)
