@@ -8,18 +8,24 @@ Usage: `gappa analyze assign [options]`
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of taxon to taxonomic string assignments.</td></tr>
+<tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of reference taxon to taxonomic string assignments.</td></tr>
+<tr><td><code>--taxonomy</code></td><td> <code>TEXT</code><br> EXPERIMENTAL: File containing a tab-separated list defining the taxonomy. If mapping is incomplete (for example if the output taxonomy shall be NCBI, but SILVA was used as the basis in the --taxon-file) a best-effort mapping is attempted.</td></tr>
+<tr><td><code>--ranks-string</code></td><td> <code>TEXT</code><br> String specifying the rank names, in order, to which the taxonomy adheres. Required when using the CAMI output format. Assignments not adhereing to this constrained will be collapsed to the last valid mapping
+EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--sub-taxopath</code></td><td> <code>TEXT</code><br> Taxopath (example: Eukaryota;Animalia;Chordata) by which the high level summary should be filtered. Doesn't affect intermediate results, and an unfiltered verison will be printed as well.</td></tr>
+<tr><td><code>--max-level</code></td><td> <code>UINT</code><br> Maximal level of the taxonomy to be printed. Default is 0, that is, the whole taxonomy is printed. If set to a value about 0, only this many levels are printed. That is, taxonomic levels below the specified one are omitted.</td></tr>
 <tr><td><code>--distribution-ratio</code></td><td> <code>FLOAT</code><br> Ratio by which LWR is split between annotations if an edge has two possible annotations. Specifies the amount going to the proximal annotation. If not set program will determine the ratio automatically from the 'distal length' specified per placement.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--cami</code></td><td> <code>Needs: --taxonomy</code><br> EXPERIMENTAL: Print result in the CAMI Taxonomic Profiling Output Format.</td></tr>
+<tr><td><code>--krona</code></td><td> Print result in the Krona text format.</td></tr>
 </tbody>
 </table>
 
@@ -112,6 +118,19 @@ The meaning of the column headers are:
  - `aLWR`: accumulated likelihood weights that were assigned either to this taxonomic path or any taxonomic path below this
  - `afract`: `aLWR` divided by the global total likelihood weight
  - `taxopath`: the taxonomic path
+
+Furthermore, additional output formats are available:
+
+ - When using `--cami`, an additional file "cami.profile" is written, using the
+   [CAMI (Taxonomic) Profiling Output Format](https://github.com/CAMI-challenge/contest_information/blob/master/file_formats/CAMI_TP_specification.mkd).
+   This format can be used to compare the taxonomic assignment to other tools that participated in
+   the [CAMI challenge](https://data.cami-challenge.org/).
+   If using this format, do not forget to [cite their paper](https://www.nature.com/articles/nmeth.4458).
+ - When using `--krona`, an additional file "krona.profile" is written, which can be visualized
+   with [Krona](https://github.com/marbl/Krona/wiki), using the
+   [ktImportText](https://github.com/marbl/Krona/wiki/Importing-text-and-XML-data#text).
+   If using this format and visualization, do not forget to
+   [cite their paper](https://www.ncbi.nlm.nih.gov/pubmed/21961884).
 
 #### Example
 
