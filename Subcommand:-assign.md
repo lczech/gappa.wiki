@@ -128,7 +128,7 @@ Furthermore, additional output formats are available:
    If using this format, do not forget to [cite their paper](https://www.nature.com/articles/nmeth.4458).
  - When using `--krona`, an additional file "krona.profile" is written, which can be visualized
    with [Krona](https://github.com/marbl/Krona/wiki), using the
-   [ktImportText](https://github.com/marbl/Krona/wiki/Importing-text-and-XML-data#text).
+   [ktImportText](https://github.com/marbl/Krona/wiki/Importing-text-and-XML-data#text) command.
    If using this format and visualization, do not forget to
    [cite their paper](https://www.ncbi.nlm.nih.gov/pubmed/21961884).
 
