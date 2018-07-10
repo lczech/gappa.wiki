@@ -25,6 +25,7 @@ EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--cami</code></td><td> <code>Needs: --taxonomy</code><br> EXPERIMENTAL: Print result in the CAMI Taxonomic Profiling Output Format.</td></tr>
+<tr><td><code>--sample-id</code></td><td> <code>TEXT Needs: --cami</code><br> Sample-ID string to be used in the CAMI output file</td></tr>
 <tr><td><code>--krona</code></td><td> Print result in the Krona text format.</td></tr>
 </tbody>
 </table>
