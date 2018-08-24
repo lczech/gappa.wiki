@@ -53,7 +53,7 @@ The taxonomy file needs to contain a list of the taxa used for the taxonomic exp
 Example:
 
 ```
-Eukaryota;	4	domain		
+Eukaryota;	4	domain
 Eukaryota;Amoebozoa;	4052	kingdom		119
 Eukaryota;Amoebozoa;Myxogastria;	4094	phylum		119
 Eukaryota;Amoebozoa;Myxogastria;Amaurochaete;	4095	genus		119
