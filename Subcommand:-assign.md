@@ -9,6 +9,7 @@ Usage: `gappa analyze assign [options]`
 <tbody>
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 <tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of reference taxon to taxonomic string assignments.</td></tr>
+<tr><td><code>--root-outgroup</code></td><td> <code>TEXT</code><br> Root the tree by the outgroup taxa defined in the specified file.</td></tr>
 <tr><td><code>--taxonomy</code></td><td> <code>TEXT</code><br> EXPERIMENTAL: File containing a tab-separated list defining the taxonomy. If mapping is incomplete (for example if the output taxonomy shall be NCBI, but SILVA was used as the basis in the --taxon-file) a best-effort mapping is attempted.</td></tr>
 <tr><td><code>--ranks-string</code></td><td> <code>TEXT</code><br> String specifying the rank names, in order, to which the taxonomy adheres. Required when using the CAMI output format. Assignments not adhereing to this constrained will be collapsed to the last valid mapping
 EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>

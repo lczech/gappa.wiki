@@ -27,6 +27,7 @@ Commands for analyzing and visualizing placement data.
 | [correlation](../wiki/Subcommand:-correlation) | Calculate the Edge Correlation of samples and metadata features. |
 | [dispersion](../wiki/Subcommand:-dispersion) | Calculate the Edge Dispersion between samples. |
 | [edgepca](../wiki/Subcommand:-edgepca) | Perform Edge PCA for a set of samples. |
+| [edpl](../wiki/Subcommand:-edpl) | Calcualte the Expected Distance between Placement Locations (EDPL) for all Pqueries. |
 | [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
 | [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
 | [krd](../wiki/Subcommand:-krd) | Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples. |
