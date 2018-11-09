@@ -14,10 +14,6 @@ Usage: `gappa analyze edpl [options]`
 <tbody>
 <tr><td><code>--histogram-bins</code></td><td> <code>UINT=25</code><br> Number of histogram bins for binning the EDPL values.</td></tr>
 <tr><td><code>--histogram-max</code></td><td> <code>FLOAT=-1</code><br> Maximum value to use in the histogram for binning the EDPL values. To use the maximal EDPL found in the samples, use a negative value (default).</td></tr>
-</tbody>
-<tr height=30px></tr>
-<thead><tr><th colspan="2" align="left">Options</th></tr></thead>
-<tbody>
 <tr><td><code>--no-list-file</code></td><td> If set, do not write out the EDPL per pquery, but just the histogram file. As the list needs to keep all pquery names in memory (to get the correct order), the memory requirements might be too large. In that case, this option can help.</td></tr>
 </tbody>
 <tr height=30px></tr>
