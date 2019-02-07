@@ -8,7 +8,7 @@ Usage: `gappa edit multiplicity [options]`
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--multiplicity-file</code></td><td> <code>TEXT Excludes: --fasta-path</code><br> File containing a tab-separated list of query name to multiplicity.</td></tr>
+<tr><td><code>--multiplicity-file</code></td><td> <code>TEXT Excludes: --fasta-path</code><br> File containing a tab-separated list of [sample name,] query name, and multiplicity.</td></tr>
 <tr><td><code>--fasta-path</code></td><td> <code>TEXT ... Excludes: --multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -41,7 +41,7 @@ useful if there are duplicate sequences in the data, but which have different na
 to summarize the placement positions, and store the list of names for these duplicates, instead
 of repeating all placements for every name again and again.
 
-Furthermore, each such name can have a so called **multiplicity**, which can be understood as
+Furthermore, each such name can have a so called *multiplicity*, which can be understood as
 a form of weight for the name. This is for example useful if duplicate sequences in the original
 data also share the same name (e.g., the hash of the sequence). In this case, not only their
 placements are identical - so are their name. In order to not lose track of how often the sequence
@@ -52,6 +52,7 @@ No other data of the input `jplace` files is changed.
 
 ### `--multiplicity-file`
 
+The simples way to provide new multiplicities is via a list.
 This tab-separated list file can be given in two formats: with two columns, or with three columns.
 
 Two columns are interpreted as "pquery name" and "new multiplicity". This also works when multiple
@@ -79,7 +80,7 @@ Such tools can annotate the resulting reduced files in order to keep track of th
 of identical sequences (their "abundance"). One popular way is to annotate the sequence label
 in its `fasta` file like this:
 
-    `>FUM0LCO01BV7G2;size=24;`
+    >FUM0LCO01BV7G2;size=24;
     ACGT
     >FUM0LCO01DOIHD;size=31;
     GATACA
@@ -109,4 +110,4 @@ Our pipeline for reducing overhead and increasing load balances when placing a l
 of samples also uses multiplicities to keep track how often a sequences appears in the data.
 See the [chunkify](../wiki/Subcommand:-chunkify) and [unchunkify](../wiki/Subcommand:-unchunkify)
 commands for details. They automatically change the multiplicity as needed, so it is not necessary
-to run this command here.
+to run this command for them.
