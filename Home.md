@@ -36,6 +36,14 @@ Commands for analyzing and visualizing placement data.
 | [squash](../wiki/Subcommand:-squash) | Perform Squash Clustering for a set of samples. |
 | [visualize-color](../wiki/Subcommand:-visualize-color) | Make a tree with edges colored according to the placement mass of the samples. |
 
+### Module `edit`
+
+Commands for editing and manipulating files like jplace, fasta or newick.
+
+| Subcommand  | Description |
+| ----------- | ----------- |
+| [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
+
 ### Module `prepare`
 
 Commands for preparing and preprocessing of placement data.
