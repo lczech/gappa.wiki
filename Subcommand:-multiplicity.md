@@ -37,7 +37,7 @@ As defined in the specification of
 [the jplace standard](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0031009),
 each query in a `jplace` file can have multiple names associated with it. This is for example
 useful if there are duplicate sequences in the data, but which have different names in the original
-`fasta` file: As the sequences are identical, so will be their placements. It thus makes sense
+`fasta` file: If the sequences are identical, so will be their placements. It thus makes sense
 to summarize the placement positions, and store the list of names for these duplicates, instead
 of repeating all placements for every name again and again.
 
@@ -48,11 +48,12 @@ placements are identical - so are their name. In order to not lose track of how 
 appeared in the original data, its multiplicity can be set accordingly in the `jplace` file.
 
 The command edits the multiplicity for pqueries by setting them to given values.
-No other data of the input `jplace` files is changed.
+No other data of the input `jplace` files is changed. The files are *not* edited in place,
+but new files are written to the `--out-dir`, potentially prefixed by `--file-prefix`.
 
 ### `--multiplicity-file`
 
-The simples way to provide new multiplicities is via a list.
+The simplest way to provide new multiplicities is via a list.
 This tab-separated list file can be given in two formats: with two columns, or with three columns.
 
 Two columns are interpreted as "pquery name" and "new multiplicity". This also works when multiple
