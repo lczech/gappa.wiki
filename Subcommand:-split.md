@@ -59,11 +59,11 @@ of the [pplacer/guppy](https://matsen.fhcrc.org/pplacer/) suite of programs.
 It expects a comma-separated list of which pquery/read should be put in which output sample
 (output `jplace` file):
 
-    "read_1","sample_a"
-    "read_2","sample_b"
+    "read_1","smpl_a"
+    "read_2","smpl_b"
     ...
 
-This will produce two files, `sample_a.jplace` and `sample_b.jplace`, each containing one
+This will produce two files, `smpl_a.jplace` and `smpl_b.jplace`, each containing one
 read from the original input file(s). The names of these reads need to correspond to pquery names
 in the input `jplace` files.
 
@@ -77,13 +77,13 @@ A typical format to specify which reads/sequences/OTUs occur how often in which 
 are OTU tables: They list the abundance (what we call multiplicity in the placement context)
 for each sequence in each sample:
 
-    read	sample_a	sample_b
+    read	smpl_a	smpl_b
     read_1	12	0
     read_2	0	5
     ...
 
 The table is tab-separated. The first line (header) contains the names of the samples;
-here, two output files `sample_a.jplace` and `sample_b.jplace` are produced.
+here, two output files `smpl_a.jplace` and `smpl_b.jplace` are produced.
 The first column lists the pquery names as they occur in the input `jplace` file.
 
 OTU tables are typically quite spare, that is, they contain mostly zeros.
