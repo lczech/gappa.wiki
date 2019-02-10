@@ -43,6 +43,7 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 | Subcommand  | Description |
 | ----------- | ----------- |
 | [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
+| [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files. |
 
 ### Module `prepare`
 
