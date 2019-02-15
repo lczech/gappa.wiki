@@ -39,6 +39,9 @@ The required taxonomy can be given in two ways:
 Both of them can be given at the same time, in which case the taxonomic information is combined.
 See below for details on the expected formats.
 
+The output of the command is a tree in Newick format, written to a file named `taxonomy-tree.newick`
+(additionally using the `--file-prefix` if provided).
+
 ## Details
 
 A taxonomy is a hierarchy that can be interpreted as a rooted tree.
