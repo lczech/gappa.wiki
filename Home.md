@@ -54,5 +54,6 @@ Commands for preparing and preprocessing of placement data.
 | [chunkify](../wiki/Subcommand:-chunkify) | Chunkify a set of fasta files and create abundance maps. |
 | [extract](../wiki/Subcommand:-extract) | Extract placements from clades of the tree and write per-clade jplace files. |
 | [phat](../wiki/Subcommand:-phat) | Generate consensus sequences from a sequence database according to the PhAT method. |
+| [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |
 | [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
 
