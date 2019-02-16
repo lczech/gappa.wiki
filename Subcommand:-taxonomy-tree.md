@@ -62,7 +62,7 @@ Example:
     JQ031957	Eukaryota;Amoebozoa;Myxogastria;Brefeldia;Brefeldia_maxima
     ...
 
-This will create a tree with tips labeled "AY842031", "JQ031957", etc, and a topology that reflects
+This will create a tree with tips labeled `AY842031`, `JQ031957`, etc, and a topology that reflects
 the taxonmic paths.
 
 ### `--taxonomy-file`
