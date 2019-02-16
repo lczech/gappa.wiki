@@ -1,4 +1,4 @@
-Split the queries in jplace files into multiple files.
+Split the queries in jplace files into multiple files, for example, according to an OTU table.
 
 Usage: `gappa edit split [options]`
 

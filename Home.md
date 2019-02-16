@@ -43,11 +43,11 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 | Subcommand  | Description |
 | ----------- | ----------- |
 | [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
-| [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files. |
+| [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files, for example, according to an OTU table. |
 
 ### Module `prepare`
 
-Commands for preparing and preprocessing of placement data.
+Commands for preparing and preprocessing of phylogenetic and placement data.
 
 | Subcommand  | Description |
 | ----------- | ----------- |
