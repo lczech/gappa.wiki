@@ -33,6 +33,7 @@ Commands for analyzing and visualizing placement data.
 | [krd](../wiki/Subcommand:-krd) | Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples. |
 | [lwr](../wiki/Subcommand:-lwr) | Print histograms of the likelihood weight ratios (LWRs) of all pqueries. |
 | [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |
+| [placement-factorization](../wiki/Subcommand:-placement-factorization) | Perform Placement-Factorization on a set of samples. |
 | [squash](../wiki/Subcommand:-squash) | Perform Squash Clustering for a set of samples. |
 | [visualize-color](../wiki/Subcommand:-visualize-color) | Make a tree with edges colored according to the placement mass of the samples. |
 

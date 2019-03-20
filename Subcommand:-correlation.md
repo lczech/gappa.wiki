@@ -8,8 +8,6 @@ Usage: `gappa analyze correlation [options]`
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--metadata-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Csv file with the metadata columns to use.</td></tr>
-<tr><td><code>--metadata-fields</code></td><td> <code>TEXT</code><br> Metadata fields to use, separated by commata. If not provided, all are used.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -19,6 +17,14 @@ Usage: `gappa analyze correlation [options]`
 <tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
 <tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the correlation.</td></tr>
 <tr><td><code>--method</code></td><td> <code>TEXT in {all,pearson,spearman}=all</code><br> Method of correlation.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
+<tbody>
+<tr><td><code>--metadata-table-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Tabular char-separated input file.</td></tr>
+<tr><td><code>--metadata-separator-char</code></td><td> <code>TEXT in {comma,semicolon,space,tab}=comma</code><br> Separator char for tabular data.</td></tr>
+<tr><td><code>--metadata-select-columns</code></td><td> <code>TEXT Excludes: --metadata-ignore-columns</code><br> Set the columns to select, by their name in the first (header) line of the table. All others columns are ignored. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
+<tr><td><code>--metadata-ignore-columns</code></td><td> <code>TEXT Excludes: --metadata-select-columns</code><br> Set the columns to ignore, by their name in the first (header) line of the table. All others columns are selected. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
