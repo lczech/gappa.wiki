@@ -10,6 +10,14 @@ Usage: `gappa analyze placement-factorization [options]`
 <tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
+<tbody>
+<tr><td><code>--metadata-table-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Tabular char-separated input file.</td></tr>
+<tr><td><code>--metadata-separator-char</code></td><td> <code>TEXT in {comma,semicolon,space,tab}=comma</code><br> Separator char for tabular data.</td></tr>
+<tr><td><code>--metadata-select-columns</code></td><td> <code>TEXT Excludes: --metadata-ignore-columns</code><br> Set the columns to select, by their name in the first (header) line of the table. All others columns are ignored. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
+<tr><td><code>--metadata-ignore-columns</code></td><td> <code>TEXT Excludes: --metadata-select-columns</code><br> Set the columns to ignore, by their name in the first (header) line of the table. All others columns are selected. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
+</tbody>
+<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
@@ -19,14 +27,6 @@ Usage: `gappa analyze placement-factorization [options]`
 <tr><td><code>--taxon-weight-norm</code></td><td> <code>TEXT in {aitchison,euclidean,manhattan,maximum,none}=euclidean</code><br> Norm term to use for calculating taxon weights.</td></tr>
 <tr><td><code>--pseudo-count-summand-all</code></td><td> <code>FLOAT=0.65</code><br> Constant that is added to all taxon masses to avoid zero counts.</td></tr>
 <tr><td><code>--pseudo-count-summand-zeros</code></td><td> <code>FLOAT=0</code><br> Constant that is added to taxon masses that are zero, to avoid zero counts.</td></tr>
-</tbody>
-<tr height=30px></tr>
-<thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
-<tbody>
-<tr><td><code>--metadata-table-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Tabular char-separated input file.</td></tr>
-<tr><td><code>--metadata-separator-char</code></td><td> <code>TEXT in {comma,semicolon,space,tab}=comma</code><br> Separator char for tabular data.</td></tr>
-<tr><td><code>--metadata-select-columns</code></td><td> <code>TEXT Excludes: --metadata-ignore-columns</code><br> Set the columns to select, by their name in the first (header) line of the table. All others columns are ignored. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
-<tr><td><code>--metadata-ignore-columns</code></td><td> <code>TEXT Excludes: --metadata-select-columns</code><br> Set the columns to ignore, by their name in the first (header) line of the table. All others columns are selected. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
