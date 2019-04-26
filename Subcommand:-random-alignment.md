@@ -10,14 +10,14 @@ Usage: `gappa prepare random-alignment [options]`
 <tr><td><code>--sequence-count</code></td><td><strong>Required.</strong> <code>UINT</code><br> Number of sequences to create.</td></tr>
 <tr><td><code>--sequence-length</code></td><td><strong>Required.</strong> <code>UINT</code><br> Length of the sequences to create.</td></tr>
 <tr><td><code>--characters</code></td><td> <code>TEXT</code><br> Set of characters to use for the sequences.</td></tr>
-<tr><td><code>--write-fasta</code></td><td> Write sequences to fasta file.</td></tr>
-<tr><td><code>--write-phylip</code></td><td> Write sequences to phylip file.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+<tr><td><code>--write-fasta</code></td><td> Write sequences to a fasta file.</td></tr>
+<tr><td><code>--write-phylip</code></td><td> Write sequences to a phylip file.</td></tr>
 </tbody>
 </table>
 
