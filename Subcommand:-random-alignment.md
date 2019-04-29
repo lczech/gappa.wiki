@@ -9,7 +9,7 @@ Usage: `gappa prepare random-alignment [options]`
 <tbody>
 <tr><td><code>--sequence-count</code></td><td><strong>Required.</strong> <code>UINT</code><br> Number of sequences to create.</td></tr>
 <tr><td><code>--sequence-length</code></td><td><strong>Required.</strong> <code>UINT</code><br> Length of the sequences to create.</td></tr>
-<tr><td><code>--characters</code></td><td> <code>TEXT</code><br> Set of characters to use for the sequences.</td></tr>
+<tr><td><code>--characters</code></td><td> <code>TEXT=-ACGT</code><br> Set of characters to use for the sequences.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
