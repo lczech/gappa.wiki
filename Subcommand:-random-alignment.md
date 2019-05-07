@@ -17,7 +17,8 @@ Usage: `gappa prepare random-alignment [options]`
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
 <tr><td><code>--write-fasta</code></td><td> Write sequences to a fasta file.</td></tr>
-<tr><td><code>--write-phylip</code></td><td> Write sequences to a phylip file.</td></tr>
+<tr><td><code>--write-strict-phylip</code></td><td> <code>Excludes: --write-relaxed-phylip</code><br> Write sequences to a strict phylip file.</td></tr>
+<tr><td><code>--write-relaxed-phylip</code></td><td> <code>Excludes: --write-strict-phylip</code><br> Write sequences to a relaxed phylip file.</td></tr>
 </tbody>
 </table>
 
@@ -27,6 +28,14 @@ The command creates a random alignment with a given number of sequences of a giv
 The sequences are named with simple letter combinations, going `a, ..., z, aa, ..., az, ba, ...`.
 The characters in the alignment sequences are randmonly chosen from the provided character set.
 
-At least one of the output format option flags `--write-fasta` and `--write-phylip` has to be provided.
+At least one of the output format option flags `--write-fasta`, `--write-strict-phylip`,
+and `--write-relaxed-phylip` has to be provided, but not both of the `phylip` formats at the same time.
 The output files are named `random-alignment.fasta` and `random-alignment.phylip`, respectively,
 potentially using the `--file-prefix` if provided.
+
+The differences between strict and relaxed phylip are as follows:
+Strict phylip is the original specification, which uses exactly the first 10 characters of a line
+to denote the name (filled with spaces if shorter), and requires the whole sequence to be in the rest
+of the (potentially very long) line.
+Relaxed phylip allows arbitrarily long names, separated by at least one white space from the actual sequence,
+and the sequence can be broken down into multiple lines.
