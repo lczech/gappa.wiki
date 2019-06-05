@@ -7,7 +7,7 @@ Usage: `gappa analyze imbalance-kmeans [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -35,8 +35,8 @@ Usage: `gappa analyze imbalance-kmeans [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
 <tbody>
-<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT in {circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
-<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT in {cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
+<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT:{circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
+<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT:{cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
 <tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
 </tbody>

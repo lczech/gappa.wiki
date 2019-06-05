@@ -7,22 +7,22 @@ Usage: `gappa analyze correlation [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT in {absolute,relative}=absolute</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
+<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT:{absolute,relative}=absolute</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
 <tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
 <tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
-<tr><td><code>--edge-values</code></td><td> <code>TEXT in {both,imbalances,masses}=both</code><br> Values per edge used to calculate the correlation.</td></tr>
-<tr><td><code>--method</code></td><td> <code>TEXT in {all,pearson,spearman}=all</code><br> Method of correlation.</td></tr>
+<tr><td><code>--edge-values</code></td><td> <code>TEXT:{both,imbalances,masses}=both</code><br> Values per edge used to calculate the correlation.</td></tr>
+<tr><td><code>--method</code></td><td> <code>TEXT:{all,pearson,spearman}=all</code><br> Method of correlation.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
 <tbody>
-<tr><td><code>--metadata-table-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Tabular char-separated input file.</td></tr>
-<tr><td><code>--metadata-separator-char</code></td><td> <code>TEXT in {comma,semicolon,space,tab}=comma</code><br> Separator char for tabular data.</td></tr>
+<tr><td><code>--metadata-table-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> Tabular char-separated input file.</td></tr>
+<tr><td><code>--metadata-separator-char</code></td><td> <code>TEXT:{comma,tab,space,semicolon}=comma</code><br> Separator char for tabular data.</td></tr>
 <tr><td><code>--metadata-select-columns</code></td><td> <code>TEXT Excludes: --metadata-ignore-columns</code><br> Set the columns to select, by their name in the first (header) line of the table. All others columns are ignored. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
 <tr><td><code>--metadata-ignore-columns</code></td><td> <code>TEXT Excludes: --metadata-select-columns</code><br> Set the columns to ignore, by their name in the first (header) line of the table. All others columns are selected. The options expects either a file with one column name per line, or an actual list of column names separated by --metadata-separator-char</td></tr>
 </tbody>
@@ -44,8 +44,8 @@ Usage: `gappa analyze correlation [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
 <tbody>
-<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT in {circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
-<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT in {cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
+<tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT:{circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
+<tr><td><code>--svg-tree-type</code></td><td> <code>TEXT:{cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
 <tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
 </tbody>

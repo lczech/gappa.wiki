@@ -7,8 +7,8 @@ Usage: `gappa prepare phat [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--taxonomy-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File that lists the taxa of the database.</td></tr>
-<tr><td><code>--sequence-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Fasta file containing the sequences of the database.</td></tr>
+<tr><td><code>--taxonomy-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> File that lists the taxa of the database.</td></tr>
+<tr><td><code>--sequence-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> Fasta file containing the sequences of the database.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Taxonomy Expansion</th></tr></thead>
@@ -24,8 +24,8 @@ Usage: `gappa prepare phat [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Consensus Method</th></tr></thead>
 <tbody>
-<tr><td><code>--consensus-method</code></td><td> <code>TEXT in {cavener,majorities,threshold}=majorities</code><br> Consensus method to use for combining sequences.</td></tr>
-<tr><td><code>--consensus-threshold</code></td><td> <code>FLOAT=0.5 Needs: --consensus-method</code><br> Threshold value to use with --consensus-method threshold. Has to be in [ 0.0, 1.0 ].</td></tr>
+<tr><td><code>--consensus-method</code></td><td> <code>TEXT:{majorities,cavener,threshold}=majorities</code><br> Consensus method to use for combining sequences.</td></tr>
+<tr><td><code>--consensus-threshold</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=0.5 Needs: --consensus-method</code><br> Threshold value to use with --consensus-method threshold. Has to be in [ 0.0, 1.0 ].</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>

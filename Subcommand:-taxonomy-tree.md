@@ -7,8 +7,8 @@ Usage: `gappa prepare taxonomy-tree [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--taxon-list-file</code></td><td> <code>TEXT</code><br> File that maps taxon names to taxonomic paths.</td></tr>
-<tr><td><code>--taxonomy-file</code></td><td> <code>TEXT</code><br> File that lists the taxa of the taxonomy as taxonomic paths.</td></tr>
+<tr><td><code>--taxon-list-file</code></td><td> <code>TEXT:FILE</code><br> File that maps taxon names to taxonomic paths.</td></tr>
+<tr><td><code>--taxonomy-file</code></td><td> <code>TEXT:FILE</code><br> File that lists the taxa of the taxonomy as taxonomic paths.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>

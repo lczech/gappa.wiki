@@ -7,14 +7,14 @@ Usage: `gappa prepare chunkify [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--chunk-size</code></td><td> <code>UINT=50000</code><br> Number of sequences per chunk file.</td></tr>
 <tr><td><code>--min-abundance</code></td><td> <code>UINT=1</code><br> Minimum abundance of a single sequence. Sequences below are filtered out.</td></tr>
-<tr><td><code>--hash-function</code></td><td> <code>TEXT in {MD5,SHA1,SHA256}=SHA1</code><br> Hash function for re-naming and identifying sequences.</td></tr>
+<tr><td><code>--hash-function</code></td><td> <code>TEXT:{SHA1,SHA256,MD5}=SHA1</code><br> Hash function for re-naming and identifying sequences.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>

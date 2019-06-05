@@ -7,9 +7,9 @@ Usage: `gappa edit multiplicity [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--multiplicity-file</code></td><td> <code>TEXT Excludes: --fasta-path --write-multiplicity-file</code><br> File containing a tab-separated list of [sample name,] query name, and multiplicity.</td></tr>
-<tr><td><code>--fasta-path</code></td><td> <code>TEXT ... Excludes: --multiplicity-file --write-multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--multiplicity-file</code></td><td> <code>TEXT:FILE Excludes: --fasta-path --write-multiplicity-file</code><br> File containing a tab-separated list of [sample name,] query name, and multiplicity.</td></tr>
+<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing) ... Excludes: --multiplicity-file --write-multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 <tr><td><code>--keep-full-label</code></td><td> <code>Needs: --fasta-path</code><br> If fasta files are used, keep their whole label as the name for jplace pqueries, instead of removing the abundance annotation.</td></tr>
 </tbody>
 <tr height=30px></tr>

@@ -7,9 +7,9 @@ Usage: `gappa edit split [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--split-file</code></td><td> <code>TEXT Excludes: --otu-table-file</code><br> File containing a comma-separated mapping of query names to sample names.</td></tr>
-<tr><td><code>--otu-table-file</code></td><td> <code>TEXT Excludes: --split-file</code><br> File containing a tab-separated OTU table.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--split-file</code></td><td> <code>TEXT:FILE Excludes: --otu-table-file</code><br> File containing a comma-separated mapping of query names to sample names.</td></tr>
+<tr><td><code>--otu-table-file</code></td><td> <code>TEXT:FILE Excludes: --split-file</code><br> File containing a tab-separated OTU table.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>

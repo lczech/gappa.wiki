@@ -7,11 +7,11 @@ Usage: `gappa analyze assign [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
-<tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT</code><br> File containing a tab-separated list of reference taxon to taxonomic string assignments.</td></tr>
-<tr><td><code>--root-outgroup</code></td><td> <code>TEXT</code><br> Root the tree by the outgroup taxa defined in the specified file.</td></tr>
-<tr><td><code>--taxonomy</code></td><td> <code>TEXT</code><br> EXPERIMENTAL: File containing a tab-separated list defining the taxonomy. If mapping is incomplete (for example if the output taxonomy shall be NCBI, but SILVA was used as the basis in the --taxon-file) a best-effort mapping is attempted.</td></tr>
-<tr><td><code>--ranks-string</code></td><td> <code>TEXT</code><br> String specifying the rank names, in order, to which the taxonomy adheres. Required when using the CAMI output format. Assignments not adhereing to this constrained will be collapsed to the last valid mapping
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> File containing a tab-separated list of reference taxon to taxonomic string assignments.</td></tr>
+<tr><td><code>--root-outgroup</code></td><td> <code>TEXT:FILE</code><br> Root the tree by the outgroup taxa defined in the specified file.</td></tr>
+<tr><td><code>--taxonomy</code></td><td> <code>TEXT:FILE</code><br> EXPERIMENTAL: File containing a tab-separated list defining the taxonomy. If mapping is incomplete (for example if the output taxonomy shall be NCBI, but SILVA was used as the basis in the --taxon-file) a best-effort mapping is attempted.</td></tr>
+<tr><td><code>--ranks-string</code></td><td> <code>TEXT:FILE</code><br> String specifying the rank names, in order, to which the taxonomy adheres. Required when using the CAMI output format. Assignments not adhereing to this constrained will be collapsed to the last valid mapping
 EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -19,7 +19,7 @@ EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 <tbody>
 <tr><td><code>--sub-taxopath</code></td><td> <code>TEXT</code><br> Taxopath (example: Eukaryota;Animalia;Chordata) by which the high level summary should be filtered. Doesn't affect intermediate results, and an unfiltered verison will be printed as well.</td></tr>
 <tr><td><code>--max-level</code></td><td> <code>UINT</code><br> Maximal level of the taxonomy to be printed. Default is 0, that is, the whole taxonomy is printed. If set to a value about 0, only this many levels are printed. That is, taxonomic levels below the specified one are omitted.</td></tr>
-<tr><td><code>--distribution-ratio</code></td><td> <code>FLOAT</code><br> Ratio by which LWR is split between annotations if an edge has two possible annotations. Specifies the amount going to the proximal annotation. If not set program will determine the ratio automatically from the 'distal length' specified per placement.</td></tr>
+<tr><td><code>--distribution-ratio</code></td><td> <code>FLOAT:FLOAT in [0 - 1]</code><br> Ratio by which LWR is split between annotations if an edge has two possible annotations. Specifies the amount going to the proximal annotation. If not set program will determine the ratio automatically from the 'distal length' specified per placement.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
