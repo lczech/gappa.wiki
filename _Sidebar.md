@@ -1,5 +1,7 @@
 [Home](../wiki)
+
 Module `analyze`
+
  * [assign](../wiki/Subcommand:-assign)
  * [correlation](../wiki/Subcommand:-correlation)
  * [dispersion](../wiki/Subcommand:-dispersion)
@@ -13,10 +15,14 @@ Module `analyze`
  * [placement-factorization](../wiki/Subcommand:-placement-factorization)
  * [squash](../wiki/Subcommand:-squash)
  * [visualize-color](../wiki/Subcommand:-visualize-color)
+
 Module `edit`
+
  * [multiplicity](../wiki/Subcommand:-multiplicity)
  * [split](../wiki/Subcommand:-split)
+
 Module `prepare`
+
  * [chunkify](../wiki/Subcommand:-chunkify)
  * [extract](../wiki/Subcommand:-extract)
  * [phat](../wiki/Subcommand:-phat)
@@ -25,3 +31,4 @@ Module `prepare`
  * [random-tree](../wiki/Subcommand:-random-tree)
  * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
  * [unchunkify](../wiki/Subcommand:-unchunkify)
+
