@@ -1,6 +1,6 @@
 Calcualte the Expected Distance between Placement Locations (EDPL) for all pqueries.
 
-Usage: `gappa analyze edpl [options]`
+Usage: `gappa examine edpl [options]`
 
 ## Options
 

@@ -2,24 +2,27 @@
 
 Module `analyze`
 
- * [assign](../wiki/Subcommand:-assign)
  * [correlation](../wiki/Subcommand:-correlation)
  * [dispersion](../wiki/Subcommand:-dispersion)
  * [edgepca](../wiki/Subcommand:-edgepca)
- * [edpl](../wiki/Subcommand:-edpl)
- * [graft](../wiki/Subcommand:-graft)
  * [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans)
  * [krd](../wiki/Subcommand:-krd)
- * [lwr](../wiki/Subcommand:-lwr)
  * [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans)
  * [placement-factorization](../wiki/Subcommand:-placement-factorization)
  * [squash](../wiki/Subcommand:-squash)
- * [visualize-color](../wiki/Subcommand:-visualize-color)
 
 Module `edit`
 
  * [multiplicity](../wiki/Subcommand:-multiplicity)
  * [split](../wiki/Subcommand:-split)
+
+Module `examine`
+
+ * [assign](../wiki/Subcommand:-assign)
+ * [edpl](../wiki/Subcommand:-edpl)
+ * [graft](../wiki/Subcommand:-graft)
+ * [heat-tree](../wiki/Subcommand:-heat-tree)
+ * [lwr](../wiki/Subcommand:-lwr)
 
 Module `prepare`
 

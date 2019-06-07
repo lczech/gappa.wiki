@@ -1,6 +1,6 @@
 Taxonomically assign placed query sequences and output tabulated summarization.
 
-Usage: `gappa analyze assign [options]`
+Usage: `gappa examine assign [options]`
 
 ## Options
 

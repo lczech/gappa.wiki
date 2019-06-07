@@ -10,32 +10,34 @@ However, being written in C++, our gappa is much faster and needs less memory fo
 
 ## Command Line Interface
 
-gappa is used via its command line interface, with subcommands for each task.
-The subcommands have the general structure:
+gappa is used via its command line interface, with commands for each task.
+The commands have the general structure:
 
-    gappa <module> <subcommand> <options>
+    gappa <module> <command> <options>
 
-The modules are simply a way of organizing the subcommands.
+The modules are simply a way of organizing the commands.
+
+## Modules
+
+ * Module `analyze`: Analyze and compare different `jplace` files, that is, find differences and patterns between different samples.
+ * Module `edit`: Edit, manipulate, and transform files in different formats.
+ * Module `examine`: Examine, visualize, and tabulate information in files.
+ * Module `prepare`: Prepare and generate data and files needed to run typical pipelines and analyses.
 
 ### Module `analyze`
 
-Commands for analyzing and visualizing placement data.
+Commands for analyzing and comparing placement data, that is, finding differences and patterns.
 
 | Subcommand  | Description |
 | ----------- | ----------- |
-| [assign](../wiki/Subcommand:-assign) | Taxonomically assign placed query sequences and output tabulated summarization. |
 | [correlation](../wiki/Subcommand:-correlation) | Calculate the Edge Correlation of samples and metadata features. |
 | [dispersion](../wiki/Subcommand:-dispersion) | Calculate the Edge Dispersion between samples. |
 | [edgepca](../wiki/Subcommand:-edgepca) | Perform Edge PCA for a set of samples. |
-| [edpl](../wiki/Subcommand:-edpl) | Calcualte the Expected Distance between Placement Locations (EDPL) for all pqueries. |
-| [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
 | [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
 | [krd](../wiki/Subcommand:-krd) | Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples. |
-| [lwr](../wiki/Subcommand:-lwr) | Print histograms of the likelihood weight ratios (LWRs) of all pqueries. |
 | [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |
 | [placement-factorization](../wiki/Subcommand:-placement-factorization) | Perform Placement-Factorization on a set of samples. |
 | [squash](../wiki/Subcommand:-squash) | Perform Squash Clustering for a set of samples. |
-| [visualize-color](../wiki/Subcommand:-visualize-color) | Make a tree with edges colored according to the placement mass of the samples. |
 
 ### Module `edit`
 
@@ -45,6 +47,18 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 | ----------- | ----------- |
 | [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
 | [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files, for example, according to an OTU table. |
+
+### Module `examine`
+
+Commands for examining, visualizing, and tabulating information in placement data.
+
+| Subcommand  | Description |
+| ----------- | ----------- |
+| [assign](../wiki/Subcommand:-assign) | Taxonomically assign placed query sequences and output tabulated summarization. |
+| [edpl](../wiki/Subcommand:-edpl) | Calcualte the Expected Distance between Placement Locations (EDPL) for all pqueries. |
+| [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
+| [heat-tree](../wiki/Subcommand:-heat-tree) | Make a tree with edges colored according to the placement mass of the samples. |
+| [lwr](../wiki/Subcommand:-lwr) | Print histograms of the likelihood weight ratios (LWRs) of all pqueries. |
 
 ### Module `prepare`
 

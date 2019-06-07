@@ -1,6 +1,6 @@
 Print histograms of the likelihood weight ratios (LWRs) of all pqueries.
 
-Usage: `gappa analyze lwr [options]`
+Usage: `gappa examine lwr [options]`
 
 ## Options
 

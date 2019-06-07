@@ -1,6 +1,6 @@
 Make a tree with edges colored according to the placement mass of the samples.
 
-Usage: `gappa analyze visualize-color [options]`
+Usage: `gappa examine heat-tree [options]`
 
 ## Options
 
