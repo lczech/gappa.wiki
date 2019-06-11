@@ -13,6 +13,7 @@ Module `analyze`
 
 Module `edit`
 
+ * [accumulate](../wiki/Subcommand:-accumulate)
  * [multiplicity](../wiki/Subcommand:-multiplicity)
  * [split](../wiki/Subcommand:-split)
 

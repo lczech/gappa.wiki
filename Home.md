@@ -45,6 +45,7 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 
 | Subcommand  | Description |
 | ----------- | ----------- |
+| [accumulate](../wiki/Subcommand:-accumulate) | Accumulate the masses of each query in jplace files into basal branches so that they exceed a given mass threshold. |
 | [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
 | [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files, for example, according to an OTU table. |
 
