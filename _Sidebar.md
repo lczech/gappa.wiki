@@ -1,5 +1,9 @@
 [Home](../wiki)
 
+[General Usage](../wiki/General-Usage)
+
+[Phylogenetic Placement](../wiki/Phylogenetic-Placement)
+
 Module `analyze`
 
  * [correlation](../wiki/Subcommand:-correlation)
