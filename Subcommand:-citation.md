@@ -1,6 +1,6 @@
 List references to be cited when using gappa.
 
-Usage: `gappa tools cite [options]`
+Usage: `gappa tools citation [options]`
 
 ## Options
 

@@ -42,7 +42,7 @@ Module `prepare`
 
 Module `tools`
 
- * [cite](../wiki/Subcommand:-cite)
+ * [citation](../wiki/Subcommand:-citation)
  * [license](../wiki/Subcommand:-license)
  * [version](../wiki/Subcommand:-version)
 
