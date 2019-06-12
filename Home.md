@@ -82,7 +82,7 @@ Auxiliary commands of gappa.
 
 | Subcommand  | Description |
 | ----------- | ----------- |
-| [citation](../wiki/Subcommand:-citation) | List references to be cited when using gappa. |
+| [citation](../wiki/Subcommand:-citation) | Print references to be cited when using gappa. |
 | [license](../wiki/Subcommand:-license) | Show the license of gappa. |
 | [version](../wiki/Subcommand:-version) | Extended version information about gappa. |
 

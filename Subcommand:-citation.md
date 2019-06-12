@@ -1,4 +1,4 @@
-List references to be cited when using gappa.
+Print references to be cited when using gappa.
 
 Usage: `gappa tools citation [options]`
 
