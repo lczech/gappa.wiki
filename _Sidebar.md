@@ -40,3 +40,9 @@ Module `prepare`
  * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
  * [unchunkify](../wiki/Subcommand:-unchunkify)
 
+Module `tools`
+
+ * [cite](../wiki/Subcommand:-cite)
+ * [license](../wiki/Subcommand:-license)
+ * [version](../wiki/Subcommand:-version)
+

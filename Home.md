@@ -76,3 +76,13 @@ Commands for preparing and preprocessing of phylogenetic and placement data.
 | [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |
 | [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
 
+### Module `tools`
+
+Auxiliary commands of gappa.
+
+| Subcommand  | Description |
+| ----------- | ----------- |
+| [cite](../wiki/Subcommand:-cite) | List references to be cited when using gappa. |
+| [license](../wiki/Subcommand:-license) | Show the license of gappa. |
+| [version](../wiki/Subcommand:-version) | Extended version information about gappa. |
+
