@@ -9,7 +9,7 @@ Usage: `gappa tools cite [options]`
 <tbody>
 <tr><td><code>keys</code></td><td> <code>TEXT:{Czech2018-phat-and-multilevel-placement,Czech2019-analyzing-and-visualizing-samples,Czech2019-genesis-and-gappa,Matsen2011-edgepca-and-squash-clustering,Washburne2017-phylofactorization} ...</code><br> Only print the citations for the given keys.</td></tr>
 <tr><td><code>--format</code></td><td> <code>TEXT:{bibtex,markdown,both}=bibtex</code><br> Output format for citations.</td></tr>
-<tr><td><code>--all</code></td><td> List all relevant citations used by commands in gappa.</td></tr>
+<tr><td><code>--all</code></td><td> Print all relevant citations used by commands in gappa.</td></tr>
 <tr><td><code>--list</code></td><td> List all available citation keys.</td></tr>
 </tbody>
 </table>
