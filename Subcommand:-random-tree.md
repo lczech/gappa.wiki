@@ -1,19 +1,27 @@
 Create a random tree with a given numer of leaf nodes.
 
-Usage: `gappa prepare random-tree [options]`
+Usage: `gappa random random-tree [options]`
 
 ## Options
 
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--leaf-count</code></td><td><strong>Required.</strong> <code>UINT</code><br> Number of leaf nodes (taxa) to create.</td></tr>
+<tr><td><code>--leaf-count</code></td><td><strong>Required.</strong> <code>UINT=0</code><br> Number of leaf nodes (taxa) to create.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 

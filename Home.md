@@ -10,10 +10,10 @@ However, being written in C++, our gappa is much faster and needs less memory fo
 
 ## Command Line Interface
 
-gappa is used via its command line interface, with commands for each task.
+gappa is used via its command line interface, with subcommands for each task.
 The commands have the general structure:
 
-    gappa <module> <command> <options>
+    gappa <module> <subcommand> <options>
 
 The modules are simply a way of organizing the commands.
 
@@ -59,6 +59,7 @@ Commands for examining, visualizing, and tabulating information in placement dat
 | [edpl](../wiki/Subcommand:-edpl) | Calcualte the Expected Distance between Placement Locations (EDPL) for all pqueries. |
 | [graft](../wiki/Subcommand:-graft) | Make a tree with each of the query sequences represented as a pendant edge. |
 | [heat-tree](../wiki/Subcommand:-heat-tree) | Make a tree with edges colored according to the placement mass of the samples. |
+| [info](../wiki/Subcommand:-info) | Print basic information about placement files. |
 | [lwr](../wiki/Subcommand:-lwr) | Print histograms of the likelihood weight ratios (LWRs) of all pqueries. |
 
 ### Module `prepare`
@@ -70,11 +71,18 @@ Commands for preparing and preprocessing of phylogenetic and placement data.
 | [chunkify](../wiki/Subcommand:-chunkify) | Chunkify a set of fasta files and create abundance maps. |
 | [extract](../wiki/Subcommand:-extract) | Extract placements from clades of the tree and write per-clade jplace files. |
 | [phat](../wiki/Subcommand:-phat) | Generate consensus sequences from a sequence database according to the PhAT method. |
+| [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |
+| [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
+
+### Module `random`
+
+Commands for random generation of phylogenetic and placement data.
+
+| Subcommand  | Description |
+| ----------- | ----------- |
 | [random-alignment](../wiki/Subcommand:-random-alignment) | Create a random alignment with a given numer of sequences of a given length. |
 | [random-placements](../wiki/Subcommand:-random-placements) | Create a set of random phylogenetic placements on a given reference tree. |
 | [random-tree](../wiki/Subcommand:-random-tree) | Create a random tree with a given numer of leaf nodes. |
-| [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |
-| [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
 
 ### Module `tools`
 

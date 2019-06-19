@@ -7,7 +7,7 @@ Usage: `gappa examine edpl [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -21,6 +21,14 @@ Usage: `gappa examine edpl [options]`
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT=edpl_</code><br> File prefix for output files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -72,6 +80,7 @@ many of the query sequences have an EDPL at or below the respecive value.
 For example, the lowest bin indicates that more than 60% of the query sequences have an EDPL
 between 0.0 and 0.02.
 
+<!--
 ## Citation
 
 When using this method, please do not forget to cite
@@ -80,3 +89,13 @@ When using this method, please do not forget to cite
 > **"pplacer: linear time maximum-likelihood and Bayesian phylogenetic placement of sequences onto a fixed reference tree."**,
 > *BMC Bioinformatics*, vol. 11, no. 1, p. 538, 2010,
 > doi: [https://doi.org/10.1186/1471-2105-11-538](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-11-538)
+-->
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Frederick Matsen, Steven Evans.
+> **Edge Principal Components and Squash Clustering: Using the Special Structure of Phylogenetic Placement Data for Sample Comparison.**
+> *PLOS ONE*, 2013.
+> doi:[10.1371/journal.pone.0056859](https://doi.org/10.1371/journal.pone.0056859)

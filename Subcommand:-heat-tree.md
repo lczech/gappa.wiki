@@ -7,7 +7,7 @@ Usage: `gappa examine heat-tree [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -22,14 +22,14 @@ Usage: `gappa examine heat-tree [options]`
 <tr><td><code>--color-list</code></td><td> <code>TEXT=BuPuBk</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
 <tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
 <tr><td><code>--log-scaling</code></td><td> If set, the sequential color list is logarithmically scaled instead of linearily.</td></tr>
-<tr><td><code>--max-value</code></td><td> <code>FLOAT</code><br> Maximum value that is represented by the color scale. If not set, the maximum value in the data is used.</td></tr>
+<tr><td><code>--max-value</code></td><td> <code>FLOAT=1</code><br> Maximum value that is represented by the color scale. If not set, the maximum value in the data is used.</td></tr>
 <tr><td><code>--clip-over</code></td><td> Clip (clamp) values greater than max to be inside [ min, max ]. If set, --over-color is not used to indicate values out of range.</td></tr>
 <tr><td><code>--over-color</code></td><td> <code>TEXT=#00ffff</code><br> Color used to indicate values above max.</td></tr>
-<tr><td><code>--min-value</code></td><td> <code>FLOAT</code><br> Minimum value that is represented by the color scale. If not set, the minimum value in the data is used.</td></tr>
+<tr><td><code>--min-value</code></td><td> <code>FLOAT=0</code><br> Minimum value that is represented by the color scale. If not set, the minimum value in the data is used.</td></tr>
 <tr><td><code>--clip-under</code></td><td> Clip (clamp) values less than min to be inside [ min, max ]. If set, --under-color is not used to indicate values out of range.</td></tr>
 <tr><td><code>--under-color</code></td><td> <code>TEXT=#ff00ff</code><br> Color used to indicate values below min.</td></tr>
 <tr><td><code>--clip</code></td><td> Clip (clamp) values to be inside [ min, max ]. This option is a shortcut to set --clip-under and --clip-over at once.</td></tr>
-<tr><td><code>--mask-value</code></td><td> <code>FLOAT</code><br> Mask value that identifies invalid values. Value in the data that compare equal to the mask value are colored using --mask-color. This is meant as a simple means of filtering and visualizing invalid values. If not set, no masking value is applied.</td></tr>
+<tr><td><code>--mask-value</code></td><td> <code>FLOAT=nan</code><br> Mask value that identifies invalid values. Value in the data that compare equal to the mask value are colored using --mask-color. This is meant as a simple means of filtering and visualizing invalid values. If not set, no masking value is applied.</td></tr>
 <tr><td><code>--mask-color</code></td><td> <code>TEXT=#ffff00</code><br> Color used to indicate masked values.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -53,6 +53,14 @@ Usage: `gappa examine heat-tree [options]`
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=tree</code><br> File prefix for tree files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 

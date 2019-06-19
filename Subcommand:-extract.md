@@ -7,9 +7,9 @@ Usage: `gappa prepare extract [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 <tr><td><code>--clade-list-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> File containing a tab-separated list of taxon to clade mapping.</td></tr>
-<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing) ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing)=[] ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -23,6 +23,14 @@ Usage: `gappa prepare extract [options]`
 <tr><td><code>--color-tree-file</code></td><td> <code>TEXT:PATH(non-existing)</code><br> If a path is provided, an svg file with a tree colored by clades is written.</td></tr>
 <tr><td><code>--samples-out-dir</code></td><td> <code>TEXT=samples</code><br> Directory to write samples files to</td></tr>
 <tr><td><code>--sequences-out-dir</code></td><td> <code>TEXT=sequences</code><br> Directory to write sequences files to</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -69,3 +77,12 @@ This is useful to verify the process and to make sure that the correct branches 
 In the figure, the basal branches are gray, while three exemplary clades are marked in color.
 
 The behavior of selecting branches so that their subtrees are monophyletic with respect to a clade is visible here as well: For example, the green clade is split into two subtrees and a few single branches.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Methods for Automatic Reference Trees and Multilevel Phylogenetic Placement.**
+> *Bioinformatics*, 2018.
+> doi:[10.1093/bioinformatics/bty767](https://doi.org/10.1093/bioinformatics/bty767)

@@ -1,14 +1,14 @@
 Create a random alignment with a given numer of sequences of a given length.
 
-Usage: `gappa prepare random-alignment [options]`
+Usage: `gappa random random-alignment [options]`
 
 ## Options
 
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--sequence-count</code></td><td><strong>Required.</strong> <code>UINT</code><br> Number of sequences to create.</td></tr>
-<tr><td><code>--sequence-length</code></td><td><strong>Required.</strong> <code>UINT</code><br> Length of the sequences to create.</td></tr>
+<tr><td><code>--sequence-count</code></td><td><strong>Required.</strong> <code>UINT=0</code><br> Number of sequences to create.</td></tr>
+<tr><td><code>--sequence-length</code></td><td><strong>Required.</strong> <code>UINT=0</code><br> Length of the sequences to create.</td></tr>
 <tr><td><code>--characters</code></td><td> <code>TEXT=-ACGT</code><br> Set of characters to use for the sequences.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -19,6 +19,14 @@ Usage: `gappa prepare random-alignment [options]`
 <tr><td><code>--write-fasta</code></td><td> Write sequences to a fasta file.</td></tr>
 <tr><td><code>--write-strict-phylip</code></td><td> <code>Excludes: --write-relaxed-phylip</code><br> Write sequences to a strict phylip file.</td></tr>
 <tr><td><code>--write-relaxed-phylip</code></td><td> <code>Excludes: --write-strict-phylip</code><br> Write sequences to a relaxed phylip file.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 

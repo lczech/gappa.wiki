@@ -7,7 +7,7 @@ Usage: `gappa analyze placement-factorization [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
@@ -48,6 +48,14 @@ Usage: `gappa analyze placement-factorization [options]`
 <tr><td><code>--svg-tree-type</code></td><td> <code>TEXT:{cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
 <tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -106,3 +114,17 @@ The output is written to several files:
 All output tree files use the "Tree Output" and "Svg Tree Output" options.
 Note that at least one of the `--write-...-tree` settings has to be set in order to write tree files
 in the respective format.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Alexandros Stamatakis.
+> **Scalable Methods for Analyzing and Visualizing Phylogenetic Placement of Metagenomic Samples.**
+> *PLOS ONE*, 2019.
+> doi:[10.1371/journal.pone.0217050](https://doi.org/10.1371/journal.pone.0217050)
+
+> Alex Washburne, Justin Silverman, Jonathan Leff, Dominic Bennett, John Darcy, Sayan Mukherjee, Noah Fierer, Lawrence David.
+> **Phylogenetic Factorization of Compositional Data Yields Lineage-Level Associations in Microbiome Datasets.**
+> *PeerJ*, 2017.
+> doi:[10.7717/peerj.2969](https://doi.org/10.7717/peerj.2969)

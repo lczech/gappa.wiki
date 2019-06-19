@@ -27,6 +27,7 @@ Module `examine`
  * [edpl](../wiki/Subcommand:-edpl)
  * [graft](../wiki/Subcommand:-graft)
  * [heat-tree](../wiki/Subcommand:-heat-tree)
+ * [info](../wiki/Subcommand:-info)
  * [lwr](../wiki/Subcommand:-lwr)
 
 Module `prepare`
@@ -34,11 +35,14 @@ Module `prepare`
  * [chunkify](../wiki/Subcommand:-chunkify)
  * [extract](../wiki/Subcommand:-extract)
  * [phat](../wiki/Subcommand:-phat)
+ * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
+ * [unchunkify](../wiki/Subcommand:-unchunkify)
+
+Module `random`
+
  * [random-alignment](../wiki/Subcommand:-random-alignment)
  * [random-placements](../wiki/Subcommand:-random-placements)
  * [random-tree](../wiki/Subcommand:-random-tree)
- * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
- * [unchunkify](../wiki/Subcommand:-unchunkify)
 
 Module `tools`
 

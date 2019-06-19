@@ -7,7 +7,7 @@ Usage: `gappa analyze krd [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -25,6 +25,14 @@ Usage: `gappa analyze krd [options]`
 <tr><td><code>--matrix-format</code></td><td> <code>TEXT:{list,matrix,triangular}=matrix</code><br> Format of the output matrix file.</td></tr>
 <tr><td><code>--omit-matrix-labels</code></td><td> If set, the output matrix is written without column and row labels.</td></tr>
 </tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
+</tbody>
 </table>
 
 ## Description
@@ -35,6 +43,7 @@ Calculates the Kantorovich-Rubinstein distance between a collection of `jplace` 
 
 The command reads in the `jplace` samples and calculates their pairwise KR distances. The result is printed to a symmetrical matrix by default, but can also be printed as a list or an upper triangular matrix.
 
+<!--
 ## Citation
 
 More information on the method can be found in
@@ -42,3 +51,13 @@ More information on the method can be found in
 > Evans SN, Matsen FA (2012),
 > **"The phylogenetic Kantorovich-Rubinstein metric for environmental sequence samples."**,
 > *J. R. Stat. Soc. Ser. B Stat. Methodol., vol. 74, pp. 569–592*, doi:[10.1111/j.1467-9868.2011.01018.x](https://doi.org/10.1111/j.1467-9868.2011.01018.x)
+-->
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Steven Evans, Frederick Matsen.
+> **The phylogenetic Kantorovich-Rubinstein metric for environmental sequence samples.**
+> *Journal of the Royal Statistical Society*, 2012.
+> doi:[10.1111/j.1467-9868.2011.01018.x](https://doi.org/10.1111/j.1467-9868.2011.01018.x)

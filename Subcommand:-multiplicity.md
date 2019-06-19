@@ -7,9 +7,9 @@ Usage: `gappa edit multiplicity [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 <tr><td><code>--multiplicity-file</code></td><td> <code>TEXT:FILE Excludes: --fasta-path --write-multiplicity-file</code><br> File containing a tab-separated list of [sample name,] query name, and multiplicity.</td></tr>
-<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing) ... Excludes: --multiplicity-file --write-multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing)=[] ... Excludes: --multiplicity-file --write-multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 <tr><td><code>--keep-full-label</code></td><td> <code>Needs: --fasta-path</code><br> If fasta files are used, keep their whole label as the name for jplace pqueries, instead of removing the abundance annotation.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -18,6 +18,14 @@ Usage: `gappa edit multiplicity [options]`
 <tr><td><code>--write-multiplicity-file</code></td><td> <code>Excludes: --multiplicity-file --fasta-path</code><br> Do not change the existing multiplicities, but instead produce a file that lists them. </td></tr>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 

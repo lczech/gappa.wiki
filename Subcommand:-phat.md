@@ -13,11 +13,11 @@ Usage: `gappa prepare phat [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Taxonomy Expansion</th></tr></thead>
 <tbody>
-<tr><td><code>--target-size</code></td><td><strong>Required.</strong> <code>UINT</code><br> Target size of how many taxa to select for building consensus sequences.</td></tr>
+<tr><td><code>--target-size</code></td><td><strong>Required.</strong> <code>UINT=0</code><br> Target size of how many taxa to select for building consensus sequences.</td></tr>
 <tr><td><code>--sub-taxonomy</code></td><td> <code>TEXT</code><br> If a taxopath from the taxonomy is provided, only the respective sub-taxonomy is used.</td></tr>
-<tr><td><code>--min-subclade-size</code></td><td> <code>UINT</code><br> Minimal size of sub-clades. Everything below is expanded.</td></tr>
-<tr><td><code>--max-subclade-size</code></td><td> <code>UINT</code><br> Maximal size of a non-expanded sub-clades. Everything bigger is first expanded.</td></tr>
-<tr><td><code>--min-tax-level</code></td><td> <code>UINT</code><br> Minimal taxonomic level. Taxa below this level are always expanded.</td></tr>
+<tr><td><code>--min-subclade-size</code></td><td> <code>UINT=0</code><br> Minimal size of sub-clades. Everything below is expanded.</td></tr>
+<tr><td><code>--max-subclade-size</code></td><td> <code>UINT=0</code><br> Maximal size of a non-expanded sub-clades. Everything bigger is first expanded.</td></tr>
+<tr><td><code>--min-tax-level</code></td><td> <code>UINT=0</code><br> Minimal taxonomic level. Taxa below this level are always expanded.</td></tr>
 <tr><td><code>--allow-approximation</code></td><td> Allow to expand taxa that help getting closer to the --target-size, even if they are not the ones with the highest entropy.</td></tr>
 <tr><td><code>--no-taxa-selection</code></td><td> If set, no taxa selection using entropy is performed. Instead, all taxa on all levels/ranks are used and consensus sequences for all of them are calculated. This is useful for testing and to try out new ideas.</td></tr>
 </tbody>
@@ -32,6 +32,14 @@ Usage: `gappa prepare phat [options]`
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--write-info-files</code></td><td> If set, two additional info files are written, containing the new pruned taxonomy, as well as the entropy of all clades of the original taxonomy.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -77,3 +85,12 @@ In the example, the sequences first contain a unique identifier, followed by a s
 ### `--sub-taxonomy`
 
 If provided with a semicolon-separated taxonomic path (e.g., `Eukaryota;Amoebozoa;`), only this subclade is used for the algorithm. That is, the algorithm behaves as if the `--taxonomy-file` and `--sequence-file` only contained the taxa and sequences of the provided clade.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Methods for Automatic Reference Trees and Multilevel Phylogenetic Placement.**
+> *Bioinformatics*, 2018.
+> doi:[10.1093/bioinformatics/bty767](https://doi.org/10.1093/bioinformatics/bty767)

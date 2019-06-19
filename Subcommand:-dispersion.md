@@ -7,7 +7,7 @@ Usage: `gappa analyze dispersion [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -46,6 +46,14 @@ Usage: `gappa analyze dispersion [options]`
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=dispersion_</code><br> File prefix for tree files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -97,3 +105,12 @@ ${GAPPA} analyze dispersion --jplace-path ${SAMPLES} --write-svg-tree --svg-tree
 
 Caveat: imbalances basically only makes sense with relative masses... should mention that!
 -->
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Alexandros Stamatakis.
+> **Scalable Methods for Analyzing and Visualizing Phylogenetic Placement of Metagenomic Samples.**
+> *PLOS ONE*, 2019.
+> doi:[10.1371/journal.pone.0217050](https://doi.org/10.1371/journal.pone.0217050)

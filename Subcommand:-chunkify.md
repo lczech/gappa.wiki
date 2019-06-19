@@ -7,7 +7,7 @@ Usage: `gappa prepare chunkify [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -23,6 +23,14 @@ Usage: `gappa prepare chunkify [options]`
 <tr><td><code>--chunk-file-prefix</code></td><td> <code>TEXT=chunk_</code><br> File prefix for chunk files</td></tr>
 <tr><td><code>--abundances-out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write abundances files to</td></tr>
 <tr><td><code>--abundance-file-prefix</code></td><td> <code>TEXT=abundances_</code><br> File prefix for abundance files</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -65,3 +73,12 @@ The abundance information in sequence labels can be specified in two ways:
     sequence label.
   * Appended via underscore: `name_123`. In this case, the number has to be the last in
     the label, that is, no other text may follow.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Methods for Automatic Reference Trees and Multilevel Phylogenetic Placement.**
+> *Bioinformatics*, 2018.
+> doi:[10.1093/bioinformatics/bty767](https://doi.org/10.1093/bioinformatics/bty767)

@@ -7,7 +7,7 @@ Usage: `gappa analyze phylogenetic-kmeans [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -47,6 +47,14 @@ Usage: `gappa analyze phylogenetic-kmeans [options]`
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT=pkmeans_</code><br> File prefix for output files</td></tr>
 </tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
+</tbody>
 </table>
 
 ## Description
@@ -74,3 +82,12 @@ If furthermore an output tree format is specified (via one of the `---write-...-
 ### Multiple `k` and Overview File
 
 If multiple values for `k` are specified (see above), the option `--write-overview-file` can be used to write an overview table that lists for each value of `k` the average distance and variance from each sample to its assigned cluster centroid. This table can directly be visualized to create plots such as the Elbow Method.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Alexandros Stamatakis.
+> **Scalable Methods for Analyzing and Visualizing Phylogenetic Placement of Metagenomic Samples.**
+> *PLOS ONE*, 2019.
+> doi:[10.1371/journal.pone.0217050](https://doi.org/10.1371/journal.pone.0217050)

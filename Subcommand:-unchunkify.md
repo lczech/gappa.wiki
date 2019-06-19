@@ -7,21 +7,29 @@ Usage: `gappa prepare unchunkify [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--abundances-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of abundances files or directories to process. For directories, only files with the extension .json are processed.</td></tr>
-<tr><td><code>--jplace-path</code></td><td> <code>TEXT:PATH(existing) ... Excludes: --chunk-list-file --chunk-file-expression</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--abundances-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of abundances files or directories to process. For directories, only files with the extension .json are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td> <code>TEXT:PATH(existing)=[] ... Excludes: --chunk-list-file --chunk-file-expression</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 <tr><td><code>--chunk-list-file</code></td><td> <code>TEXT Excludes: --jplace-path --chunk-file-expression</code><br> If provided, needs to contain a list of chunk file paths in the numerical order that was produced by the chunkify command.</td></tr>
 <tr><td><code>--chunk-file-expression</code></td><td> <code>TEXT Excludes: --jplace-path --chunk-list-file</code><br> If provided, the expression is used to load jplace files by replacing any '@' character with the chunk number.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-cache-size</code></td><td> <code>UINT=0</code><br> Cache size to determine how many jplace files are kept in memory. Default (0) means all. Use this if the command runs out of memory. It however comes at the cost of longer runtime. In order to check how large the cache size can be, you can run the command with more verbosity (-vv), which will report the used cache size until it crashes. Then, set the cache size to something below that.</td></tr>
+<tr><td><code>--jplace-cache-size</code></td><td> <code>UINT=0</code><br> Cache size to determine how many jplace files are kept in memory. Default (0) means all. Use this if the command runs out of memory. It however comes at the cost of longer runtime.</td></tr>
 <tr><td><code>--hash-function</code></td><td> <code>TEXT:{SHA1,SHA256,MD5}=SHA1</code><br> Hash function that was used for re-naming and identifying sequences in the chunkify command.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
 </table>
 
@@ -66,3 +74,12 @@ Alternatively, if the naming of the per-chunk jplace files is as straight forwar
     --chunk-file-expression /path/to/chunk_@/result_@.jplace
 
 This has the same effect as using the list file.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Methods for Automatic Reference Trees and Multilevel Phylogenetic Placement.**
+> *Bioinformatics*, 2018.
+> doi:[10.1093/bioinformatics/bty767](https://doi.org/10.1093/bioinformatics/bty767)

@@ -7,7 +7,7 @@ Usage: `gappa analyze squash [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing) ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -45,6 +45,14 @@ Usage: `gappa analyze squash [options]`
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
 <tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
 </tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
+<tbody>
+<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
+<tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
+</tbody>
 </table>
 
 ## Description
@@ -57,6 +65,7 @@ The main output of the command is a cluster hierarchy tree that shows which inpu
 
 If the `--write-...-tree` options are used, the mass trees representing the samples (tips of the cluster tree) and the mass trees of the inner nodes (average masses of the corresponding tips) are written for visualization. Their numbering is `0` to `n-1` for the tips (samples), and `n` to `2n-2` for the inner nodes (cluster averages). These trees can help to explore how and why the samples were clustered during the algorithm.
 
+<!--
 ## Citation
 
 When using this method, please do not forget to cite
@@ -64,3 +73,13 @@ When using this method, please do not forget to cite
 > Matsen FA, Evans SN (2013),
 > **"Edge Principal Components and Squash Clustering: Using the Special Structure of Phylogenetic Placement Data for Sample Comparison."**,
 > *PLOS ONE 8(3): e56859*, doi:[10.1371/journal.pone.0056859](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0056859)
+-->
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Frederick Matsen, Steven Evans.
+> **Edge Principal Components and Squash Clustering: Using the Special Structure of Phylogenetic Placement Data for Sample Comparison.**
+> *PLOS ONE*, 2013.
+> doi:[10.1371/journal.pone.0056859](https://doi.org/10.1371/journal.pone.0056859)
