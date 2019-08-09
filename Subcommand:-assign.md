@@ -20,6 +20,8 @@ EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 <tr><td><code>--sub-taxopath</code></td><td> <code>TEXT</code><br> Taxopath (example: Eukaryota;Animalia;Chordata) by which the high level summary should be filtered. Doesn't affect intermediate results, and an unfiltered verison will be printed as well.</td></tr>
 <tr><td><code>--max-level</code></td><td> <code>UINT=0</code><br> Maximal level of the taxonomy to be printed. Default is 0, that is, the whole taxonomy is printed. If set to a value about 0, only this many levels are printed. That is, taxonomic levels below the specified one are omitted.</td></tr>
 <tr><td><code>--distribution-ratio</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=-1</code><br> Ratio by which LWR is split between annotations if an edge has two possible annotations. Specifies the amount going to the proximal annotation. If not set program will determine the ratio automatically from the 'distal length' specified per placement.</td></tr>
+<tr><td><code>--resolve-missing-paths</code></td><td> Should the taxon file be incomplete and leave some taxa without taxopaths, fill in the missing node labels using the closest (in the tree) label.
+If not specified, those parts of the tree remain unlabeled, and their placements unassigned.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
@@ -77,6 +79,12 @@ Frog    Eukaryota;Animalia;Chordata;Amphibia;Anura;Dendrobatidae
 Loach   Eukaryota;Animalia;Chordata;Amphibia;Anura;Rhacophoridae
 Cow     Eukaryota;Animalia;Chordata;Mammalia;Artiodactyla;Bovidae
 ```
+
+### Resolve missing taxonomic labels (`--resolve-missing-paths`)
+
+The above mentioned Taxonomic Label file may be incomplete, leaving some taxa (tips) of the reference tree without a label. The direct consequence of this is an incompletely labeled reference tree, leaving queries on those branches without a taxonomic assignment.
+
+When specifying the `--resolve-missing-paths` flag, the `assign` algorithm tries to resolve the missing labels. It does so by identifying unlabeled branches, traveling "up" the tree (in direction of the root) until it finds a branch that is labeled. It then labels all branches on that path using this closest label.
 
 ### Distribution Ratio (`--distribution-ratio`)
 
