@@ -47,3 +47,12 @@ to denote the name (filled with spaces if shorter), and requires the whole seque
 of the (potentially very long) line.
 Relaxed phylip allows arbitrarily long names, separated by at least one white space from the actual sequence,
 and the sequence can be broken down into multiple lines.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

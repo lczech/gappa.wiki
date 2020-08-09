@@ -71,7 +71,7 @@ Example:
     ...
 
 This will create a tree with tips labeled `AY842031`, `JQ031957`, etc, and a topology that reflects
-the taxonmic paths.
+the taxonomic paths.
 
 ### `--taxonomy-file`
 
@@ -108,3 +108,12 @@ to also name the inner nodes of the tree.
 
 Lastly, `--max-level` can be used to only use the first few levels (starting at 0) of the taxonomy
 for constructing the tree, and stopping after that. Per default, the whole taxonomy is used.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

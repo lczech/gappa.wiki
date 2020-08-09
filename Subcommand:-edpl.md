@@ -7,7 +7,7 @@ Usage: `gappa examine edpl [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -83,6 +83,11 @@ between 0.0 and 0.02.
 ## Citation
 
 When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)
 
 > Frederick Matsen, Steven Evans.
 > **Edge Principal Components and Squash Clustering: Using the Special Structure of Phylogenetic Placement Data for Sample Comparison.**

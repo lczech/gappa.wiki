@@ -7,9 +7,9 @@ Usage: `gappa edit multiplicity [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
 <tr><td><code>--multiplicity-file</code></td><td> <code>TEXT:FILE Excludes: --fasta-path --write-multiplicity-file</code><br> File containing a tab-separated list of [sample name,] query name, and multiplicity.</td></tr>
-<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing)=[] ... Excludes: --multiplicity-file --write-multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension .(fasta|fas|fsa|fna|ffn|faa|frn) are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing)=[] ... Excludes: --multiplicity-file --write-multiplicity-file</code><br> List of fasta files or directories to process. For directories, only files with the extension `.(fasta|fas|fsa|fna|ffn|faa|frn)[.gz]` are processed.</td></tr>
 <tr><td><code>--keep-full-label</code></td><td> <code>Needs: --fasta-path</code><br> If fasta files are used, keep their whole label as the name for jplace pqueries, instead of removing the abundance annotation.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -102,8 +102,9 @@ in its `fasta` file like this:
     ...
 
 This information can be used here to set multiplicities. The command expects the base name of the
-`fasta` files (that is, without the `.fasta` extension) to be identical to the base name of the
-corresponding `jplace` file, in order to know which multiplicities to use for which sample.
+`fasta` files (that is, without the `.fasta` or `.fasta.gz` extension) to be identical to the base
+name of the corresponding `.jplace` (or `.jplace.gz`) file, in order to know which multiplicities
+to use for which sample.
 
 The following annotation formats are supported:
 
@@ -140,3 +141,12 @@ of samples also uses multiplicities to keep track how often a sequences appears 
 See the [chunkify](../wiki/Subcommand:-chunkify) and [unchunkify](../wiki/Subcommand:-unchunkify)
 commands for details. They automatically change the multiplicity as needed, so it is not necessary
 to run this command for them.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

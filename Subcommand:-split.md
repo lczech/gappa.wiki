@@ -7,7 +7,7 @@ Usage: `gappa edit split [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
 <tr><td><code>--split-file</code></td><td> <code>TEXT:FILE Excludes: --otu-table-file</code><br> File containing a comma-separated mapping of query names to sample names.</td></tr>
 <tr><td><code>--otu-table-file</code></td><td> <code>TEXT:FILE Excludes: --split-file</code><br> File containing a tab-separated OTU table.</td></tr>
 </tbody>
@@ -98,3 +98,12 @@ OTU tables are typically quite spare, that is, they contain mostly zeros.
 In order to efficiently process such tables, the command does not keep the whole table in memory,
 but only the non-zero entries. This should allow to process large tables on typical desktop
 computers.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

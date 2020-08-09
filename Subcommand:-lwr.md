@@ -7,7 +7,7 @@ Usage: `gappa examine lwr [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -16,6 +16,7 @@ Usage: `gappa examine lwr [options]`
 <tr><td><code>--histogram-bins</code></td><td> <code>UINT=25</code><br> Number of histogram bins for binning the LWR values.</td></tr>
 <tr><td><code>--num-lwrs</code></td><td> <code>UINT=5</code><br> Number of histograms to print. That is, how many of the LWRs per pquery to output (most likely, second most likely, etc), or in other words, how many LWRs columns the output table should have.</td></tr>
 <tr><td><code>--no-list-file</code></td><td> If set, do not write out the LWRs per pquery, but just the histogram file. As the list needs to keep all pquery names in memory (to get the correct order), the memory requirements might be too large. In that case, this option can help.</td></tr>
+<tr><td><code>--no-compat-check</code></td><td> If set, disables the check for tree compatibility. Useful if comparing results across differing reference trees.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
@@ -84,3 +85,12 @@ In particular, the command produces two tables:
 > **"Parasites dominate hyperdiverse soil protist communities in Neotropical rainforests,"**
 > *Nature Ecology and Evolution*, vol. 1, no. 4, p. 0091, Mar. 2017.
 > doi: [https://doi.org/10.1038/s41559-017-0091](https://www.nature.com/articles/s41559-017-0091)
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

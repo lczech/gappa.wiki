@@ -7,7 +7,7 @@ Usage: `gappa examine heat-tree [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -72,3 +72,12 @@ The command takes one or more jplace files as input and visualizes the distribut
 
 **Important remark:**
 If multiple jplace files are provided as input, their combined placements are visualized. It is then critical to correctly set the `--mass-norm` option. If set to `absolute`, no normalization is performed per jplace file - thus, absolute abundances are shown. However, if set to `relative`, the placement mass in each input file is normalized to unit mass 1.0 first, thus showing relative abundances.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

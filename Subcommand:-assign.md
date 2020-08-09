@@ -7,7 +7,7 @@ Usage: `gappa examine assign [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension .jplace are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
 <tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> File containing a tab-separated list of reference taxon to taxonomic string assignments.</td></tr>
 <tr><td><code>--root-outgroup</code></td><td> <code>TEXT:FILE</code><br> Root the tree by the outgroup taxa defined in the specified file.</td></tr>
 <tr><td><code>--taxonomy</code></td><td> <code>TEXT:FILE</code><br> EXPERIMENTAL: File containing a tab-separated list defining the taxonomy. If mapping is incomplete (for example if the output taxonomy shall be NCBI, but SILVA was used as the basis in the --taxon-file) a best-effort mapping is attempted.</td></tr>
@@ -20,8 +20,9 @@ EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 <tr><td><code>--sub-taxopath</code></td><td> <code>TEXT</code><br> Taxopath (example: Eukaryota;Animalia;Chordata) by which the high level summary should be filtered. Doesn't affect intermediate results, and an unfiltered verison will be printed as well.</td></tr>
 <tr><td><code>--max-level</code></td><td> <code>UINT=0</code><br> Maximal level of the taxonomy to be printed. Default is 0, that is, the whole taxonomy is printed. If set to a value about 0, only this many levels are printed. That is, taxonomic levels below the specified one are omitted.</td></tr>
 <tr><td><code>--distribution-ratio</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=-1</code><br> Ratio by which LWR is split between annotations if an edge has two possible annotations. Specifies the amount going to the proximal annotation. If not set program will determine the ratio automatically from the 'distal length' specified per placement.</td></tr>
+<tr><td><code>--consensus-thresh</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=1</code><br> For assignment of taxonomic labels to the reference tree, require this consensus threshold. Example: if set to 0.6, and 60% of an inner node's descendants share a taxonomic path, set that path at the inner node.</td></tr>
 <tr><td><code>--resolve-missing-paths</code></td><td> Should the taxon file be incomplete and leave some taxa without taxopaths, fill in the missing node labels using the closest (in the tree) label.
-If not specified, those parts of the tree remain unlabeled, and their placements unassigned.</td></tr>
+If not specified, those parts of the tree remain unlabelled, and their placements unassigned.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
@@ -50,13 +51,23 @@ If not specified, those parts of the tree remain unlabeled, and their placements
 The command takes one or more `jplace` files as input and assigns the likelihood weights of each placement to a taxonomic rank, then prints a high level profile of how the total likelihood weight is distributed on the taxonomy (specified by the `--taxon-file`). To achieve this, the command operates in three phases.
 
 First, the tree found in the `jplace` input is labelled according to the information found in the [`taxon-file`](#taxonomic-label-file--taxon-file), beginning at the tip nodes.
-Inner nodes of the tree are labelled according to the most specific taxonomic rank shared by both its child nodes (i.e. if one child is labelled "A;B;C", and the other is labelled "A;B;D", the parent node will be labelled "A;B"). The resulting labelled tree is printed to file as the first intermediate result (filename `labelled_tree.newick`).
+Inner nodes of the tree are labelled by a [consensus](#consensus-threshold---consensus-thresh) of the tips that are descendant of that inner node.
+The resulting labelled tree is printed to file as the first intermediate result (filename `<prefix>labelled_tree.newick`).
 
-Second, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](#distribution-ratio---distribution-ratio). This triggers the second intermediate result, which is a file containing the per-query results of this assignment (filename `per_query.tsv`).
+Second, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](#distribution-ratio---distribution-ratio).
+Assuming the option `--per-query-results` is specified, this triggers the second intermediate result, which is a file containing the per-query results of this assignment (filename `<prefix>per_query.tsv`, off by default as the volume of data can be high).
 
-Third, the command summarizes these assignments by collapsing them into one tabulation, showing information about the total distribution of likelihood weight across the taxonomy ([example](#final-output), filename `profile.tsv`).
+Third, the command summarizes these assignments by collapsing them into one tabulation, showing information about the total distribution of likelihood weight across the taxonomy ([example](#final-output), filename `<prefix>profile.tsv`).
 
 ## Details
+
+### Consensus Threshold (`--consensus-thresh`)
+This argument regulates the threshold by which a majority taxonomic path is chosen while assigning such labels to the inner nodes of the tree.
+
+For example, assuming the consensus threshold is set to `0.5`, then if four descendants of an inner node are labelled "A;B;C", and three are labelled "A;B;D", the inner node will get the label "A;B;C".
+In this same scenario if the threshold is set to `0.6`, the third taxonomic level will not reach a sufficient consensus, and thus the inner node would be labelled "A;B".
+
+The default value is `1.0`, which is equivalent to a strict intersection of the taxopaths of the inner nodes direct children (the default behaviour before this option was introduced).
 
 ### jplace File(s) (`--jplace-path`)
 
@@ -84,9 +95,9 @@ Cow     Eukaryota;Animalia;Chordata;Mammalia;Artiodactyla;Bovidae
 
 ### Resolve missing taxonomic labels (`--resolve-missing-paths`)
 
-The above mentioned Taxonomic Label file may be incomplete, leaving some taxa (tips) of the reference tree without a label. The direct consequence of this is an incompletely labeled reference tree, leaving queries on those branches without a taxonomic assignment.
+The above mentioned Taxonomic Label file may be incomplete, leaving some taxa (tips) of the reference tree without a label. The direct consequence of this is an incompletely labelled reference tree, leaving queries on those branches without a taxonomic assignment.
 
-When specifying the `--resolve-missing-paths` flag, the `assign` algorithm tries to resolve the missing labels. It does so by identifying unlabeled branches, traveling "up" the tree (in direction of the root) until it finds a branch that is labeled. It then labels all branches on that path using this closest label.
+When specifying the `--resolve-missing-paths` flag, the `assign` algorithm tries to resolve the missing labels. It does so by identifying unlabelled branches, traveling "up" the tree (in direction of the root) until it finds a branch that is labelled. It then labels all branches on that path using this closest label.
 
 ### Distribution Ratio (`--distribution-ratio`)
 
@@ -131,7 +142,7 @@ We however usually recommend using the default automatic ratio (that is, do not 
 
 ### Final Output
 
-The final output of the command is a tabulation of the distribution of the total likelihood weight across the taxonomy, which is written to the file `profile.tsv`.
+The final output of the command is a tabulation of the distribution of the total likelihood weight across the taxonomy, which is written to the file `<prefix>profile.tsv`.
 
 The meaning of the column headers are:
 
@@ -156,7 +167,7 @@ The meaning of the column headers are:
  0.51    0.255   0.51    0.255   Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
  ```
 
-In addition to this, the command will print a file called `per_query.tsv` containing one assignment profile per input query.
+In addition to this, if the option `--per-query-results` is also passed, the command will print a file called `<prefix>per_query.tsv` containing one assignment profile per input query.
 ```
 name  LWR     fract   aLWR    afract  taxopath
 Carp  0       0       1       1       Eukaryota
@@ -200,7 +211,7 @@ Furthermore, additional output formats are available:
 ### Filtering (`--sub-taxopath`)
 
 Additionally, the tabulated output may be filtered (constrained) to include only a part of the taxonomy.
-This behavior is regulated via the `--sub-taxopath` option, and the result is printed to a file called `profile_filtered.tsv` in the specified output directory.
+This behavior is regulated via the `--sub-taxopath` option, and the result is printed to a file called `<prefix>profile_filtered.tsv` in the specified output directory.
 
 For this output, the normalization of the accumulated LWR and fraction columns only takes the specified subtaxonomy into account.
 This option is hence useful to get a more detailed view at a specific part of the taxonomy.
@@ -212,3 +223,12 @@ LWR     fract   aLWR    afract  taxopath
 0.49    0.49    1       1       Anura
 0.51    0.51    0.51    0.51    Anura;Rhacophoridae
 ```
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

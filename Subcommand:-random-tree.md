@@ -33,3 +33,12 @@ and are randomly distributed over the tree.
 The branch lengths are randomly chosen in the unit interval.
 
 The output file is `random-tree.newick`, potentially using the `--file-prefix` if provided.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

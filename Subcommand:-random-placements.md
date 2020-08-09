@@ -33,3 +33,12 @@ It generates as many pqueries as given by `--pquery-count`, named `pquery_n`,
 with each having a random number of placements on nearby branches of a randomly chosen edge.
 
 The output file is named `random-placements.jplace`, potentially using the `--file-prefix` if provided.
+
+## Citation
+
+When using this method, please do not forget to cite
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)

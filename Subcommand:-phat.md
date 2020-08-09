@@ -91,6 +91,11 @@ If provided with a semicolon-separated taxonomic path (e.g., `Eukaryota;Amoebozo
 When using this method, please do not forget to cite
 
 > Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
+> **Genesis and Gappa: Processing, Analyzing and Visualizing Phylogenetic (Placement) Data.**
+> *Bioinformatics*, 2020.
+> doi:[10.1093/bioinformatics/btaa070](https://doi.org/10.1093/bioinformatics/btaa070)
+
+> Lucas Czech, Pierre Barbera, Alexandros Stamatakis.
 > **Methods for Automatic Reference Trees and Multilevel Phylogenetic Placement.**
 > *Bioinformatics*, 2018.
 > doi:[10.1093/bioinformatics/bty767](https://doi.org/10.1093/bioinformatics/bty767)
