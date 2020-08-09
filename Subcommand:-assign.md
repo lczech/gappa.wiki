@@ -27,11 +27,13 @@ If not specified, those parts of the tree remain unlabeled, and their placements
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT=assign_</code><br> File prefix for output files</td></tr>
 <tr><td><code>--cami</code></td><td> <code>Needs: --taxonomy</code><br> EXPERIMENTAL: Print result in the CAMI Taxonomic Profiling Output Format.</td></tr>
 <tr><td><code>--sample-id</code></td><td> <code>TEXT Needs: --cami</code><br> Sample-ID string to be used in the CAMI output file</td></tr>
 <tr><td><code>--krona</code></td><td> Print result in the Krona text format.</td></tr>
 <tr><td><code>--sativa</code></td><td> Print result as SATIVA would.</td></tr>
-<tr><td><code>--best-hit</code></td><td> In the intermediate results, only print the taxonomic path with the highest LWR.</td></tr>
+<tr><td><code>--per-query-results</code></td><td> Print intermediate / per-query results (per_query.tsv).</td></tr>
+<tr><td><code>--best-hit</code></td><td> In the per-query results, only print the taxonomic path with the highest LWR.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
