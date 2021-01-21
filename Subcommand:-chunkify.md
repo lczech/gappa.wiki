@@ -20,9 +20,11 @@ Usage: `gappa prepare chunkify [options]`
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--chunks-out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write chunks files to</td></tr>
-<tr><td><code>--chunk-file-prefix</code></td><td> <code>TEXT=chunk_</code><br> File prefix for chunk files</td></tr>
+<tr><td><code>--chunks-file-prefix</code></td><td> <code>TEXT</code><br> File prefix for chunks files</td></tr>
+<tr><td><code>--chunks-file-suffix</code></td><td> <code>TEXT</code><br> File suffix for chunks files</td></tr>
 <tr><td><code>--abundances-out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write abundances files to</td></tr>
-<tr><td><code>--abundance-file-prefix</code></td><td> <code>TEXT=abundances_</code><br> File prefix for abundance files</td></tr>
+<tr><td><code>--abundances-file-prefix</code></td><td> <code>TEXT</code><br> File prefix for abundances files</td></tr>
+<tr><td><code>--abundances-file-suffix</code></td><td> <code>TEXT</code><br> File suffix for abundances files</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>

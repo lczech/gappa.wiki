@@ -22,7 +22,11 @@ Usage: `gappa prepare extract [options]`
 <tbody>
 <tr><td><code>--color-tree-file</code></td><td> <code>TEXT:PATH(non-existing)</code><br> If a path is provided, an svg file with a tree colored by clades is written.</td></tr>
 <tr><td><code>--samples-out-dir</code></td><td> <code>TEXT=samples</code><br> Directory to write samples files to</td></tr>
+<tr><td><code>--samples-file-prefix</code></td><td> <code>TEXT</code><br> File prefix for samples files</td></tr>
+<tr><td><code>--samples-file-suffix</code></td><td> <code>TEXT</code><br> File suffix for samples files</td></tr>
 <tr><td><code>--sequences-out-dir</code></td><td> <code>TEXT=sequences</code><br> Directory to write sequences files to</td></tr>
+<tr><td><code>--sequences-file-prefix</code></td><td> <code>TEXT</code><br> File prefix for sequences files</td></tr>
+<tr><td><code>--sequences-file-suffix</code></td><td> <code>TEXT</code><br> File suffix for sequences files</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>

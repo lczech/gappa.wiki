@@ -32,7 +32,7 @@ Commands for analyzing and comparing placement data, that is, finding difference
 | ----------- | ----------- |
 | [correlation](../wiki/Subcommand:-correlation) | Calculate the Edge Correlation of samples and metadata features. |
 | [dispersion](../wiki/Subcommand:-dispersion) | Calculate the Edge Dispersion between samples. |
-| [edgepca](../wiki/Subcommand:-edgepca) | Perform Edge PCA for a set of samples. |
+| [edgepca](../wiki/Subcommand:-edgepca) | Perform Edge PCA (Principal Component Analysis) for a set of samples. |
 | [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
 | [krd](../wiki/Subcommand:-krd) | Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples. |
 | [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |

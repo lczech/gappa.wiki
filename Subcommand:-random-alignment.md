@@ -16,6 +16,7 @@ Usage: `gappa random random-alignment [options]`
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+<tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files</td></tr>
 <tr><td><code>--write-fasta</code></td><td> Write sequences to a fasta file.</td></tr>
 <tr><td><code>--write-strict-phylip</code></td><td> <code>Excludes: --write-relaxed-phylip</code><br> Write sequences to a strict phylip file.</td></tr>
 <tr><td><code>--write-relaxed-phylip</code></td><td> <code>Excludes: --write-strict-phylip</code><br> Write sequences to a relaxed phylip file.</td></tr>

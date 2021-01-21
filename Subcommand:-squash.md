@@ -20,14 +20,15 @@ Usage: `gappa analyze squash [options]`
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
 <tbody>
 <tr><td><code>--color-list</code></td><td> <code>TEXT=BuPuBk</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
-<tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
+<tr><td><code>--reverse-color-list</code></td><td> If set, the `--color-list` is reversed.</td></tr>
 <tr><td><code>--log-scaling</code></td><td> If set, the sequential color list is logarithmically scaled instead of linearily.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
-<tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=tree_</code><br> File prefix for tree files</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+<tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>

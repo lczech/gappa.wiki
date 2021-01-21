@@ -30,8 +30,15 @@ Usage: `gappa analyze correlation [options]`
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
 <tbody>
 <tr><td><code>--color-list</code></td><td> <code>TEXT=spectral</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
-<tr><td><code>--reverse-color-list</code></td><td> If set, the --color-list is reversed.</td></tr>
-<tr><td><code>--mask-color</code></td><td> <code>TEXT=#ffff00</code><br> Color used to indicate masked values.</td></tr>
+<tr><td><code>--reverse-color-list</code></td><td> If set, the `--color-list` is reversed.</td></tr>
+<tr><td><code>--mask-color</code></td><td> <code>TEXT=#dfdfdf</code><br> Color used to indicate masked or invalid values.</td></tr>
+</tbody>
+<tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
+<tbody>
+<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
+<tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
@@ -48,12 +55,6 @@ Usage: `gappa analyze correlation [options]`
 <tr><td><code>--svg-tree-type</code></td><td> <code>TEXT:{cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
 <tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
-</tbody>
-<tr height=30px></tr>
-<thead><tr><th colspan="2" align="left">Output</th></tr></thead>
-<tbody>
-<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
-<tr><td><code>--tree-file-prefix</code></td><td> <code>TEXT=correlation_</code><br> File prefix for tree files</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>

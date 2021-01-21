@@ -20,10 +20,12 @@ Usage: `gappa analyze krd [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Matrix Output</th></tr></thead>
 <tbody>
-<tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
-<tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
-<tr><td><code>--matrix-format</code></td><td> <code>TEXT:{list,matrix,triangular}=matrix</code><br> Format of the output matrix file.</td></tr>
-<tr><td><code>--omit-matrix-labels</code></td><td> If set, the output matrix is written without column and row labels.</td></tr>
+<tr><td><code>--krd-out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write krd files to</td></tr>
+<tr><td><code>--krd-file-prefix</code></td><td> <code>TEXT</code><br> File prefix for krd files</td></tr>
+<tr><td><code>--krd-file-suffix</code></td><td> <code>TEXT</code><br> File suffix for krd files</td></tr>
+<tr><td><code>--krd-compress</code></td><td> If set, compress the krd files using gzip. Output file extensions are automatically extended by `.gz`.</td></tr>
+<tr><td><code>--krd-matrix-format</code></td><td> <code>TEXT:{list,matrix,triangular}=matrix</code><br> Format of the output matrix file.</td></tr>
+<tr><td><code>--omit-krd-matrix-labels</code></td><td> If set, the output matrix is written without column and row labels.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
