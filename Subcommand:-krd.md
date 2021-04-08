@@ -1,4 +1,4 @@
-Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples.
+Calculate the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples.
 
 Usage: `gappa analyze krd [options]`
 

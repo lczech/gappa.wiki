@@ -1,4 +1,4 @@
-Unchunkify a set of jplace files using abundace map files and create per-sample jplace files.
+Unchunkify a set of jplace files using abundance map files and create per-sample jplace files.
 
 Usage: `gappa prepare unchunkify [options]`
 

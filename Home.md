@@ -34,7 +34,7 @@ Commands for analyzing and comparing placement data, that is, finding difference
 | [dispersion](../wiki/Subcommand:-dispersion) | Calculate the Edge Dispersion between samples. |
 | [edgepca](../wiki/Subcommand:-edgepca) | Perform Edge PCA (Principal Component Analysis) for a set of samples. |
 | [imbalance-kmeans](../wiki/Subcommand:-imbalance-kmeans) | Run Imbalance k-means clustering on a set of samples. |
-| [krd](../wiki/Subcommand:-krd) | Calcualte the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples. |
+| [krd](../wiki/Subcommand:-krd) | Calculate the pairwise Kantorovich-Rubinstein (KR) distance matrix between samples. |
 | [phylogenetic-kmeans](../wiki/Subcommand:-phylogenetic-kmeans) | Run Phylogenetic k-means clustering on a set of samples. |
 | [placement-factorization](../wiki/Subcommand:-placement-factorization) | Perform Placement-Factorization on a set of samples. |
 | [squash](../wiki/Subcommand:-squash) | Perform Squash Clustering for a set of samples. |
@@ -72,7 +72,7 @@ Commands for preparing and preprocessing of phylogenetic and placement data.
 | [extract](../wiki/Subcommand:-extract) | Extract placements from clades of the tree and write per-clade jplace files. |
 | [phat](../wiki/Subcommand:-phat) | Generate consensus sequences from a sequence database according to the PhAT method. |
 | [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |
-| [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundace map files and create per-sample jplace files. |
+| [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundance map files and create per-sample jplace files. |
 
 ### Module `random`
 
