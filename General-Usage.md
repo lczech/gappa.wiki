@@ -14,7 +14,10 @@ A typical color specification might hence look like this: `--under-color "#FF00F
 
 ### Lists and Gradients of Colors
 
-For gradients and lists of colors, these can be specified as either a comma-separated list of colors following the above specifications for single colors, or as one of the following named color lists/gradients:
+Gradients and lists of colors can be specified as 
+
+ * a comma-separated list of colors following the above specifications for single colors, or 
+ * as one of the following named color lists/gradients:
 
 ![Color lists in gappa.](https://github.com/lczech/genesis/raw/master/doc/png/utils/color_lists.png)
 
