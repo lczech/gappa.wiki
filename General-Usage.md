@@ -8,9 +8,9 @@ Single colors can be specified
 
  * by name, as one of the 140 [web colors](https://en.wikipedia.org/wiki/Web_colors), that is, the basic 16 html color names and the extended 124 X11 color names. This is case-independent and insensitive to white spaces.
  * by name, as one of the 954 [xckd colors](https://xkcd.com/color/rgb/), again case- and white-space-insensitive.
-  * by hex code in the format `#RRGGBB`, case insensitive, for example `#000000` for black. Note that `#` also happens to denote the start of a comment in command lines; hence, you probably need to put this in quotation marks.
+  * by hex code in the format `#RRGGBB` or `#RRGGBBAA` (with alpha, which might be useful when producing svg fules), using hexadecimal coding for each of the red, green, and blue values, case insensitive. For example, use `#000000` for black and `#ffffff` for white. Note that `#` also happens to denote the start of a comment in command lines; hence, you probably need to put this in quotation marks.
 
-A typical color specification might hence look like this: `--under-color "#FF00FF"` or `--mask-color orange`.
+A typical color specification might hence look like this: `--under-color "#ff00ff"` or `--mask-color orange`.
 
 ### Lists and Gradients of Colors
 
