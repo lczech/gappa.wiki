@@ -25,6 +25,7 @@ The modules are simply a way of organizing the commands.
  * Module `prepare`: Prepare and generate data and files needed to run typical pipelines and analyses.
 
 <br />
+
 ### Module `analyze`
 
 Commands for analyzing and comparing placement data, that is, finding differences and patterns.
@@ -41,6 +42,7 @@ Commands for analyzing and comparing placement data, that is, finding difference
 | [squash](../wiki/Subcommand:-squash) | Perform Squash Clustering for a set of samples. |
 
 <br />
+
 ### Module `edit`
 
 Commands for editing and manipulating files like jplace, fasta or newick.
@@ -53,6 +55,7 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 | [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files, for example, according to an OTU table. |
 
 <br />
+
 ### Module `examine`
 
 Commands for examining, visualizing, and tabulating information in placement data.
@@ -69,6 +72,7 @@ Commands for examining, visualizing, and tabulating information in placement dat
 | [lwr-list](../wiki/Subcommand:-lwr-list) | Print a list of all pqueries with their likelihood weight ratios (LWRs). |
 
 <br />
+
 ### Module `prepare`
 
 Commands for preparing and preprocessing of phylogenetic and placement data.
@@ -82,6 +86,7 @@ Commands for preparing and preprocessing of phylogenetic and placement data.
 | [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundance map files and create per-sample jplace files. |
 
 <br />
+
 ### Module `simulate`
 
 Commands for random generation of phylogenetic and placement data.
@@ -93,6 +98,7 @@ Commands for random generation of phylogenetic and placement data.
 | [random-tree](../wiki/Subcommand:-random-tree) | Create a random tree with a given numer of leaf nodes. |
 
 <br />
+
 ### Module `tools`
 
 Auxiliary commands of gappa.
