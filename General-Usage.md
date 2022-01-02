@@ -18,6 +18,7 @@ Gradients and lists of colors can be specified as
 
   * a comma-separated list of colors following the above specifications for single colors (this list can either be provided in a file with one color per line, or directly as a string on the command line), or
   * as one of the following named color lists/gradients:
+
     ![Color lists in gappa.](https://github.com/lczech/genesis/raw/master/doc/png/utils/color_lists.png)
 
 Depending on context, not all of these lists might be available; it does for example not make much sense to use a (categorical) qualitative color list as a (continuous) gradient.
