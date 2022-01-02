@@ -23,6 +23,7 @@ EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 <tr><td><code>--consensus-thresh</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=1</code><br> For assignment of taxonomic labels to the reference tree, require this consensus threshold. Example: if set to 0.6, and 60% of an inner node's descendants share a taxonomic path, set that path at the inner node.</td></tr>
 <tr><td><code>--resolve-missing-paths</code></td><td> <code>FLAG</code><br> Should the taxon file be incomplete and leave some taxa without taxopaths, fill in the missing node labels using the closest (in the tree) label.
 If not specified, those parts of the tree remain unlabelled, and their placements unassigned.</td></tr>
+<tr><td><code>--distant-label</code></td><td> <code>FLAG</code><br> Take into account the pendant length of the placements, assigning the LWR to a new label called 'DISTANT' in proportion to the pendant length. Assigns no LWR to 'DISTANT' if the pednant length is below the insertion branch length, and assigns all LWR to 'DISTANT' is the pendant length exceeds the radius of the reference tree.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
