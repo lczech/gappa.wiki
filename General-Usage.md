@@ -14,15 +14,14 @@ A typical color specification might hence look like this: `--under-color "#ff00f
 
 ### Lists and Gradients of Colors
 
-Gradients and lists of colors can be specified as 
+Gradients and lists of colors can be specified as
 
- * a comma-separated list of colors following the above specifications for single colors (this list can either be provided in a file with one color per line, or directly as a string on the command line), or 
- * as one of the following named color lists/gradients:
-
-![Color lists in gappa.](https://github.com/lczech/genesis/raw/master/doc/png/utils/color_lists.png)
+  * a comma-separated list of colors following the above specifications for single colors (this list can either be provided in a file with one color per line, or directly as a string on the command line), or
+  * as one of the following named color lists/gradients:
+    ![Color lists in gappa.](https://github.com/lczech/genesis/raw/master/doc/png/utils/color_lists.png)
 
 Depending on context, not all of these lists might be available; it does for example not make much sense to use a (categorical) qualitative color list as a (continuous) gradient.
 
-When specifying individual colors to build a custom gradient, the specified colors are evenly spaced out across the range of values, and then linearly interpolated to create the gradient. For example, a gradient from black to red to yellow could be specified as `--color-list "#000000,#ff0000,#ffff00"`. 
+When specifying individual colors to build a custom gradient, the specified colors are evenly spaced out across the range of values, and then linearly interpolated to create the gradient. For example, a gradient from black to red to yellow could be specified as `--color-list "#000000,#ff0000,#ffff00"`.
 
 Our internal interpolation between colors to create a gradient (currently) is done linearly in RGB color space - this does not always yield the best looking results. We hence recommend to construct a gradient with several (5 or more) intermediate colors using external tools that operate in LCH space (e.g., [this gradient generator](https://colordesigner.io/gradient-generator)), and then use these intermediate colors as input for gappa. This way, gappa needs to only interpolate between nearby similar colors in RGB, which works/looks better than RGB interpolation between vastly different colors.

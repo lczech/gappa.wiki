@@ -7,7 +7,7 @@ Usage: `gappa prepare chunkify [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of fasta files or directories to process. For directories, only files with the extension `.(fasta|fas|fsa|fna|ffn|faa|frn)[.gz]` are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of fasta files or directories to process. For directories, only files with the extension <code>.(fasta|fas|fsa|fna|ffn|faa|frn)[.gz]</code> are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
@@ -29,8 +29,8 @@ Usage: `gappa prepare chunkify [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -38,7 +38,7 @@ Usage: `gappa prepare chunkify [options]`
 
 ## Description
 
-The command is one of the steps of our data preprocessing pipeline for phylogenetic placements as described [here](https://www.biorxiv.org/content/early/2018/04/11/299792). It takes one or more fasta files as input, e.g., each representing an environmental sample. It then writes out numbered chunks files of equal size, containing the unique sequences of the input. For each input file, it also writes an abundance map file, which stores the per-sequence abundances in the input. In order to identify unique sequences, it uses a hash value of the sequence data, which is also assigned as a new name to the sequences in the chunks.
+The command is one of the steps of our data preprocessing pipeline for phylogenetic placements as described [here](https://doi.org/10.1093/bioinformatics/bty767). It takes one or more fasta files as input, e.g., each representing an environmental sample. It then writes out numbered chunks files of equal size, containing the unique sequences of the input. For each input file, it also writes an abundance map file, which stores the per-sequence abundances in the input. In order to identify unique sequences, it uses a hash value of the sequence data, which is also assigned as a new name to the sequences in the chunks.
 
 ![Chunkify and Unchunkify Workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_chunkify.png?raw=true)
 

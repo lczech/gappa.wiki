@@ -7,23 +7,23 @@ Usage: `gappa analyze dispersion [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension <code>.jplace[.gz]</code> are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT:{absolute,relative}=absolute</code><br> Set the per-sample normalization method. 'absolute' does not change the masses, while 'relative' normalizes them to a total mass of 1 per input jplace sample.</td></tr>
-<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
-<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+<tr><td><code>--mass-norm</code></td><td><strong>Required.</strong> <code>TEXT:{absolute,relative}=absolute</code><br> Set the per-sample normalization method. With <code>absolute</code>, the total mass is not changed, so that input jplace samples with more pqueries have a higher influence on the result. With <code>relative</code>, the total mass of each sample is normalized to 1.0, so that each sample has the same influence on the result.</td></tr>
+<tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements.</td></tr>
 <tr><td><code>--edge-values</code></td><td> <code>TEXT:{both,imbalances,masses}=both</code><br> Values per edge used to calculate the dispersion.</td></tr>
 <tr><td><code>--method</code></td><td> <code>TEXT:{all,cv,cv-log,sd,sd-log,var,var-log,vmr,vmr-log}=all</code><br> Method of dispersion. Either all (as far as they are applicable), or any of: coefficient of variation (cv, standard deviation divided by mean), coefficient of variation log-scaled (cv-log), standard deviation (sd), standard deviation log-scaled (sd-log)variance (var), variance log-scaled (var-log), variance to mean ratio (vmr, also called Index of Dispersion), variance to mean ratio log-scaled (vmr-log).</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>
 <tbody>
-<tr><td><code>--color-list</code></td><td> <code>TEXT=viridis</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual list of colors.</td></tr>
-<tr><td><code>--reverse-color-list</code></td><td> If set, the `--color-list` is reversed.</td></tr>
-<tr><td><code>--mask-color</code></td><td> <code>TEXT=#dfdfdf</code><br> Color used to indicate masked or invalid values.</td></tr>
+<tr><td><code>--color-list</code></td><td> <code>TEXT=viridis</code><br> List of colors to use for the palette. Can either be the name of a color list, a file containing one color per line, or an actual comma-separated list of colors. Colors can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</td></tr>
+<tr><td><code>--reverse-color-list</code></td><td> <code>FLAG</code><br> If set, the order of colors of the <code>--color-list</code> is reversed.</td></tr>
+<tr><td><code>--mask-color</code></td><td> <code>TEXT=#dfdfdf</code><br> Color used to indicate masked or invalid values, such as infinities or NaNs. Color can be specified in the format <code>#rrggbb</code> using hex values, or by web color names.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
@@ -35,10 +35,10 @@ Usage: `gappa analyze dispersion [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
 <tbody>
-<tr><td><code>--write-newick-tree</code></td><td> If set, the tree is written to a Newick file.</td></tr>
-<tr><td><code>--write-nexus-tree</code></td><td> If set, the tree is written to a Nexus file.</td></tr>
-<tr><td><code>--write-phyloxml-tree</code></td><td> If set, the tree is written to a Phyloxml file.</td></tr>
-<tr><td><code>--write-svg-tree</code></td><td> If set, the tree is written to a Svg file.</td></tr>
+<tr><td><code>--write-newick-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Newick file.</td></tr>
+<tr><td><code>--write-nexus-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Nexus file.</td></tr>
+<tr><td><code>--write-phyloxml-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Phyloxml file.</td></tr>
+<tr><td><code>--write-svg-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Svg file.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
@@ -46,13 +46,13 @@ Usage: `gappa analyze dispersion [options]`
 <tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT:{circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
 <tr><td><code>--svg-tree-type</code></td><td> <code>TEXT:{cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
-<tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
+<tr><td><code>--svg-tree-ladderize</code></td><td> <code>FLAG</code><br> If set, the tree is ladderized.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>

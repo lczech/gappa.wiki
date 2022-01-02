@@ -14,7 +14,7 @@ Usage: `gappa examine lwr-distribution [options]`
 <tbody>
 <tr><td><code>--num-entries</code></td><td> <code>UINT=100</code><br> Number of entries representing the pqueries. This is the length of the output table, representing the pquery LWR distribution. If set to 0, or if the input has fewer pqueries that the given number, the output table will contain all pqueries.</td></tr>
 <tr><td><code>--num-lwrs</code></td><td> <code>UINT=5</code><br> Number of LWRs per pquery to output (the most likely, second most likely, etc); all remaining LWRs are accumulated into the Remainder column. This is the number of LWR columns of the output table.</td></tr>
-<tr><td><code>--numerical-sort</code></td><td> By default, we sort the entries in the output table using a weighted sum of the LWRs of each pquery, with weight 1 for the most likely LWR, weight 1/2 for the second most likely LWR, weight 1/3 for the third most likely, etc.If this option is set however, the entries in the output table are sorted by the most likely LWR first, then sorting identical entries by the second most likely LWR, and so forth.</td></tr>
+<tr><td><code>--numerical-sort</code></td><td> <code>FLAG</code><br> By default, we sort the entries in the output table using a weighted sum of the LWRs of each pquery, with weight 1 for the most likely LWR, weight 1/2 for the second most likely LWR, weight 1/3 for the third most likely, etc. If this option is set however, the entries in the output table are sorted by the most likely LWR first, then sorting identical entries by the second most likely LWR, and so forth.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
@@ -26,8 +26,8 @@ Usage: `gappa examine lwr-distribution [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>

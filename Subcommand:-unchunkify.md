@@ -7,8 +7,8 @@ Usage: `gappa prepare unchunkify [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--abundances-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of abundances files or directories to process. For directories, only files with the extension `.json[.gz]` are processed.</td></tr>
-<tr><td><code>--jplace-path</code></td><td> <code>TEXT:PATH(existing)=[] ... Excludes: --chunk-list-file --chunk-file-expression</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
+<tr><td><code>--abundances-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of abundances files or directories to process. For directories, only files with the extension <code>.json[.gz]</code> are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td> <code>TEXT:PATH(existing)=[] ... Excludes: --chunk-list-file --chunk-file-expression</code><br> List of jplace files or directories to process. For directories, only files with the extension <code>.jplace[.gz]</code> are processed.</td></tr>
 <tr><td><code>--chunk-list-file</code></td><td> <code>TEXT Excludes: --jplace-path --chunk-file-expression</code><br> If provided, needs to contain a list of chunk file paths in the numerical order that was produced by the chunkify command.</td></tr>
 <tr><td><code>--chunk-file-expression</code></td><td> <code>TEXT Excludes: --jplace-path --chunk-list-file</code><br> If provided, the expression is used to load jplace files by replacing any '@' character with the chunk number.</td></tr>
 </tbody>
@@ -28,8 +28,8 @@ Usage: `gappa prepare unchunkify [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -37,7 +37,7 @@ Usage: `gappa prepare unchunkify [options]`
 
 ## Description
 
-The command reverses the effects of the [chunkify](../wiki/Subcommand:-chunkify) command (see there for details on the workflow). That is, it takes the abundance map files and the per-chunk placement files as input, and creates a placement file for each of the original input sequences files, with all abundances and sequences names correctly restored. The command is thus one of the steps of our data preprocessing pipeline for phylogenetic placements as described [here](https://www.biorxiv.org/content/early/2018/04/11/299792).
+The command reverses the effects of the [chunkify](../wiki/Subcommand:-chunkify) command (see there for details on the workflow). That is, it takes the abundance map files and the per-chunk placement files as input, and creates a placement file for each of the original input sequences files, with all abundances and sequences names correctly restored. The command is thus one of the steps of our data preprocessing pipeline for phylogenetic placements as described [here](https://doi.org/10.1093/bioinformatics/bty767).
 
 The easiest way to input the placement files to the command is the `--jplace-path` option, which takes a list of files or a directory containing `.jplace` files. This option works in all cases, and can even handle cases where sequences were moved around between chunks, or chunks that were merged later, and so on. It simply uses the hash names of the sequences to identify them.
 

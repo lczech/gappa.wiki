@@ -13,8 +13,8 @@ Usage: `gappa prepare taxonomy-tree [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--keep-singleton-inner-nodes</code></td><td> Taxonomic paths can go down several levels without any furcation. Use this option to keep such paths, instead of collapsing them into a single level.</td></tr>
-<tr><td><code>--keep-inner-node-names</code></td><td> Taxonomies contain names at every level, while trees usually do not. Use this option to also set taxonomic names for the inner nodes of the tree.</td></tr>
+<tr><td><code>--keep-singleton-inner-nodes</code></td><td> <code>FLAG</code><br> Taxonomic paths can go down several levels without any furcation. Use this option to keep such paths, instead of collapsing them into a single level.</td></tr>
+<tr><td><code>--keep-inner-node-names</code></td><td> <code>FLAG</code><br> Taxonomies contain names at every level, while trees usually do not. Use this option to also set taxonomic names for the inner nodes of the tree.</td></tr>
 <tr><td><code>--max-level</code></td><td> <code>INT=-1</code><br> Maximum taxonomic level to process (0-based). Taxa below this level are not added to the tree.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -27,8 +27,8 @@ Usage: `gappa prepare taxonomy-tree [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -49,7 +49,7 @@ Both of them can be given at the same time, in which case the taxonomic informat
 See below for details on the expected formats.
 
 The output of the command is a tree in Newick format, written to a file named `taxonomy-tree.newick`
-(additionally using the `--file-prefix` if provided).
+(additionally using the `--file-prefix` and `--file-suffix` if provided).
 
 ## Details
 

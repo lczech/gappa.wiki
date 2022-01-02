@@ -7,7 +7,7 @@ Usage: `gappa analyze placement-factorization [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension <code>.jplace[.gz]</code> are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
@@ -20,8 +20,8 @@ Usage: `gappa analyze placement-factorization [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
-<tr><td><code>--ignore-multiplicities</code></td><td> Set the multiplicity of each pquery to 1.</td></tr>
+<tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements.</td></tr>
 <tr><td><code>--factors</code></td><td> <code>UINT=5</code><br> Number of phylogenetic factors to compute.</td></tr>
 <tr><td><code>--taxon-weight-tendency</code></td><td> <code>TEXT:{geometric-mean,arithmetic-mean,median,none}=geometric-mean</code><br> Tendency term to use for calculating taxon weights.</td></tr>
 <tr><td><code>--taxon-weight-norm</code></td><td> <code>TEXT:{manhattan,euclidean,maximum,aitchison,none}=euclidean</code><br> Norm term to use for calculating taxon weights.</td></tr>
@@ -38,10 +38,10 @@ Usage: `gappa analyze placement-factorization [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Tree Output</th></tr></thead>
 <tbody>
-<tr><td><code>--write-newick-tree</code></td><td> If set, the tree is written to a Newick file.</td></tr>
-<tr><td><code>--write-nexus-tree</code></td><td> If set, the tree is written to a Nexus file.</td></tr>
-<tr><td><code>--write-phyloxml-tree</code></td><td> If set, the tree is written to a Phyloxml file.</td></tr>
-<tr><td><code>--write-svg-tree</code></td><td> If set, the tree is written to a Svg file.</td></tr>
+<tr><td><code>--write-newick-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Newick file.</td></tr>
+<tr><td><code>--write-nexus-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Nexus file.</td></tr>
+<tr><td><code>--write-phyloxml-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Phyloxml file.</td></tr>
+<tr><td><code>--write-svg-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a Svg file.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
@@ -49,13 +49,13 @@ Usage: `gappa analyze placement-factorization [options]`
 <tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT:{circular,rectangular}=circular</code><br> Shape of the tree.</td></tr>
 <tr><td><code>--svg-tree-type</code></td><td> <code>TEXT:{cladogram,phylogram}=cladogram</code><br> Type of the tree.</td></tr>
 <tr><td><code>--svg-tree-stroke-width</code></td><td> <code>FLOAT=5</code><br> Svg stroke width for the branches of the tree.</td></tr>
-<tr><td><code>--svg-tree-ladderize</code></td><td> If set, the tree is ladderized.</td></tr>
+<tr><td><code>--svg-tree-ladderize</code></td><td> <code>FLAG</code><br> If set, the tree is ladderized.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -63,7 +63,7 @@ Usage: `gappa analyze placement-factorization [options]`
 
 ## Description
 
-The command runs [Placement-Factorization](https://www.biorxiv.org/content/10.1101/346353v3)
+The command runs [Placement-Factorization](https://doi.org/10.1371/journal.pone.0217050)
 on a set of `jplace` input samples.
 
 ## Details
@@ -94,7 +94,8 @@ The values of the columns can be numerical, boolean, or categorical:
    analyses. They can be given in several formats: `true`/`false`, `1`/`0`, `on`/`off`, or `yes`/`no`.
  * Categorical values is everything else, for example strings,
    and can be used to describe body sites, locations, or the like.
-   Such data is transformed into a set of dummy variables in order to work with Generalized Linear Models.
+   Such data is transformed into a set of dummy variables (called "factors" in R)
+   in order to work with Generalized Linear Models.
 
 The command only supports to use the meta-data features directly as provided.
 That is, transformations or interactions, which are often used in analyses with Generalized Linear Models,

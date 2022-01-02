@@ -7,7 +7,7 @@ Usage: `gappa examine assign [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension <code>.jplace[.gz]</code> are processed.</td></tr>
 <tr><td><code>--taxon-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> File containing a tab-separated list of reference taxon to taxonomic string assignments.</td></tr>
 <tr><td><code>--root-outgroup</code></td><td> <code>TEXT:FILE</code><br> Root the tree by the outgroup taxa defined in the specified file.</td></tr>
 <tr><td><code>--taxonomy</code></td><td> <code>TEXT:FILE</code><br> EXPERIMENTAL: File containing a tab-separated list defining the taxonomy. If mapping is incomplete (for example if the output taxonomy shall be NCBI, but SILVA was used as the basis in the --taxon-file) a best-effort mapping is attempted.</td></tr>
@@ -21,7 +21,7 @@ EXAMPLE: superkingdom|phylum|class|order|family|genus|species</td></tr>
 <tr><td><code>--max-level</code></td><td> <code>UINT=0</code><br> Maximal level of the taxonomy to be printed. Default is 0, that is, the whole taxonomy is printed. If set to a value about 0, only this many levels are printed. That is, taxonomic levels below the specified one are omitted.</td></tr>
 <tr><td><code>--distribution-ratio</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=-1</code><br> Ratio by which LWR is split between annotations if an edge has two possible annotations. Specifies the amount going to the proximal annotation. If not set program will determine the ratio automatically from the 'distal length' specified per placement.</td></tr>
 <tr><td><code>--consensus-thresh</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=1</code><br> For assignment of taxonomic labels to the reference tree, require this consensus threshold. Example: if set to 0.6, and 60% of an inner node's descendants share a taxonomic path, set that path at the inner node.</td></tr>
-<tr><td><code>--resolve-missing-paths</code></td><td> Should the taxon file be incomplete and leave some taxa without taxopaths, fill in the missing node labels using the closest (in the tree) label.
+<tr><td><code>--resolve-missing-paths</code></td><td> <code>FLAG</code><br> Should the taxon file be incomplete and leave some taxa without taxopaths, fill in the missing node labels using the closest (in the tree) label.
 If not specified, those parts of the tree remain unlabelled, and their placements unassigned.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -30,18 +30,18 @@ If not specified, those parts of the tree remain unlabelled, and their placement
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
 <tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files</td></tr>
-<tr><td><code>--cami</code></td><td> <code>Needs: --taxonomy</code><br> EXPERIMENTAL: Print result in the CAMI Taxonomic Profiling Output Format.</td></tr>
+<tr><td><code>--cami</code></td><td> <code>FLAG  Needs: --taxonomy</code><br> EXPERIMENTAL: Print result in the CAMI Taxonomic Profiling Output Format.</td></tr>
 <tr><td><code>--sample-id</code></td><td> <code>TEXT Needs: --cami</code><br> Sample-ID string to be used in the CAMI output file</td></tr>
-<tr><td><code>--krona</code></td><td> Print result in the Krona text format.</td></tr>
-<tr><td><code>--sativa</code></td><td> Print result as SATIVA would.</td></tr>
-<tr><td><code>--per-query-results</code></td><td> Print intermediate / per-query results (per_query.tsv).</td></tr>
-<tr><td><code>--best-hit</code></td><td> In the per-query results, only print the taxonomic path with the highest LWR.</td></tr>
+<tr><td><code>--krona</code></td><td> <code>FLAG</code><br> Print result in the Krona text format.</td></tr>
+<tr><td><code>--sativa</code></td><td> <code>FLAG</code><br> Print result as SATIVA would.</td></tr>
+<tr><td><code>--per-query-results</code></td><td> <code>FLAG</code><br> Print intermediate / per-query results (per_query.tsv).</td></tr>
+<tr><td><code>--best-hit</code></td><td> <code>FLAG</code><br> In the per-query results, only print the taxonomic path with the highest LWR.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -53,12 +53,12 @@ The command takes one or more `jplace` files as input and assigns the likelihood
 
 First, the tree found in the `jplace` input is labelled according to the information found in the [`taxon-file`](#taxonomic-label-file--taxon-file), beginning at the tip nodes.
 Inner nodes of the tree are labelled by a [consensus](#consensus-threshold---consensus-thresh) of the tips that are descendant of that inner node.
-The resulting labelled tree is printed to file as the first intermediate result (filename `<prefix>labelled_tree.newick`).
+The resulting labelled tree is printed to file as the first intermediate result (filename `<prefix>labelled_tree<suffix>.newick`).
 
 Second, the algorithm goes through each placement in the `jplace` input and assigns its likelihood weight to one or more taxonomic ranks, according to the [specified strategy](#distribution-ratio---distribution-ratio).
-Assuming the option `--per-query-results` is specified, this triggers the second intermediate result, which is a file containing the per-query results of this assignment (filename `<prefix>per_query.tsv`, off by default as the volume of data can be high).
+Assuming the option `--per-query-results` is specified, this triggers the second intermediate result, which is a file containing the per-query results of this assignment (filename `<prefix>per_query<suffix>.tsv`, off by default as the volume of data can be high).
 
-Third, the command summarizes these assignments by collapsing them into one tabulation, showing information about the total distribution of likelihood weight across the taxonomy ([example](#final-output), filename `<prefix>profile.tsv`).
+Third, the command summarizes these assignments by collapsing them into one tabulation, showing information about the total distribution of likelihood weight across the taxonomy ([example](#final-output), filename `<prefix>profile<suffix>.tsv`).
 
 ## Details
 
@@ -143,7 +143,7 @@ We however usually recommend using the default automatic ratio (that is, do not 
 
 ### Final Output
 
-The final output of the command is a tabulation of the distribution of the total likelihood weight across the taxonomy, which is written to the file `<prefix>profile.tsv`.
+The final output of the command is a tabulation of the distribution of the total likelihood weight across the taxonomy, which is written to the file `<prefix>profile<suffix>.tsv`.
 
 The meaning of the column headers are:
 
@@ -168,7 +168,7 @@ The meaning of the column headers are:
  0.51    0.255   0.51    0.255   Eukaryota;Animalia;Chordata;Mammalia;Rodentia;Muridae
  ```
 
-In addition to this, if the option `--per-query-results` is also passed, the command will print a file called `<prefix>per_query.tsv` containing one assignment profile per input query.
+In addition to this, if the option `--per-query-results` is also passed, the command will print a file called `<prefix>per_query<suffix>.tsv` containing one assignment profile per input query.
 ```
 name  LWR     fract   aLWR    afract  taxopath
 Carp  0       0       1       1       Eukaryota
@@ -212,7 +212,7 @@ Furthermore, additional output formats are available:
 ### Filtering (`--sub-taxopath`)
 
 Additionally, the tabulated output may be filtered (constrained) to include only a part of the taxonomy.
-This behavior is regulated via the `--sub-taxopath` option, and the result is printed to a file called `<prefix>profile_filtered.tsv` in the specified output directory.
+This behavior is regulated via the `--sub-taxopath` option, and the result is printed to a file called `<prefix>profile_filtered<suffix>.tsv` in the specified output directory.
 
 For this output, the normalization of the accumulated LWR and fraction columns only takes the specified subtaxonomy into account.
 This option is hence useful to get a more detailed view at a specific part of the taxonomy.

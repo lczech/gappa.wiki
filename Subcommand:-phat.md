@@ -18,8 +18,8 @@ Usage: `gappa prepare phat [options]`
 <tr><td><code>--min-subclade-size</code></td><td> <code>UINT=0</code><br> Minimal size of sub-clades. Everything below is expanded.</td></tr>
 <tr><td><code>--max-subclade-size</code></td><td> <code>UINT=0</code><br> Maximal size of a non-expanded sub-clades. Everything bigger is first expanded.</td></tr>
 <tr><td><code>--min-tax-level</code></td><td> <code>UINT=0</code><br> Minimal taxonomic level. Taxa below this level are always expanded.</td></tr>
-<tr><td><code>--allow-approximation</code></td><td> Allow to expand taxa that help getting closer to the --target-size, even if they are not the ones with the highest entropy.</td></tr>
-<tr><td><code>--no-taxa-selection</code></td><td> If set, no taxa selection using entropy is performed. Instead, all taxa on all levels/ranks are used and consensus sequences for all of them are calculated. This is useful for testing and to try out new ideas.</td></tr>
+<tr><td><code>--allow-approximation</code></td><td> <code>FLAG</code><br> Allow to expand taxa that help getting closer to the --target-size, even if they are not the ones with the highest entropy.</td></tr>
+<tr><td><code>--no-taxa-selection</code></td><td> <code>FLAG</code><br> If set, no taxa selection using entropy is performed. Instead, all taxa on all levels/ranks are used and consensus sequences for all of them are calculated. This is useful for testing and to try out new ideas.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Consensus Method</th></tr></thead>
@@ -33,13 +33,13 @@ Usage: `gappa prepare phat [options]`
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write files to</td></tr>
 <tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files</td></tr>
 <tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files</td></tr>
-<tr><td><code>--write-info-files</code></td><td> If set, two additional info files are written, containing the new pruned taxonomy, as well as the entropy of all clades of the original taxonomy.</td></tr>
+<tr><td><code>--write-info-files</code></td><td> <code>FLAG</code><br> If set, two additional info files are written, containing the new pruned taxonomy, as well as the entropy of all clades of the original taxonomy.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -47,7 +47,7 @@ Usage: `gappa prepare phat [options]`
 
 ## Description
 
-Given a set of sequences and a fitting taxonomy, the command produces consensus sequences representing taxonomic clades, according to our PhAT method as described [here](https://www.biorxiv.org/content/early/2018/04/11/299792).
+Given a set of sequences and a fitting taxonomy, the command produces consensus sequences representing taxonomic clades, according to our PhAT method as described [here](https://doi.org/10.1093/bioinformatics/bty767).
 The main inputs are `--sequence-file` and `--taxonomy-file`, which provide the input data, as well as the `--target-size` of how many consensus sequences to build.
 
 ![PhAT workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_phat.png?raw=true)

@@ -7,7 +7,7 @@ Usage: `gappa tools license [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Options</th></tr></thead>
 <tbody>
-<tr><td><code>--full</code></td><td> If set, show the full license instead of the short boilerplate.</td></tr>
+<tr><td><code>--full</code></td><td> <code>FLAG</code><br> If set, show the full license instead of the short boilerplate.</td></tr>
 </tbody>
 </table>
 

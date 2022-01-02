@@ -7,15 +7,15 @@ Usage: `gappa prepare extract [options]`
 <table>
 <thead><tr><th colspan="2" align="left">Input</th></tr></thead>
 <tbody>
-<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension `.jplace[.gz]` are processed.</td></tr>
+<tr><td><code>--jplace-path</code></td><td><strong>Required.</strong> <code>TEXT:PATH(existing)=[] ...</code><br> List of jplace files or directories to process. For directories, only files with the extension <code>.jplace[.gz]</code> are processed.</td></tr>
 <tr><td><code>--clade-list-file</code></td><td><strong>Required.</strong> <code>TEXT:FILE</code><br> File containing a tab-separated list of taxon to clade mapping.</td></tr>
-<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing)=[] ...</code><br> List of fasta files or directories to process. For directories, only files with the extension `.(fasta|fas|fsa|fna|ffn|faa|frn)[.gz]` are processed.</td></tr>
+<tr><td><code>--fasta-path</code></td><td> <code>TEXT:PATH(existing)=[] ...</code><br> List of fasta files or directories to process. For directories, only files with the extension <code>.(fasta|fas|fsa|fna|ffn|faa|frn)[.gz]</code> are processed.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--threshold</code></td><td> <code>FLOAT:FLOAT in [0.5 - 1]=0.95</code><br> Threshold of how much placement mass needs to be in a clade for extracting a pquery.</td></tr>
-<tr><td><code>--point-mass</code></td><td> Treat every pquery as a point mass concentrated on the highest-weight placement.</td></tr>
+<tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
@@ -31,8 +31,8 @@ Usage: `gappa prepare extract [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
-<tr><td><code>--allow-file-overwriting</code></td><td> Allow to overwrite existing output files instead of aborting the command.</td></tr>
-<tr><td><code>--verbose</code></td><td> Produce more verbose output.</td></tr>
+<tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
+<tr><td><code>--verbose</code></td><td> <code>FLAG</code><br> Produce more verbose output.</td></tr>
 <tr><td><code>--threads</code></td><td> <code>UINT</code><br> Number of threads to use for calculations.</td></tr>
 <tr><td><code>--log-file</code></td><td> <code>TEXT</code><br> Write all output to a log file, in addition to standard output to the terminal.</td></tr>
 </tbody>
@@ -40,7 +40,7 @@ Usage: `gappa prepare extract [options]`
 
 ## Description
 
-The command extracts the queries that are placed in specified clades of the reference tree and writes per-clade `jplace` files. It is mainly intended for the multilevel placement approach as explained [here](https://www.biorxiv.org/content/early/2018/04/11/299792). It can of course also be used for other purposes where one is interested in just working with placements in a specific clade.
+The command extracts the queries that are placed in specified clades of the reference tree and writes per-clade `jplace` files. It is mainly intended for the multilevel placement approach as explained [here](https://doi.org/10.1093/bioinformatics/bty767). It can of course also be used for other purposes where one is interested in just working with placements in a specific clade.
 
 ![Multilevel placement extraction workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_multilevel.png?raw=true)
 

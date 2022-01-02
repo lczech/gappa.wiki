@@ -18,6 +18,7 @@ Module `analyze`
 Module `edit`
 
  * [accumulate](../wiki/Subcommand:-accumulate)
+ * [filter](../wiki/Subcommand:-filter)
  * [multiplicity](../wiki/Subcommand:-multiplicity)
  * [split](../wiki/Subcommand:-split)
 
@@ -28,7 +29,9 @@ Module `examine`
  * [graft](../wiki/Subcommand:-graft)
  * [heat-tree](../wiki/Subcommand:-heat-tree)
  * [info](../wiki/Subcommand:-info)
- * [lwr](../wiki/Subcommand:-lwr)
+ * [lwr-distribution](../wiki/Subcommand:-lwr-distribution)
+ * [lwr-histogram](../wiki/Subcommand:-lwr-histogram)
+ * [lwr-list](../wiki/Subcommand:-lwr-list)
 
 Module `prepare`
 
@@ -38,7 +41,7 @@ Module `prepare`
  * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
  * [unchunkify](../wiki/Subcommand:-unchunkify)
 
-Module `random`
+Module `simulate`
 
  * [random-alignment](../wiki/Subcommand:-random-alignment)
  * [random-placements](../wiki/Subcommand:-random-placements)
