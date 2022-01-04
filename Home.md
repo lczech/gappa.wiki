@@ -51,6 +51,7 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 | ----------- | ----------- |
 | [accumulate](../wiki/Subcommand:-accumulate) | Accumulate the masses of each query in jplace files into basal branches so that they exceed a given mass threshold. |
 | [filter](../wiki/Subcommand:-filter) | Filter jplace files according to some criteria, that is, remove all queries and/or placement locations that do not pass the provided filter(s). |
+| [merge](../wiki/Subcommand:-merge) | Merge jplace files by combining their pqueries into one file. |
 | [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
 | [split](../wiki/Subcommand:-split) | Split the queries in jplace files into multiple files, for example, according to an OTU table. |
 

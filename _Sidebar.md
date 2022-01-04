@@ -19,6 +19,7 @@ Module `edit`
 
  * [accumulate](../wiki/Subcommand:-accumulate)
  * [filter](../wiki/Subcommand:-filter)
+ * [merge](../wiki/Subcommand:-merge)
  * [multiplicity](../wiki/Subcommand:-multiplicity)
  * [split](../wiki/Subcommand:-split)
 
