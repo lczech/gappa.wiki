@@ -29,8 +29,8 @@ If not specified, those parts of the tree remain unlabelled, and their placement
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
 <tbody>
 <tr><td><code>--out-dir</code></td><td> <code>TEXT=.</code><br> Directory to write output files to.</td></tr>
-<tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files. Most gappa commands use the command name as the base name for file output. Using this option, the base name can be amended to distinguish runs with different data.</td></tr>
-<tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files. Most gappa commands use the command name as the base name for file output. Using this option, the base name can be amended to distinguish runs with different data.</td></tr>
+<tr><td><code>--file-prefix</code></td><td> <code>TEXT</code><br> File prefix for output files. Most gappa commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</td></tr>
+<tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files. Most gappa commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</td></tr>
 <tr><td><code>--cami</code></td><td> <code>FLAG  Needs: --taxonomy</code><br> EXPERIMENTAL: Print result in the CAMI Taxonomic Profiling Output Format.</td></tr>
 <tr><td><code>--sample-id</code></td><td> <code>TEXT Needs: --cami</code><br> Sample-ID string to be used in the CAMI output file</td></tr>
 <tr><td><code>--krona</code></td><td> <code>FLAG</code><br> Print result in the Krona text format.</td></tr>
