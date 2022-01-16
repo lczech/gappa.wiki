@@ -81,6 +81,7 @@ Commands for preparing and preprocessing of phylogenetic and placement data.
 | Subcommand  | Description |
 | ----------- | ----------- |
 | [chunkify](../wiki/Subcommand:-chunkify) | Chunkify a set of fasta files and create abundance maps. |
+| [clean-tree](../wiki/Subcommand:-clean-tree) | Clean a tree in Newick format by removing parts that other parsers have difficulties with. |
 | [extract](../wiki/Subcommand:-extract) | Extract placements from clades of the tree and write per-clade jplace files. |
 | [phat](../wiki/Subcommand:-phat) | Generate consensus sequences from a sequence database according to the PhAT method. |
 | [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |

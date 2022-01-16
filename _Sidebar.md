@@ -37,6 +37,7 @@ Module `examine`
 Module `prepare`
 
  * [chunkify](../wiki/Subcommand:-chunkify)
+ * [clean-tree](../wiki/Subcommand:-clean-tree)
  * [extract](../wiki/Subcommand:-extract)
  * [phat](../wiki/Subcommand:-phat)
  * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
