@@ -16,6 +16,7 @@ Usage: `gappa prepare taxonomy-tree [options]`
 <tr><td><code>--keep-singleton-inner-nodes</code></td><td> <code>FLAG</code><br> Taxonomic paths can go down several levels without any furcation. Use this option to keep such paths, instead of collapsing them into a single level.</td></tr>
 <tr><td><code>--keep-inner-node-names</code></td><td> <code>FLAG</code><br> Taxonomies contain names at every level, while trees usually do not. Use this option to also set taxonomic names for the inner nodes of the tree.</td></tr>
 <tr><td><code>--max-level</code></td><td> <code>INT=-1</code><br> Maximum taxonomic level to process (0-based). Taxa below this level are not added to the tree.</td></tr>
+<tr><td><code>--replace-invalid-chars</code></td><td> <code>FLAG</code><br> Replace invalid characters in node labels (<code> ,:;"()[]</code>) by underscores, which can occur if the input taxonomic paths contain such characters. The Newick format requires node labels to be wrapped in double quotation marks if they contain these characters, but many parsers cannot handle this. For such cases, replacing the characters can help.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Output</th></tr></thead>
