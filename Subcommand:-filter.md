@@ -16,6 +16,8 @@ Usage: `gappa edit filter [options]`
 <tr><td><code>--min-accumulated-mass</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=0</code><br> Only keep the most likely placements per query so that their accumulated mass is above the given minimum value.</td></tr>
 <tr><td><code>--min-mass-threshold</code></td><td> <code>FLOAT:FLOAT in [0 - 1]=0</code><br> Only keep those placements per query whose mass is above the given minimum threshold.</td></tr>
 <tr><td><code>--max-n-placements</code></td><td> <code>UINT=0</code><br> Only keep the n most likely placements per query.</td></tr>
+<tr><td><code>--min-pendant-len</code></td><td> <code>FLOAT=0</code><br> Only keep placements with at least the given pendant length.</td></tr>
+<tr><td><code>--max-pendant-len</code></td><td> <code>FLOAT=0</code><br> Only keep placements with at most the given pendant length.</td></tr>
 <tr><td><code>--no-remove-empty</code></td><td> <code>FLAG</code><br> After filtering placements, there might be pqueries that do not have any placement locations remaining. By default, the whole pquery is removed in this case, as it is useless. However, if this flag is set, they are kept as empty pqueries with just their name.</td></tr>
 <tr><td><code>--normalize-after</code></td><td> <code>FLAG</code><br> After filtering placements, normalize the remaining placement masses (likelihood weight ratios) by proportially scaling them so that they sum to one per pquery.</td></tr>
 </tbody>
