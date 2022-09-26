@@ -41,6 +41,12 @@ Usage: `gappa analyze dispersion [options]`
 <tr><td><code>--write-svg-tree</code></td><td> <code>FLAG</code><br> If set, the tree is written to a SVG file. This gives a file for vector graphics editors.</td></tr>
 </tbody>
 <tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Newick Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--newick-tree-branch-length-precision</code></td><td> <code>INT=6 Needs: --write-newick-tree</code><br> Number of digits to print for branch lengths in Newick format.</td></tr>
+<tr><td><code>--newick-tree-quote-invalid-chars</code></td><td> <code>FLAG  Needs: --write-newick-tree</code><br> If set, node labels that contain characters that are invalid in the Newick format (i.e., spaces and <code>:;()[],{}</code>) are put into quotation marks. If not set (default), these characters are instead replaced by underscores, which changes the names, but works better with most downstream tools.</td></tr>
+</tbody>
+<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Svg Tree Output</th></tr></thead>
 <tbody>
 <tr><td><code>--svg-tree-shape</code></td><td> <code>TEXT:{circular,rectangular}=circular Needs: --write-svg-tree</code><br> Shape of the tree.</td></tr>

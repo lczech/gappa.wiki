@@ -23,6 +23,11 @@ Usage: `gappa examine graft [options]`
 <tr><td><code>--file-suffix</code></td><td> <code>TEXT</code><br> File suffix for output files. Most gappa commands use the command name as the base name for file output. This option amends the base name, to distinguish runs with different data.</td></tr>
 </tbody>
 <tr height=30px></tr>
+<thead><tr><th colspan="2" align="left">Newick Tree Output</th></tr></thead>
+<tbody>
+<tr><td><code>--newick-tree-quote-invalid-chars</code></td><td> <code>FLAG</code><br> If set, node labels that contain characters that are invalid in the Newick format (i.e., spaces and <code>:;()[],{}</code>) are put into quotation marks. If not set (default), these characters are instead replaced by underscores, which changes the names, but works better with most downstream tools.</td></tr>
+</tbody>
+<tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Global Options</th></tr></thead>
 <tbody>
 <tr><td><code>--allow-file-overwriting</code></td><td> <code>FLAG</code><br> Allow to overwrite existing output files instead of aborting the command.</td></tr>
