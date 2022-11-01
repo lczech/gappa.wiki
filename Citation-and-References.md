@@ -1,4 +1,4 @@
-# Citation
+## Citation
 
 When using gappa commands, they will output the necessary citations for the command.
 
@@ -10,7 +10,7 @@ When using gappa commands, they will output the necessary citations for the comm
 
 Each command also prints out the relevant references. Then, the command [`gappa tools citation`](https://github.com/lczech/gappa/wiki/Subcommand:-citation) can be used to obtain details on those references. See also below for a list of them.
 
-# References of the Methods
+## References of the Methods
 
 Many commands in gappa are implementations of our novel methods as described in
 
@@ -49,7 +49,7 @@ The Placement-Factorization heavily borrows from methods presented in
 
 The respective commands in gappa also output information on which references need to be cited.
 
-# Further References
+## Further References
 
 Lastly, we recommend reading our comprehensive review of the topic
 
