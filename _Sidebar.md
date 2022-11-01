@@ -1,5 +1,7 @@
 [Home](../wiki)
 
+[Citation and References](../wiki/Citation-and-References)
+
 [General Usage](../wiki/General-Usage)
 
 [Phylogenetic Placement](../wiki/Phylogenetic-Placement)
