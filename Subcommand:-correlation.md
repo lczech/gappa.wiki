@@ -16,7 +16,7 @@ Usage: `gappa analyze correlation [options]`
 <tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
 <tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements, and hence ignored with this flag.</td></tr>
 <tr><td><code>--edge-values</code></td><td> <code>TEXT:{both,imbalances,masses}=both</code><br> Values per edge used to calculate the correlation.</td></tr>
-<tr><td><code>--method</code></td><td> <code>TEXT:{all,pearson,spearman}=all</code><br> Method of correlation.</td></tr>
+<tr><td><code>--method</code></td><td> <code>TEXT:{all,pearson,spearman,kendall}=all</code><br> Method of correlation.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Metadata Table Input</th></tr></thead>
@@ -76,7 +76,7 @@ Usage: `gappa analyze correlation [options]`
 
 The command takes a set of `jplace` files (called samples), as well as a table containing metadata features for each sample. It then calculates and visualizes the Edge Correlation with the metadata features per edge of the reference tree. The files need to have the same reference tree.
 
-Edge Correlation is explained and evaluated in detail in our article (in preparation). The following figure and its caption are an example adapted from this article:
+Edge Correlation is explained and evaluated in detail in our article ([doi:10.1371/journal.pone.0217050](https://doi.org/10.1371/journal.pone.0217050)). The following figure and its caption are an example adapted from this article:
 
 <br>
 
@@ -120,7 +120,7 @@ Controls whether to use masses or imbalances. By default, trees using both of th
 
 ### Correlation Method (`--method`)
 
-Controls which method of correlation is used for the visualization. By default, Pearsons and Spearmans are used, that is, trees for each of them are created.
+Controls which method of correlation is used for the visualization. We offer Pearson's `r`, Spearman's `rho`, and Kendall's `tau` (in the tau-b variant) correlation coefficients. By default, trees for all of them are created.
 
 ### Normalization (`--mass-norm`)
 
