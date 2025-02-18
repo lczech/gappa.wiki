@@ -50,6 +50,7 @@ Commands for editing and manipulating files like jplace, fasta or newick.
 | Subcommand  | Description |
 | ----------- | ----------- |
 | [accumulate](../wiki/Subcommand:-accumulate) | Accumulate the masses of each query in jplace files into basal branches so that they exceed a given mass threshold. |
+| [extract](../wiki/Subcommand:-extract) | Extract placements from clades of the tree and write per-clade jplace files. |
 | [filter](../wiki/Subcommand:-filter) | Filter jplace files according to some criteria, that is, remove all queries and/or placement locations that do not pass the provided filter(s). |
 | [merge](../wiki/Subcommand:-merge) | Merge jplace files by combining their pqueries into one file. |
 | [multiplicity](../wiki/Subcommand:-multiplicity) | Edit the multiplicities of queries in jplace files. |
@@ -82,7 +83,6 @@ Commands for preparing and preprocessing of phylogenetic and placement data.
 | ----------- | ----------- |
 | [chunkify](../wiki/Subcommand:-chunkify) | Chunkify a set of fasta files and create abundance maps. |
 | [clean-tree](../wiki/Subcommand:-clean-tree) | Clean a tree in Newick format by removing parts that other parsers have difficulties with. |
-| [extract](../wiki/Subcommand:-extract) | Extract placements from clades of the tree and write per-clade jplace files. |
 | [phat](../wiki/Subcommand:-phat) | Generate consensus sequences from a sequence database according to the PhAT method. |
 | [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree) | Turn a taxonomy into a tree that can be used as a constraint for tree inference. |
 | [unchunkify](../wiki/Subcommand:-unchunkify) | Unchunkify a set of jplace files using abundance map files and create per-sample jplace files. |

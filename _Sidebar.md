@@ -20,6 +20,7 @@ Module `analyze`
 Module `edit`
 
  * [accumulate](../wiki/Subcommand:-accumulate)
+ * [extract](../wiki/Subcommand:-extract)
  * [filter](../wiki/Subcommand:-filter)
  * [merge](../wiki/Subcommand:-merge)
  * [multiplicity](../wiki/Subcommand:-multiplicity)
@@ -40,7 +41,6 @@ Module `prepare`
 
  * [chunkify](../wiki/Subcommand:-chunkify)
  * [clean-tree](../wiki/Subcommand:-clean-tree)
- * [extract](../wiki/Subcommand:-extract)
  * [phat](../wiki/Subcommand:-phat)
  * [taxonomy-tree](../wiki/Subcommand:-taxonomy-tree)
  * [unchunkify](../wiki/Subcommand:-unchunkify)

@@ -1,6 +1,6 @@
 Extract placements from clades of the tree and write per-clade jplace files.
 
-Usage: `gappa prepare extract [options]`
+Usage: `gappa edit extract [options]`
 
 ## Options
 
@@ -15,6 +15,9 @@ Usage: `gappa prepare extract [options]`
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--threshold</code></td><td> <code>FLOAT:FLOAT in [0.5 - 1]=0.95</code><br> Threshold of how much placement mass needs to be in a clade for extracting a pquery.</td></tr>
+<tr><td><code>--exclude-clade-stems</code></td><td> <code>FLAG</code><br> By default, the branch connecting a specified clade to the rest of the tree is considered part of the clade. With this option, these branches are excluded, and instead considered as basal branches.</td></tr>
+<tr><td><code>--basal-clade-name</code></td><td> <code>TEXT=basal</code><br> The name of the clade used for queries that do not fall into one of the specified clades.</td></tr>
+<tr><td><code>--uncertain-clade-name</code></td><td> <code>TEXT=uncertain</code><br> The name of the clade used for queries that do not fall into any clade with more than the threshold amount of their mass.</td></tr>
 <tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
 </tbody>
 <tr height=30px></tr>
@@ -40,13 +43,11 @@ Usage: `gappa prepare extract [options]`
 
 ## Description
 
-The command extracts the queries that are placed in specified clades of the reference tree and writes per-clade `jplace` files. It is mainly intended for the multilevel placement approach as explained [here](https://doi.org/10.1093/bioinformatics/bty767). It can of course also be used for other purposes where one is interested in just working with placements in a specific clade.
-
-![Multilevel placement extraction workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_multilevel.png?raw=true)
+The command extracts the queries that are placed in specified clades of the reference tree and writes per-clade `jplace` files.
 
 The command takes one or more jplace files as input, as well as a file describing clades of the reference tree used in the jplace files.
-It then finds all placements in those clades and writes per-clade placement files, each of them containing only those placements that had more of their mass (likelihood weights) in that clade than specified by `--threshold`.
-Furthermore, two special clades are produced: `basal_branches`, which collects all placements that have their mass on branches that do not belong to any clade, as well as `uncertain`, which collects placements where no clade (including the basal clade) have more than the threshold amount of the mass in them.
+It then finds all placements in those clades and writes per-clade placement files, each of them containing only those placements that had more of their mass (likelihood weight ratios) in that clade than specified by `--threshold`.
+Furthermore, two special clades are produced: `basal`, which collects all placements that have their mass on branches that do not belong to any clade, as well as `uncertain`, which collects placements where no clade (including the basal clade) have more than the threshold amount of the mass in them (i.e., the placement has mass distributed across multiple clades).
 
 Furthermore, if a set of fasta sequence files is provided, the command also creates per-clade fasta files, containing the sequences corresponding to the placements of the jplace files.
 This of course necessitates that the sequences are named the same as the placements - which is given if the placement files are simply the result of placing the sequences on a reference tree.
@@ -55,8 +56,8 @@ This of course necessitates that the sequences are named the same as the placeme
 
 The algorithm assigns a clade to each of the branches of the reference tree (either one of the specified ones, or the basal clade).
 For terminal branches (leaves), the assigned clade is simply as specified in the `--clade-list-file`.
-Inner branches are assigned to a clade if all leaves on one side of the split that is induced by the branch belong to the same clade.
-In other words, all branches of a subtree that contains only taxa from one clade are assigned to that clade.
+Inner branches are assigned to a clade if all leaves on one side of the split that is induced by the branch belong to the same clade. In other words, all branches of a subtree that contains only taxa from one clade are assigned to that clade. The option `--exclude-clade-stems` controls whether the branch that connects a clade to the rest of the tree is included in the set of branches for the clade.
+
 See the figure below for an example.
 
 ### `--clade-list-file`
@@ -81,6 +82,16 @@ This is useful to verify the process and to make sure that the correct branches 
 In the figure, the basal branches are gray, while three exemplary clades are marked in color.
 
 The behavior of selecting branches so that their subtrees are monophyletic with respect to a clade is visible here as well: For example, the green clade is split into two subtrees and a few single branches.
+
+### Multilevel placement
+
+The comamnd is used in the multilevel placement approach as explained [here](https://doi.org/10.1093/bioinformatics/bty767).
+
+In this workflow, phylogenetic placement is conducted first on a broad tree representing the expected diversity of the sample. After extracting queries (and their reads) from specific clades of interest with this command, a second placement phase is then conducted on trees that contain more representatives of the clades of interest, in order to achieve finer taxonomic resolution.
+
+![Multilevel placement extraction workflow.](https://github.com/lczech/gappa/blob/master/doc/png/workflow_multilevel.png?raw=true)
+
+The command can of course also be used for other purposes where one is interested in just working with placements in a specific clade.
 
 ## Citation
 
