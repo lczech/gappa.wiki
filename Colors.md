@@ -1,5 +1,3 @@
-## Colors
-
 Many commands in gappa produce output visualizations that use colors. Depending on the context, these can either be single colors, or a list or gradient of colors.
 
 ### Single Colors
