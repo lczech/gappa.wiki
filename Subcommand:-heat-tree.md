@@ -14,7 +14,7 @@ Usage: `gappa examine heat-tree [options]`
 <tbody>
 <tr><td><code>--mass-norm</code></td><td> <code>TEXT:{absolute,relative}=absolute</code><br> Set the per-sample normalization method. With <code>absolute</code>, the total mass is not changed, so that input jplace samples with more pqueries (more placed sequences) have a higher influence on the result. With <code>relative</code>, the total mass of each sample is normalized to 1.0, so that each sample has the same influence on the result, independent of its number of sequences and their abundances.</td></tr>
 <tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
-<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements, and hence ignored with this flag.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. For phylogenetic placement, the multiplicity is the equivalent of read abundances. This flag hence ignores the read abundances, treating each pquery as a singleton.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>

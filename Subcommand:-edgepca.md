@@ -16,7 +16,7 @@ Usage: `gappa analyze edgepca [options]`
 <tr><td><code>--epsilon</code></td><td> <code>FLOAT=1e-05</code><br> Epsilon to use to determine if a split matrix’s column is constant for filtering. Set to a negative value to deavtivate constant columnn filtering.</td></tr>
 <tr><td><code>--components</code></td><td> <code>UINT=5</code><br> Number of principal coordinates to calculate. Use 0 to calculate all possible coordinates.</td></tr>
 <tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
-<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements, and hence ignored with this flag.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. For phylogenetic placement, the multiplicity is the equivalent of read abundances. This flag hence ignores the read abundances, treating each pquery as a singleton.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>

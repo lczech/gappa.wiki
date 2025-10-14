@@ -15,7 +15,7 @@ Usage: `gappa analyze imbalance-kmeans [options]`
 <tr><td><code>--k</code></td><td><strong>Required.</strong> <code>TEXT</code><br> Number of clusters to find. Can be a comma-separated list of multiple values or ranges for k, such as <code>"1-5,8,10,12"</code></td></tr>
 <tr><td><code>--write-overview-file</code></td><td> <code>FLAG</code><br> If provided, a table file is written that summarizes the average distance and variance of the clusters for each k. Useful for elbow plots.</td></tr>
 <tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
-<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements, and hence ignored with this flag.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. For phylogenetic placement, the multiplicity is the equivalent of read abundances. This flag hence ignores the read abundances, treating each pquery as a singleton.</td></tr>
 </tbody>
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Color</th></tr></thead>

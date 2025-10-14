@@ -1,10 +1,8 @@
 [Home](../wiki)
 
+[Colors](../wiki/Colors)
+
 [Citation and References](../wiki/Citation-and-References)
-
-[General Usage](../wiki/General-Usage)
-
-[Phylogenetic Placement](../wiki/Phylogenetic-Placement)
 
 Module `analyze`
 

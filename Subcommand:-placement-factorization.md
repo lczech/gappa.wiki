@@ -21,7 +21,7 @@ Usage: `gappa analyze placement-factorization [options]`
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
 <tr><td><code>--point-mass</code></td><td> <code>FLAG</code><br> Treat every pquery as a point mass concentrated on the highest-weight placement. In other words, ignore all but the most likely placement location (the one with the highest LWR), and set its LWR to 1.0.</td></tr>
-<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements, and hence ignored with this flag.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. For phylogenetic placement, the multiplicity is the equivalent of read abundances. This flag hence ignores the read abundances, treating each pquery as a singleton.</td></tr>
 <tr><td><code>--factors</code></td><td> <code>UINT=5</code><br> Number of phylogenetic factors to compute.</td></tr>
 <tr><td><code>--taxon-weight-tendency</code></td><td> <code>TEXT:{geometric-mean,arithmetic-mean,median,none}=geometric-mean</code><br> Tendency term to use for calculating taxon weights.</td></tr>
 <tr><td><code>--taxon-weight-norm</code></td><td> <code>TEXT:{manhattan,euclidean,maximum,aitchison,none}=euclidean</code><br> Norm term to use for calculating taxon weights.</td></tr>

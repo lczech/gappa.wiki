@@ -12,7 +12,7 @@ Usage: `gappa examine lwr-histogram [options]`
 <tr height=30px></tr>
 <thead><tr><th colspan="2" align="left">Settings</th></tr></thead>
 <tbody>
-<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. The multiplicity is the equvalent of abundances for placements, and hence ignored with this flag.</td></tr>
+<tr><td><code>--ignore-multiplicities</code></td><td> <code>FLAG</code><br> Set the multiplicity of each pquery to 1.0. For phylogenetic placement, the multiplicity is the equivalent of read abundances. This flag hence ignores the read abundances, treating each pquery as a singleton.</td></tr>
 <tr><td><code>--histogram-bins</code></td><td> <code>UINT=20</code><br> Number of histogram bins for binning the LWR values. This is the number of rows of the output table.</td></tr>
 <tr><td><code>--num-lwrs</code></td><td> <code>UINT=5</code><br> Number of histograms to print. That is, how many of the LWRs per pquery to output (most likely, second most likely, etc), or in other words, how many LWR columns the output table should have.</td></tr>
 </tbody>
